@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "builds": [
+    {
+      "id": "bladesinger-blender",
+      "name": "Bladesinger Blender",
+      "tagline": "High-AC intelligence skirmisher chaining Vex, Nick, and Green-Flame Blade through concentration damage riders.",
+      "edition": "5.5e (2024)",
+      "species": "Shadar-kai",
+      "background": "Scribe (Skilled)",
+      "classes": [
+        {
+          "class": "Fighter",
+          "level": 1
+        },
+        {
+          "class": "Wizard",
+          "subclass": "Bladesinging",
+          "level": "X"
+        }
+      ],
+      "role": [
+        "Striker"
+      ],
+      "range": [
+        "Melee",
+        "Skirmisher"
+      ],
+      "structure": "Multiclass",
+      "primaryStat": "INT",
+      "casting": "Full",
+      "onlineLevel": 4,
+      "tier": "Tier 2",
+      "dndbeyondUrl": "https://www.dndbeyond.com/characters/174253802",
+      "sheetPublic": true,
+      "pdfs": [
+        {
+          "label": "Level 7",
+          "file": "pdfs/theory-craft-bladesinger-x-fighter-level-7.pdf"
+        }
+      ],
+      "tableNotes": [
+        "Homebrew Spirit Shroud (2024 3rd-level BA spell, +1d8/hit within 10 ft)",
+        "Custom Mage Armour toggleable wondrous item (tracks 13 + Dex base AC in D&D Beyond)",
+        "Optional Heliana's Guide spells (Magnetobolt, Magnetite Shard) — easily swapped to PHB spells"
+      ],
+      "pitch": "A frontline Intelligence duelist that weaves three INT-scaling attacks—*Vex*, *Nick*, and *Green-Flame Blade*—into a single Attack action while stacking *Mage Armor* and *Bladesong* for 20+ AC. With *War Caster* and Constitution save proficiency, it holds high-impact melee damage auras (*Spirit Shroud* / *Conjure Minor Elementals*) while keeping its Bonus Action open for Shadar-kai damage-resistance teleports.",
+      "signatureMoment": "Popping *Bladesong* to jump to 20 AC (25 with *Shield*), chaining a *Vex* Shortsword strike into an Advantage-backed *Nick* Scimitar slash and a *Green-Flame Blade* cleave across two adjacent enemies with *Spirit Shroud* rolling on every hit—then teleporting 30 feet out of danger with resistance to all damage until your next turn.",
+      "signatureKit": "- **Loadout & Masteries:** Shortsword (*Vex*) + Scimitar (*Nick*), *Two-Weapon Fighting* style, Longsword (*Sap*) backup.\n- **Key Feats:** *Skilled* (Scribe Origin), *War Caster* (+1 INT → 18, Advantage on Concentration saves, somatic casting with dual blades).\n- **Signature Spells & Features:** *Bladesong*, *Blessing of the Raven Queen*, *Spirit Shroud*, *Conjure Minor Elementals* (Level 8+), *Green-Flame Blade*, *True Strike*, *Shield*, *Silvery Barbs*, *Elminster's Elusion*.",
+      "coreLoop": "- **Turn 1 (Setup & Engage):** Bonus Action *Bladesong* (20 AC, 40 ft speed, +9 Con saves w/ Advantage) → Attack Action (*Vex* Shortsword → *Nick* Scimitar → *Green-Flame Blade* cleave) for `27.0` single-target (`35.5` w/ cleave).\n- **Turn 2 (Blender Online):** Bonus Action *Spirit Shroud* (`+1d8` Radiant/Necrotic/Cold per hit) → Full 3-attack routine for `40.5` single-target (`49.0` w/ cleave) while shutting down enemy healing.\n- **Turn 3+ (Hit & Fade):** Attack Action (`40.5–49.0` DPR) + Bonus Action *Blessing of the Raven Queen* (30-ft teleport + resistance to all damage) or *Misty Step*.\n- **Pre-Cast Boss Option (Level 8+):** Cast *Conjure Minor Elementals* (`+2d8`/hit, 10-min duration) before kicking down the door for `54.0–62.5` DPR right on Turn 1.",
+      "milestones": "| Level | What you get | Why it matters |\n| :--- | :--- | :--- |\n| 1 | Fighter 1 (Con saves, *Two-Weapon Fighting*, *Vex* + *Nick* Masteries) | Protects Concentration from day one and enables off-hand attacks inside the Attack action. |\n| 3 | Wizard 2 (*Scholar* Expertise in Arcana) | Locks in +10 Arcana alongside ritual utility and defensive reactions (*Shield*, *Silvery Barbs*). |\n| 4 | Wizard 3 (*Bladesinging*) | Build comes online: INT replaces DEX for weapon attacks/damage and adds +3/+4 to AC and Con saves. |\n| 5 | Wizard 4 (*War Caster*, +1 INT → 18) | Pushes Concentration saves to +9 with Advantage and unlocks *Green-Flame Blade* Opportunity Attacks. |\n| 7 | Wizard 6 (*Extra Attack* cantrip substitution) | Unlocks the full 3-attack Attack action (*Vex* + *Nick* + *Green-Flame Blade*) paired with *Spirit Shroud*. |\n| 8 | Wizard 7 (4th-level spell slots) | Unlocks *Conjure Minor Elementals* (`+2d8` per hit) for massive pre-cast and boss-fight scaling. |\n| 9 | Wizard 8 (+2 INT → 20 or *Elven Accuracy*) | Caps INT for 21 AC (26 w/ *Shield*) and +10 Con saves, or unlocks triple-dice crit fishing on *Vex* chains. |",
+      "partySynergy": "- Best paired with a sticky frontline tank (like a Paladin or Fighter) who groups enemies together for *Green-Flame Blade* cleaves and eats *War Caster* Opportunity Attacks if they try to leave your 10-foot *Spirit Shroud* / *CME* aura.\n- Loves party-wide accuracy buffs (*Bless*, *Faerie Fire*, or *Topple* prone setups) to guarantee your *Vex* chain starts on swing one.",
+      "weaknesses": "- **Bonus Action Traffic Jam (Rounds 1–2):** Activating *Bladesong* on Turn 1 and *Spirit Shroud* on Turn 2 delays *Blessing of the Raven Queen* teleports until Round 3.\n- **In-Combat *CME* Action Tax:** If you cannot pre-cast *Conjure Minor Elementals* before Initiative, spending an Action to cast it mid-fight gives up a full round of attacks—use *Spirit Shroud* for surprise skirmishes.\n- **Low Strength Saves (`-1`):** Vulnerable to grapples, shoves, and forced movement—keep *Misty Step* or a *Blessing of the Raven Queen* charge in reserve to break free cleanly."
+    }
+  ]
+}
