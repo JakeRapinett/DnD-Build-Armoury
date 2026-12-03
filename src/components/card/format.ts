@@ -29,8 +29,13 @@ export function classSplitText(classes: readonly ClassSplit[]): string {
     .join(' / ');
 }
 
-export function classSpeciesText(b: Pick<Build, 'classes' | 'species'>): string {
-  return `${classSplitText(b.classes)} \u00B7 ${b.species}`;
+/** "species · background", background only when present. */
+export function speciesText(b: Pick<Build, 'species' | 'background'>): string {
+  return b.background ? `${b.species} \u00B7 ${b.background}` : b.species;
+}
+
+export function classSpeciesText(b: Pick<Build, 'classes' | 'species' | 'background'>): string {
+  return `${classSplitText(b.classes)} \u00B7 ${speciesText(b)}`;
 }
 
 export function tierBadgeText(b: Pick<Build, 'tier' | 'onlineLevel'>): string {

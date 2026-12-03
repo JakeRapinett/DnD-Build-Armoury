@@ -44,6 +44,7 @@ export interface Build {
   tagline: string;
   edition: Edition;
   species: string;
+  background?: string; // e.g. "Scribe (Skilled)"
   classes: ClassSplit[];
   role: Role[];
   range: Range[];
@@ -53,14 +54,17 @@ export interface Build {
   image?: BuildImage;
   onlineLevel: number; // integer 1-20
   tier: Tier;
-  dndbeyondUrl: string; // starts with https://www.dndbeyond.com/
+  dndbeyondUrl?: string; // optional; when present starts with https://www.dndbeyond.com/
   sheetPublic: boolean;
   pdfs: BuildPdf[];
   tableNotes: string[];
   pitch: string;
+  signatureMoment: string;
+  signatureKit: string;
   coreLoop: string;
   milestones: string;
-  caveats: string;
+  partySynergy: string;
+  weaknesses: string;
 }
 
 export interface BuildsFile {

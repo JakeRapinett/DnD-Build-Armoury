@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { classSplitText } from '../card/format';
+import { classSplitText, speciesText } from '../card/format';
 import type { Build } from '../../types/build';
 import { useImageOk } from '../card/useImageOk';
 import Markdown from './Markdown';
-import { EXTERNAL_LINK, fullImageUrl, pdfHref, trapIndex } from './logic';
+import { EXTERNAL_LINK, detailSections, fullImageUrl, pdfHref, showSheetHint, trapIndex } from './logic';
 import './detail.css';
 
 interface Props {
@@ -76,7 +76,7 @@ export default function DetailPanel({ build, onClose }: Props) {
       )}
       <h2 id="detail-title">{build.name}</h2>
       <p className="detail-tagline">{build.tagline}</p>
-      <p className="detail-split">{classSplitText(build.classes)} · {build.species}</p>
+      <p className="detail-split">{classSplitText(build.classes)} · {speciesText(build)}</p>
       <div className="detail-chips">
         {build.role.map((r) => <span key={r} className="tag tag-role">{r}</span>)}
         {build.range.map((r) => <span key={r} className="tag">{r}</span>)}
@@ -87,25 +87,29 @@ export default function DetailPanel({ build, onClose }: Props) {
       </div>
 
       <div className="detail-actions">
-        <a className="btn primary" href={build.dndbeyondUrl} {...EXTERNAL_LINK}>Open D&amp;D Beyond</a>
+        {build.dndbeyondUrl && (
+          <a className="btn primary" href={build.dndbeyondUrl} {...EXTERNAL_LINK}>Open D&amp;D Beyond</a>
+        )}
         {build.pdfs.map((p) => (
           <a key={p.file} className="btn" href={pdfHref(p.file)} {...EXTERNAL_LINK}>{p.label}</a>
         ))}
       </div>
-      {!build.sheetPublic && (
+      {showSheetHint(build) && (
         <p className="detail-hint">
           This character sheet is not public, so the D&amp;D Beyond link may ask you to sign in or show nothing.
           Use the PDFs where available.
         </p>
       )}
 
-      <Section title="Pitch" text={build.pitch} />
-      <Section title="Core Loop" text={build.coreLoop} />
-      <Section title="Key Milestones" text={build.milestones} />
-      <Section title="Table Caveats" text={build.caveats} />
+      {detailSections(build).map((s) => (
+        <section key={s.key} className={s.style === 'moment' ? 'detail-moment' : undefined}>
+          <h3>{s.title}</h3>
+          <Markdown>{s.text}</Markdown>
+        </section>
+      ))}
       {build.tableNotes.length > 0 && (
-        <section>
-          <h3>Table notes</h3>
+        <section className="detail-table-notes">
+          <h3>Table notes (check with your DM)</h3>
           <ul className="detail-notes">
             {build.tableNotes.map((n, i) => <li key={i}>{n}</li>)}
           </ul>
@@ -115,12 +119,3 @@ export default function DetailPanel({ build, onClose }: Props) {
   );
 }
 
-function Section({ title, text }: { title: string; text: string }) {
-  if (!text.trim()) return null;
-  return (
-    <section>
-      <h3>{title}</h3>
-      <Markdown>{text}</Markdown>
-    </section>
-  );
-}

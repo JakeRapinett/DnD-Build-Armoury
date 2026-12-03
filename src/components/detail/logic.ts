@@ -30,6 +30,36 @@ export function fullImageUrl(b: Pick<Build, 'image'>): string | null {
   return b.image ? assetUrl(encodePath(b.image.full)) : null;
 }
 
+export type SectionStyle = 'text' | 'moment';
+
+export interface DetailSection {
+  key: 'pitch' | 'signatureMoment' | 'signatureKit' | 'coreLoop' | 'milestones' | 'partySynergy' | 'weaknesses';
+  title: string;
+  text: string;
+  style: SectionStyle;
+}
+
+type SectionSource = Pick<Build, 'pitch' | 'signatureMoment' | 'signatureKit' | 'coreLoop' | 'milestones' | 'partySynergy' | 'weaknesses'>;
+
+/** Body sections in display order. Empty or whitespace-only sections are left out. */
+export function detailSections(b: SectionSource): DetailSection[] {
+  const all: DetailSection[] = [
+    { key: 'pitch', title: 'Pitch', text: b.pitch, style: 'text' },
+    { key: 'signatureMoment', title: 'Signature Moment', text: b.signatureMoment, style: 'moment' },
+    { key: 'signatureKit', title: 'Signature Kit', text: b.signatureKit, style: 'text' },
+    { key: 'coreLoop', title: 'Core Loop', text: b.coreLoop, style: 'text' },
+    { key: 'milestones', title: 'Key Milestones', text: b.milestones, style: 'text' },
+    { key: 'partySynergy', title: 'Party Synergy', text: b.partySynergy, style: 'text' },
+    { key: 'weaknesses', title: 'Weaknesses & watch-outs', text: b.weaknesses, style: 'text' },
+  ];
+  return all.filter((s) => (s.text ?? '').trim() !== '');
+}
+
+/** The D&D Beyond hint only makes sense when there is a link to hint about. */
+export function showSheetHint(b: Pick<Build, 'dndbeyondUrl' | 'sheetPublic'>): boolean {
+  return !!b.dndbeyondUrl && !b.sheetPublic;
+}
+
 export type KeyAction = 'closeHelp' | 'closeDrawer' | 'closeDetail' | 'focusSearch' | 'toggleHelp';
 
 export interface KeyInput {

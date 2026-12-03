@@ -7,6 +7,7 @@
       "tagline": "SAMPLE: placeholder tagline.",
       "edition": "5.5e (2024)",
       "species": "Shadar-kai",
+      "background": "Placeholder background (Skilled)",
       "classes": [
         { "class": "Fighter", "level": 1 },
         { "class": "Wizard", "subclass": "Bladesinger", "level": "X" }
@@ -27,9 +28,12 @@
       "pdfs": [],
       "tableNotes": ["SAMPLE: placeholder table note one.", "SAMPLE: placeholder table note two."],
       "pitch": "SAMPLE placeholder pitch. Not real build data.",
+      "signatureMoment": "SAMPLE placeholder moment. Two short sentences at most.",
+      "signatureKit": "- SAMPLE placeholder kit item one.\n- SAMPLE placeholder kit item two.",
       "coreLoop": "- SAMPLE placeholder loop step.",
       "milestones": "| Level | What you get | Why it matters |\n| :--- | :--- | :--- |\n| 1 | SAMPLE | SAMPLE |",
-      "caveats": "- SAMPLE placeholder caveat."
+      "partySynergy": "- SAMPLE placeholder synergy.",
+      "weaknesses": "- SAMPLE placeholder weakness."
     },
     {
       "id": "noble-genies-palalock",
@@ -48,14 +52,16 @@
       "casting": "Half",
       "onlineLevel": 6,
       "tier": "Tier 2",
-      "dndbeyondUrl": "https://www.dndbeyond.com/characters/2",
       "sheetPublic": false,
       "pdfs": [{ "label": "Level 6", "file": "pdfs/sample-noble-genies-lvl6.pdf" }],
       "tableNotes": [],
       "pitch": "SAMPLE placeholder pitch. Not real build data.",
+      "signatureMoment": "",
+      "signatureKit": "",
       "coreLoop": "",
       "milestones": "",
-      "caveats": ""
+      "partySynergy": "",
+      "weaknesses": ""
     },
     {
       "id": "vengeance-lockadin",
@@ -79,9 +85,12 @@
       "pdfs": [],
       "tableNotes": [],
       "pitch": "SAMPLE placeholder pitch. Not real build data.",
+      "signatureMoment": "",
+      "signatureKit": "",
       "coreLoop": "",
       "milestones": "",
-      "caveats": ""
+      "partySynergy": "",
+      "weaknesses": ""
     },
     {
       "id": "undead-death-knight",
@@ -105,9 +114,12 @@
       "pdfs": [],
       "tableNotes": [],
       "pitch": "SAMPLE placeholder pitch. Not real build data.",
+      "signatureMoment": "",
+      "signatureKit": "",
       "coreLoop": "",
       "milestones": "",
-      "caveats": ""
+      "partySynergy": "",
+      "weaknesses": ""
     },
     {
       "id": "hollow-warden-skirmisher",
@@ -131,9 +143,12 @@
       "pdfs": [],
       "tableNotes": [],
       "pitch": "SAMPLE placeholder pitch. Not real build data.",
+      "signatureMoment": "",
+      "signatureKit": "",
       "coreLoop": "",
       "milestones": "",
-      "caveats": ""
+      "partySynergy": "",
+      "weaknesses": ""
     }
   ]
 }

@@ -25,3 +25,6 @@
 @media (prefers-reduced-motion: reduce) {
   .detail-panel { animation: none; }
 }
+.detail-moment .md { font-style: italic; margin: 0; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 var(--radius) var(--radius) 0; }
+.detail-table-notes { margin-top: 18px; padding: 8px 12px; border: 1px solid var(--ribbon); border-radius: var(--radius); }
+.detail-table-notes h3 { margin-top: 0; color: var(--danger); }
