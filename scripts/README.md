@@ -24,7 +24,7 @@ Exit codes: 0 success, 1 validation, privacy or write failure (nothing is writte
 
 ## Privacy check
 
-Fails on LAN IPs, email addresses and deny-listed words in any build's output. Deny-list sources: `PRIVACY_DENY` (comma separated, env or `.env`) and a `.privacy-deny.txt` in the repo root (one word per line, `#` comments; `PRIVACY_DENY_FILE` overrides the path). Add `.privacy-deny.txt` to `.gitignore` if it holds anything you do not want public. The check covers the JSON text only. It does not read inside PDFs or images.
+Fails on LAN IPs, loopback and link-local addresses, `localhost`, Windows and POSIX user paths (`C:\Users\...`, `/home/...`), email addresses and deny-listed words in any build's output. Sync prints a warning when no deny-list words are configured, and a warning for each note in `Builds/` that is skipped (no frontmatter, `type` not exactly `build`, invalid YAML). Deny-list sources: `PRIVACY_DENY` (comma separated, env or `.env`) and a `.privacy-deny.txt` in the repo root (one word per line, `#` comments; `PRIVACY_DENY_FILE` overrides the path). `.privacy-deny.txt` is in `.gitignore`. Better, keep the list outside the repo and set `PRIVACY_DENY_FILE` to its path in `.env`. The check covers the JSON text only. It does not read inside PDFs or images.
 
 ## Known limits
 

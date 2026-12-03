@@ -2,7 +2,7 @@
 
 A static gallery of D&D 5.5e theory-craft builds for a friend group. Authored in Obsidian, compiled by a sync script, published to GitHub Pages.
 
-> **Status (branch `feature/integration`, local only, nothing pushed).** The contract, sync script, gallery UI and detail panel, and the Pages workflow are built and merged on this branch. Tests, typecheck and production build pass. The UI has **not been checked in a browser**. There is **no `src/data/builds.json` yet**; the author creates it by running sync against the vault. Launch builds (T1.3) are pending. This README is the source of truth for current state; detail is in `docs/spec/`, and the evidence for this state is in `docs/progress/integration.md`.
+> **Status (branch `feature/integration`, local only, nothing pushed).** The contract, sync script, gallery UI and detail panel, and the Pages workflow are built and merged on this branch. Tests, typecheck and production build pass. The UI has **not been checked in a browser**. There is **no `src/data/builds.json` yet**; the author creates it by running sync against the vault. CI fails until it is committed. Launch builds (T1.3) are pending. This README is the source of truth for current state; detail is in `docs/spec/`, and the evidence for this state is in `docs/progress/integration.md`.
 
 ## What exists
 
@@ -10,7 +10,7 @@ A static gallery of D&D 5.5e theory-craft builds for a friend group. Authored in
 - **Sync** (`scripts/sync_builds.py`): reads published notes from the vault, validates against the taxonomy and schema, runs a privacy check (LAN IPs, emails, deny-list words), converts art to WebP, copies PDFs, and writes `src/data/builds.json`. Nothing is written if validation fails. See `scripts/README.md`.
 - **Gallery:** build cards, shelves grouped by a chosen field, sidebar filters, search, filter/search/selection state in the URL hash.
 - **Detail panel:** Markdown sections, links, PDF links, theme toggle (dark/light), help overlay, keyboard map, focus trap.
-- **Deploy:** `.github/workflows/pages.yml` runs `npm ci`, `npm test`, `npm run build` and deploys `dist/` on push to `main`. `SETUP.md` has the step-by-step.
+- **Deploy:** `.github/workflows/pages.yml` checks `src/data/builds.json` and its assets (`scripts/check_data.mjs`), runs `npm test` and `npm run build`, runs the sync pytest suite in a separate job, and deploys `dist/` on push to `main`. Pull requests run the checks only. `SETUP.md` has the step-by-step.
 
 Not built: party planner, list view and sort, compare (Phase 4).
 

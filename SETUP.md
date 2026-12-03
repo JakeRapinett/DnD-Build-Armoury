@@ -69,7 +69,7 @@ The CI runner has no vault and no Python. It builds from what is committed. Befo
 1. Run `npm.cmd run sync`.
 2. Commit `src/data/builds.json`, `public/art/` and `public/pdfs/`.
 
-`src/data/builds.json` is required at runtime. If it is absent, the production build still succeeds (the data file is loaded through a glob), but the deployed site throws "src/data/builds.json is missing" on load. In CI, `npm test` validates the file against `shared/builds.schema.json`, so a malformed file fails the workflow before anything is deployed.
+`src/data/builds.json` is required at runtime. If it is absent, the production build still succeeds (the data file is loaded through a glob), but the deployed site would show the empty state ("No builds have been published yet"). CI therefore fails when the file is absent or when an image or PDF path in it has no file under `public/` (`scripts/check_data.mjs`). In CI, `npm test` validates the file against `shared/builds.schema.json`, so a malformed file fails the workflow before anything is deployed.
 
 ## 7. Create the repo and push
 
@@ -82,7 +82,7 @@ git push -u origin main
 
 ## 8. Enable Pages
 
-Repo Settings, Pages, Source: **GitHub Actions**. The workflow `.github/workflows/pages.yml` runs on every push to `main` and can be started manually from the Actions tab (`workflow_dispatch`).
+Repo Settings, Pages, Source: **GitHub Actions**. The workflow `.github/workflows/pages.yml` runs on every push to `main` (and runs tests and build, without deploying, on pull requests) and can be started manually from the Actions tab (`workflow_dispatch`).
 
 The site appears at `https://<user>.github.io/build-armoury/`.
 
@@ -102,5 +102,5 @@ The repo and the site are public. Before each push:
 Everything is authored in the vault; do not edit `public/` by hand.
 
 - Image: set `image` in the build note's frontmatter, or embed the first image with `![[file.png]]`. Sync finds it by file name in the vault and writes WebP files to `public/art/`.
-- PDF: list it under `pdfs` in the frontmatter, with the path relative to the vault root. Sync copies it to `public/pdfs/`. Two PDFs with the same file name from different folders are an error.
+- PDF: list it under `pdfs` in the frontmatter, with the path relative to the vault root. Sync copies it to `public/pdfs/`. The copied file is renamed to a lowercase slug of its name (`Foo #1.pdf` becomes `foo-1.pdf`). Two PDFs that slug to the same name are an error.
 - Run `npm.cmd run sync -- --dry-run`, then `npm.cmd run sync`, commit the changes and push. Files no published build references are removed from `public/` by sync.

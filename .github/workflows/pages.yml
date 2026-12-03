@@ -3,12 +3,12 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Pull requests run tests and the build only; the deploy job is skipped.
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # Never cancel a deploy that is already running.
 concurrency:
@@ -18,25 +18,48 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      CI: true
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      # Includes the builds.json schema check (D4).
+      # Sync output is committed (no vault in CI). Fail if it is absent or points at missing art/PDFs (R2 M1).
+      - name: Check builds.json and its assets
+        run: node scripts/check_data.mjs
+      # Includes the builds.json schema check (D4); it does not skip under CI.
       - run: npm test
       # vite.config.ts uses base './', so the output works under /<repo>/ with no override.
       - run: npm run build
       - uses: actions/configure-pages@v6
+        if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
         with:
           path: dist
 
-  deploy:
-    needs: build
+  sync-tests:
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+      - run: pip install -r scripts/requirements.txt pytest
+      - run: python -m pytest scripts -q
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: [build, sync-tests]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
