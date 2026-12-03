@@ -1,0 +1,256 @@
+import json
+import shutil
+import sys
+from pathlib import Path
+
+import pytest
+from PIL import Image
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parent.parent
+sys.path.insert(0, str(REPO / "scripts"))
+import sync_builds as sb  # noqa: E402
+
+FIXTURE_VAULT = HERE / "fixtures" / "vault"
+
+
+class Env:
+    def __init__(self, tmp: Path):
+        self.root = tmp / "repo"
+        self.vault = tmp / "vault"
+        shutil.copytree(REPO / "shared", self.root / "shared")
+        shutil.copytree(FIXTURE_VAULT, self.vault)
+
+    def run(self, *extra):
+        return sb.main(["--repo-root", str(self.root), "--vault", str(self.vault), *extra])
+
+    @property
+    def out(self):
+        return self.root / "src" / "data" / "builds.json"
+
+    def data(self):
+        return json.loads(self.out.read_text(encoding="utf-8"))
+
+    def note(self, name):
+        return self.vault / "Builds" / name
+
+    def edit(self, name, old, new):
+        p = self.note(name)
+        t = p.read_text(encoding="utf-8")
+        assert old in t
+        p.write_text(t.replace(old, new), encoding="utf-8", newline="\n")
+
+
+@pytest.fixture
+def env(tmp_path, monkeypatch):
+    monkeypatch.delenv("PRIVACY_DENY", raising=False)
+    monkeypatch.delenv("PRIVACY_DENY_FILE", raising=False)
+    return Env(tmp_path)
+
+
+def test_happy_path(env):
+    assert env.run() == 0
+    d = env.data()
+    assert d["schema"] == 1 and "generated" not in d
+    assert [b["id"] for b in d["builds"]] == ["alpha-striker", "beta-support"]
+    a = d["builds"][0]
+    assert a["image"] == {"card": "art/alpha-striker-card.webp", "full": "art/alpha-striker-full.webp"}
+    assert a["pdfs"] == [{"label": "Level 5", "file": "pdfs/sample.pdf"}]
+    assert a["pitch"] == "Pitch with a Some Note and an alias link."
+    assert a["coreLoop"].startswith("- Step one") and "![[" not in a["coreLoop"] and "### Sub heading stays" in a["coreLoop"]
+    assert "Random" not in json.dumps(a)
+    assert a["classes"][1] == {"class": "Wizard", "subclass": "Bladesinger", "level": "X"}
+    assert list(a)[:3] == ["id", "name", "tagline"]
+    b = d["builds"][1]
+    assert b["role"] == ["Support", "Control"] and b["id"] == "beta-support" and b["name"] == "Béta Support"
+    assert (env.root / "public" / "pdfs" / "sample.pdf").is_file()
+
+
+def test_output_bytes_utf8_lf_no_bom(env):
+    env.run()
+    raw = env.out.read_bytes()
+    assert not raw.startswith(b"\xef\xbb\xbf") and b"\r" not in raw and raw.endswith(b"\n")
+    assert "Béta" in raw.decode("utf-8")
+
+
+def test_idempotent_and_skip_unchanged(env):
+    env.run()
+    first = env.out.read_bytes()
+    art = env.root / "public" / "art" / "alpha-striker-card.webp"
+    m1 = art.stat().st_mtime_ns
+    assert env.run() == 0
+    assert env.out.read_bytes() == first
+    assert art.stat().st_mtime_ns == m1
+
+
+def test_images_resized_and_stripped(env):
+    env.run()
+    card = env.root / "public" / "art" / "alpha-striker-card.webp"
+    full = env.root / "public" / "art" / "alpha-striker-full.webp"
+    with Image.open(card) as c, Image.open(full) as f:
+        assert c.size == (460, 575) and f.size == (1200, 1500)
+        assert not c.info.get("exif") and not c.info.get("icc_profile")
+    assert b"SECRET-GENERATOR-PROMPT" not in card.read_bytes() + full.read_bytes()
+    manifest = json.loads((env.root / "public" / "art" / "manifest.json").read_text())
+    assert set(manifest) == {"alpha-striker", "beta-support"}
+
+
+def test_dry_run_writes_nothing(env, capsys):
+    assert env.run("--dry-run") == 0
+    assert not (env.root / "src").exists() and not (env.root / "public").exists()
+    out = capsys.readouterr().out
+    assert "published builds: 2" in out and "skipped unpublished: 1" in out
+
+
+def test_orphans_removed(env):
+    env.run()
+    art, pdfs = env.root / "public" / "art", env.root / "public" / "pdfs"
+    (art / "old-card.webp").write_bytes(b"x")
+    (pdfs / "old.pdf").write_bytes(b"x")
+    (pdfs / ".gitkeep").write_bytes(b"")
+    env.run()
+    assert not (art / "old-card.webp").exists() and not (pdfs / "old.pdf").exists()
+    assert (art / "manifest.json").exists() and (pdfs / ".gitkeep").exists()
+
+
+def test_unpublish_removes_assets(env):
+    env.run()
+    env.edit("Alpha Striker.md", "published: true", "published: false")
+    env.run()
+    assert [b["id"] for b in env.data()["builds"]] == ["beta-support"]
+    assert not (env.root / "public" / "pdfs" / "sample.pdf").exists()
+    assert not (env.root / "public" / "art" / "alpha-striker-card.webp").exists()
+
+
+@pytest.mark.parametrize("old,new,msg", [
+    ("casting: Full", "casting: Quarter", "casting"),
+    ("tier: Tier 2", "tier: Tier 9", "tier"),
+    ("tagline: SAMPLE tagline alpha", "tagline:", "tagline"),
+    ("role: [Striker]", "role: [Wizard]", "role"),
+    ("level: X}", "level: x}", "classes[2].level"),
+    ("online_level: 5", "online_level: 25", "online_level"),
+    ("https://www.dndbeyond.com/characters/1", "https://dnd.beyond/x", "dndbeyond_url"),
+    ("https://www.dndbeyond.com/characters/1", "https://www.dndbeyond.com.evil.test/x", "dndbeyond_url"),
+    ("pdfs/sample.pdf", "pdfs/missing.pdf", "pdfs[1].file"),
+    ("pdfs/sample.pdf", "../outside.pdf", "outside the vault"),
+    ("## Pitch", "## Nothing", "Pitch"),
+])
+def test_validation_errors(env, capsys, old, new, msg):
+    env.edit("Alpha Striker.md", old, new)
+    (env.vault.parent / "outside.pdf").write_bytes(b"%PDF-")
+    assert env.run() == 1
+    err = capsys.readouterr().err
+    assert "Alpha Striker.md" in err and msg in err
+    assert not env.out.exists()
+
+
+def test_duplicate_name_case_insensitive(env, capsys):
+    env.edit("Beta Support.md", "name: Béta Support", "name: ALPHA striker")
+    assert env.run() == 1
+    assert "duplicate" in capsys.readouterr().err
+
+
+def test_slug_collision(env, capsys):
+    env.edit("Beta Support.md", "name: Béta Support", "name: Alpha  Striker!")
+    assert env.run() == 1
+    assert "collides" in capsys.readouterr().err
+
+
+def test_image_ambiguous_and_dot_folders(env, capsys):
+    hidden = env.vault / ".trash"
+    hidden.mkdir()
+    shutil.copy(env.vault / "images" / "test-art.png", hidden / "test-art.png")
+    assert env.run() == 0  # dot-folder copy ignored
+    (env.vault / "pdfs" / "test-art.png").write_bytes((env.vault / "images" / "test-art.png").read_bytes())
+    assert env.run() == 1
+    assert "matched 2 files" in capsys.readouterr().err
+
+
+def test_image_missing(env, capsys):
+    env.edit("Beta Support.md", "image: test-art.png", "image: nope.png")
+    assert env.run() == 1
+    assert "matched 0 files" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("text,kind", [
+    ("Host at 192.168.1.20 now", "LAN IP"),
+    ("Host 10.0.0.5", "LAN IP"),
+    ("Host 172.20.3.4", "LAN IP"),
+    ("mail me@example.com", "email"),
+])
+def test_privacy_blocks(env, capsys, text, kind):
+    env.edit("Alpha Striker.md", "- A caveat", f"- {text}")
+    assert env.run() == 1
+    assert kind in capsys.readouterr().err
+    assert not env.out.exists()
+
+
+def test_privacy_allows_public_ip_and_versions(env):
+    env.edit("Alpha Striker.md", "- A caveat", "- 8.8.8.8 and 172.32.0.1 and v1.2.3.4")
+    assert env.run() == 0
+
+
+def test_privacy_deny_env_and_file(env, capsys, monkeypatch):
+    monkeypatch.setenv("PRIVACY_DENY", "testfolk, other")
+    assert env.run() == 1
+    assert "deny-listed word 'testfolk'" in capsys.readouterr().err
+    monkeypatch.delenv("PRIVACY_DENY")
+    (env.root / ".privacy-deny.txt").write_text("# comment\nTESTFOLK\n", encoding="utf-8")
+    assert env.run() == 1
+    assert "deny-listed" in capsys.readouterr().err
+
+
+def test_refuses_vault_inside_repo(env, capsys):
+    inside = env.root / "vault-copy"
+    shutil.copytree(env.vault, inside)
+    assert sb.main(["--repo-root", str(env.root), "--vault", str(inside)]) == 2
+    assert "inside the repo" in capsys.readouterr().err
+
+
+def test_vault_from_dotenv(env, monkeypatch):
+    monkeypatch.delenv("VAULT_PATH", raising=False)
+    (env.root / ".env").write_text(f'VAULT_PATH="{env.vault}"\n', encoding="utf-8")
+    assert sb.main(["--repo-root", str(env.root)]) == 0
+
+
+def test_missing_vault_path(env, monkeypatch, capsys):
+    monkeypatch.delenv("VAULT_PATH", raising=False)
+    assert sb.main(["--repo-root", str(env.root)]) == 2
+
+
+def test_pdf_basename_collision(env, capsys):
+    other = env.vault / "other"
+    other.mkdir()
+    (other / "sample.pdf").write_bytes(b"%PDF-2")
+    env.edit("Beta Support.md", "pdfs:\n", "pdfs:\n  - {label: B, file: other/sample.pdf}\n")
+    assert env.run() == 1
+    assert "base name" in capsys.readouterr().err
+
+
+def test_pdf_metadata_and_size_warnings(env, capsys):
+    p = env.vault / "pdfs" / "sample.pdf"
+    p.write_bytes(p.read_bytes() + b"1 0 obj<</Author (Someone)>>endobj")
+    assert env.run() == 0
+    assert "/Author" in capsys.readouterr().out
+    p.write_bytes(b"%PDF-" + b"0" * (11 * 1024 * 1024))
+    env.run()
+    assert "10 MB" in capsys.readouterr().out
+
+
+def test_locked_replace_keeps_old_and_fails(env, monkeypatch, capsys):
+    env.run()
+    old = env.out.read_bytes()
+    env.edit("Alpha Striker.md", "SAMPLE tagline alpha", "changed tagline")
+
+    def boom(a, b):
+        raise PermissionError("locked")
+    monkeypatch.setattr(sb.os, "replace", boom)
+    assert env.run() == 1
+    assert env.out.read_bytes() == old
+    assert not list(env.out.parent.glob("*.tmp"))
+
+
+def test_wikilink_and_slug_helpers():
+    assert sb.slugify("  Béta -- Ünï  Build! ") == "beta-uni-build"
+    assert sb.slugify("日本") == ""
+    assert sb.convert_obsidian("a [[x|y]] b [[z]] ![[pic.PNG|200]] ![[note]]") == "a y b z  note"
