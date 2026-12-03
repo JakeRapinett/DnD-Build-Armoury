@@ -10,18 +10,18 @@ Status: `[ ]` open, `[x]` done. Each item owns its files; nobody else edits them
 
 ## Round 1 - Contract, data layer, scaffold
 - [x] **R1.0 Contract** (branch `feature/contract`). Owns `docs/spec/*`, `shared/*`, `src/types/build.ts`, `tests/fixtures/builds.sample.json`, vault template and Home. Delivers `taxonomy.json`, `builds.schema.json`, TS types, sample fixture, settled spec. Depends on: nothing.
-- [ ] **R1.1 Data layer** (T1.2, T1.2b, S6 privacy check, S7 dry-run, S10, S11). Owns `scripts/*` (including `scripts/requirements.txt` and `scripts/tests/`), `public/art`, `public/pdfs`. Depends on R1.0. Does not run against the real vault except one read-only run when the author asks.
-- [ ] **R1.2 App scaffold** (T2.1, T2.2). Owns `package.json`, `package-lock.json`, vite and tsconfig files, `index.html`, `src/theme`, `src/store`, `src/lib`, vitest config and tests (including the taxonomy/type equality test and the `ajv` schema test), `.gitignore`, `.nvmrc`. Depends on R1.0. Must list `@fontsource/cinzel` and `@fontsource/crimson-text`, `react-markdown`, `ajv`, `vitest`. Commits `package-lock.json`.
+- [x] **R1.1 Data layer** (T1.2, T1.2b, S6 privacy check, S7 dry-run, S10, S11). Owns `scripts/*` (including `scripts/requirements.txt` and `scripts/tests/`), `public/art`, `public/pdfs`. Depends on R1.0. Does not run against the real vault except one read-only run when the author asks.
+- [x] **R1.2 App scaffold** (T2.1, T2.2). Owns `package.json`, `package-lock.json`, vite and tsconfig files, `index.html`, `src/theme`, `src/store`, `src/lib`, vitest config and tests (including the taxonomy/type equality test and the `ajv` schema test), `.gitignore`, `.nvmrc`. Depends on R1.0. Must list `@fontsource/cinzel` and `@fontsource/crimson-text`, `react-markdown`, `ajv`, `vitest`. Commits `package-lock.json`.
 
 R1.1 and R1.2 run in parallel; their file sets are disjoint.
 
 ## Round 2 - Gallery
-- [ ] **R2a Cards, shelves, sidebar, search** (G1, G2, G3, G5, G12). Depends on R1.2. Starts from fixture data.
-- [ ] **R2b Detail panel, Markdown, theme toggle, keyboard** (G4, G6 selected build, G7, G8, responsive pass). Depends on R2a merged, or a stubbed panel interface.
+- [x] **R2a Cards, shelves, sidebar, search** (G1, G2, G3, G5, G12). Depends on R1.2. Starts from fixture data.
+- [x] **R2b Detail panel, Markdown, theme toggle, keyboard** (G4, G6 selected build, G7, G8, responsive pass). Depends on R2a merged, or a stubbed panel interface.
 - [ ] Independent review of R2a and R2b by code reading, vitest and `npm run build`. The author checks the UI visually.
 
 ## Round 3 - Ship
-- [ ] **R3 Pages, docs, scan** (T3.1, T3.2). Workflow per 02-design Deploy, sub-path check, README and SETUP written to match reality, privacy scan, create the GitHub repo and push (the author enables Pages).
+- [ ] **R3 Pages, docs, scan** (T3.1, T3.2). Done on `feature/integration`: workflow, SETUP.md and README written, sub-path fetch check, privacy scan. Open: create the GitHub repo and push, author enables Pages. Workflow per 02-design Deploy, sub-path check, README and SETUP written to match reality, privacy scan, create the GitHub repo and push (the author enables Pages).
 - [ ] **T1.3 Five launch builds** (author-dependent). Drafted by the assistant from the brief, edited by the author in the vault, then synced. Must finish before R3 ships. Blocked on Q13.
 
 ## Phase 4 - Extras
