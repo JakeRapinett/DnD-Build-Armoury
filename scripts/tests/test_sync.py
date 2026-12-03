@@ -224,7 +224,7 @@ def test_pdf_basename_collision(env, capsys):
     (other / "sample.pdf").write_bytes(b"%PDF-2")
     env.edit("Beta Support.md", "pdfs:\n", "pdfs:\n  - {label: B, file: other/sample.pdf}\n")
     assert env.run() == 1
-    assert "base name" in capsys.readouterr().err
+    assert "public name" in capsys.readouterr().err
 
 
 def test_pdf_metadata_and_size_warnings(env, capsys):
@@ -254,3 +254,115 @@ def test_wikilink_and_slug_helpers():
     assert sb.slugify("  Béta -- Ünï  Build! ") == "beta-uni-build"
     assert sb.slugify("日本") == ""
     assert sb.convert_obsidian("a [[x|y]] b [[z]] ![[pic.PNG|200]] ![[note]]") == "a y b z  note"
+
+
+# ---- R2 review fixes ----
+
+@pytest.mark.parametrize("text,kind", [
+    (r"see C:\Users\someone\Documents", "user path"),
+    ("see /home/someone/notes", "user path"),
+    ("see /Users/someone/notes", "user path"),
+    ("host 127.0.0.1", "loopback"),
+    ("host 169.254.10.2", "loopback"),
+    ("open http://localhost:3000", "loopback"),
+])
+def test_privacy_new_patterns_block(env, capsys, text, kind):  # Y6
+    env.edit("Alpha Striker.md", "- A caveat", f"- {text}")
+    assert env.run() == 1
+    assert kind in capsys.readouterr().err
+
+
+def test_privacy_new_patterns_allow_plain_text(env):  # Y6
+    env.edit("Alpha Striker.md", "- A caveat", "- the home page, a users guide, 1127.0.0.1x")
+    assert env.run() == 0
+
+
+def test_deny_file_env_outside_repo(env, capsys, monkeypatch, tmp_path):  # Y1
+    f = tmp_path / "outside-deny.txt"
+    f.write_text("testfolk\n", encoding="utf-8")
+    monkeypatch.setenv("PRIVACY_DENY_FILE", str(f))
+    assert env.run() == 1
+    assert "deny-listed word 'testfolk'" in capsys.readouterr().err
+
+
+def test_gitignore_lists_deny_file():  # Y1
+    assert ".privacy-deny.txt" in (REPO / ".gitignore").read_text(encoding="utf-8").split()
+
+
+def test_empty_deny_list_warns(env, capsys):  # Y2
+    assert env.run() == 0
+    assert "no deny-list words configured" in capsys.readouterr().out
+
+
+def test_deny_list_present_no_warning(env, capsys, monkeypatch):  # Y2
+    monkeypatch.setenv("PRIVACY_DENY", "nobody-here")
+    assert env.run() == 0
+    assert "no deny-list words" not in capsys.readouterr().out
+
+
+def test_skipped_notes_warn_with_reason(env, capsys):  # Y3
+    env.note("No Frontmatter.md").write_text("just text\n", encoding="utf-8")
+    env.note("Wrong Type.md").write_text('---\ntype: "Build"\npublished: true\n---\nx\n', encoding="utf-8")
+    env.note("Bad Yaml.md").write_text("---\nname: [unclosed\n---\nx\n", encoding="utf-8")
+    assert env.run() == 0
+    out = capsys.readouterr().out
+    assert "No Frontmatter.md: skipped, no valid" in out
+    assert "Wrong Type.md: skipped, type is 'Build'" in out
+    assert "Bad Yaml.md: skipped, frontmatter is not valid YAML" in out
+    assert "Plain Note.md: skipped, type is 'note'" in out
+
+
+def test_unreadable_pdf_reports_file(env, monkeypatch, capsys):  # Y4
+    real = Path.read_bytes
+
+    def flaky(self):
+        if self.suffix == ".pdf":
+            raise OSError("online-only file")
+        return real(self)
+    monkeypatch.setattr(Path, "read_bytes", flaky)
+    assert env.run() == 1
+    err = capsys.readouterr().err
+    assert "sample.pdf: cannot read PDF: online-only file" in err
+    assert not env.out.exists()
+
+
+def test_pdf_names_are_slugged(env):  # Y5
+    shutil.copy(env.vault / "pdfs" / "sample.pdf", env.vault / "pdfs" / "Foo #1.PDF")
+    env.edit("Beta Support.md", "pdfs:\n", "pdfs:\n  - {label: B, file: 'pdfs/Foo #1.PDF'}\n")
+    assert env.run() == 0
+    assert {"label": "B", "file": "pdfs/foo-1.pdf"} in env.data()["builds"][1]["pdfs"]
+    assert (env.root / "public" / "pdfs" / "foo-1.pdf").is_file()
+
+
+def test_pdf_slug_collision(env, capsys):  # Y5
+    (env.vault / "other").mkdir()
+    shutil.copy(env.vault / "pdfs" / "sample.pdf", env.vault / "other" / "Sample!.pdf")
+    env.edit("Beta Support.md", "pdfs:\n", "pdfs:\n  - {label: B, file: other/Sample!.pdf}\n")
+    assert env.run() == 1
+    assert "public name 'sample.pdf'" in capsys.readouterr().err
+
+
+def test_manifest_not_a_dict_is_ignored(env):  # Z2
+    art = env.root / "public" / "art"
+    art.mkdir(parents=True)
+    (art / "manifest.json").write_text("[1, 2]", encoding="utf-8")
+    assert env.run() == 0
+
+
+def test_image_wikilink_name_accepted(env):  # Z3
+    env.edit("Beta Support.md", "type: build\n", "type: build\nimage: '[[test-art.png]]'\n")
+    assert env.run() == 0
+    assert "image" in env.data()["builds"][1]
+
+
+def test_templates_folder_excluded_from_image_index(env):  # Z4
+    tpl = env.vault / "99 - Templates"
+    tpl.mkdir()
+    shutil.copy(env.vault / "images" / "test-art.png", tpl / "test-art.png")
+    assert env.run() == 0
+
+
+def test_unquoted_number_names_its_type(env, capsys):  # Z7
+    env.edit("Alpha Striker.md", "name: Alpha Striker", "name: 1984")
+    assert env.run() == 1
+    assert "got int 1984" in capsys.readouterr().err

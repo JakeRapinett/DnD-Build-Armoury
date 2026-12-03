@@ -33,6 +33,7 @@ PDF_WARN_BYTES = 10 * 1024 * 1024
 DNDBEYOND_PREFIX = "https://www.dndbeyond.com/"
 KEEP_FILES = {".gitkeep"}
 MANIFEST = "manifest.json"
+TEMPLATES_DIR = "99 - Templates"
 
 SECTIONS = {"pitch": "pitch", "core loop": "coreLoop",
             "key milestones": "milestones", "table caveats": "caveats"}
@@ -42,6 +43,14 @@ LAN_IP_RE = re.compile(
     r"|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}"
     r"|192\.168\.\d{1,3}\.\d{1,3})(?![\d.]*\d)")
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
+# Y6: user home paths, loopback / link-local addresses and localhost. The check runs on
+# json.dumps text, so a Windows backslash may appear doubled.
+USER_PATH_RE = re.compile(
+    r"(?i)(?:\b[a-z]:\\{1,2}(?:users|documents and settings)\\{1,2}[^\s\\\"]+"
+    r"|(?<![\w.])/(?:home|users)/[^\s/\"]+)")
+LOCAL_HOST_RE = re.compile(
+    r"(?i)(?<![\d.])(?:127\.\d{1,3}\.\d{1,3}\.\d{1,3}|169\.254\.\d{1,3}\.\d{1,3})(?![\d.]*\d)"
+    r"|(?<![\w.-])localhost(?![\w-])")
 
 
 class ConfigError(Exception):
@@ -162,6 +171,8 @@ def index_vault(vault: Path) -> dict:
     idx: dict = {}
     for dirpath, dirnames, filenames in os.walk(vault):
         dirnames[:] = [d for d in dirnames if not d.startswith(".")]
+        if Path(dirpath) == vault:  # Z4: template images must not clash with real ones
+            dirnames[:] = [d for d in dirnames if d.casefold() != TEMPLATES_DIR.casefold()]
         for f in filenames:
             idx.setdefault(f.lower(), []).append(Path(dirpath) / f)
     return idx
@@ -182,7 +193,9 @@ def pdf_metadata_warning(data: bytes):
 def need_str(fm, key, errs):
     v = fm.get(key)
     if not isinstance(v, str) or not v.strip():
-        errs.append(f"{key}: required, non-empty text")
+        # Z7: say what YAML parsed it as (an unquoted 1984 is an int, 2024-05-01 a date)
+        got = f", got {type(v).__name__} {v!r} (quote it in YAML)" if v is not None and not isinstance(v, str) else ""
+        errs.append(f"{key}: required, non-empty text{got}")
         return None
     return v.strip()
 
@@ -303,13 +316,15 @@ def build_from_note(path: Path, fm: dict, body: str, tax: dict, vault: Path,
         if not src.is_file() or src.suffix.lower() != ".pdf":
             errs.append(f"pdfs[{i}].file: '{p['file']}' is not an existing .pdf file")
             continue
-        prev = state["pdf_names"].get(src.name.lower())
+        # Y5: the public name is a slug, so # ? spaces and case never reach a URL
+        pub_name = (slugify(src.stem) or "file") + ".pdf"
+        prev = state["pdf_names"].get(pub_name)
         if prev is not None and prev != src:
-            errs.append(f"pdfs[{i}].file: base name '{src.name}' also used by a different file ({prev.relative_to(vault).as_posix()})")
+            errs.append(f"pdfs[{i}].file: public name '{pub_name}' (from '{src.name}') also used by a different file ({prev.relative_to(vault).as_posix()})")
             continue
-        state["pdf_names"][src.name.lower()] = src
-        plan.pdfs[src.name] = src
-        pdfs.append({"label": p["label"].strip(), "file": f"pdfs/{src.name}"})
+        state["pdf_names"][pub_name] = src
+        plan.pdfs[pub_name] = src
+        pdfs.append({"label": p["label"].strip(), "file": f"pdfs/{pub_name}"})
 
     # image
     image = None
@@ -317,7 +332,8 @@ def build_from_note(path: Path, fm: dict, body: str, tax: dict, vault: Path,
     if img_name is not None and (not isinstance(img_name, str) or not img_name.strip()):
         errs.append("image: must be a file name")
         img_name = None
-    img_name = embed_target(img_name) if img_name else first_image_embed(body)
+    # Z3: accept "[[x.png]]" as well as "x.png"
+    img_name = embed_target(img_name).removeprefix("[[").removesuffix("]]").strip() if img_name else first_image_embed(body)
     if img_name and bid:
         if Path(img_name).suffix.lower() not in IMAGE_EXTS:
             errs.append(f"image: '{img_name}' is not a png, jpg, jpeg, webp or gif")
@@ -386,6 +402,10 @@ def privacy_check(build: dict, deny: list) -> list:
         out.append(f"privacy: LAN IP address '{m.group(0)}'")
     for m in EMAIL_RE.finditer(text):
         out.append(f"privacy: email address '{m.group(0)}'")
+    for m in USER_PATH_RE.finditer(text):
+        out.append(f"privacy: user path '{m.group(0)}'")
+    for m in LOCAL_HOST_RE.finditer(text):
+        out.append(f"privacy: loopback or local address '{m.group(0)}'")
     for w in deny:
         if re.search(r"(?<!\w)" + re.escape(w) + r"(?!\w)", text, re.IGNORECASE):
             out.append(f"privacy: deny-listed word '{w}'")
@@ -439,6 +459,10 @@ def collect(vault: Path, root: Path, tax: dict, schema: dict, deny: list) -> Pla
         plan.manifest_old = json.loads((plan.art_dir / MANIFEST).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         plan.manifest_old = {}
+    if not isinstance(plan.manifest_old, dict):  # Z2
+        plan.manifest_old = {}
+    if not deny:  # Y2
+        plan.warnings.append("privacy: no deny-list words configured (PRIVACY_DENY or a deny file), so name checks are off")
     builds_dir = vault / "Builds"
     if not builds_dir.is_dir():
         raise ConfigError(f"no Builds folder in vault: {builds_dir}")
@@ -451,15 +475,23 @@ def collect(vault: Path, root: Path, tax: dict, schema: dict, deny: list) -> Pla
             plan.errors.append(f"{note.name}: cannot read: {e}")
             continue
         fm_text, body = split_frontmatter(text)
+        # Y3: a note in Builds/ that is not picked up gets a warning with the reason
         if fm_text is None:
+            plan.warnings.append(f"{note.name}: skipped, no valid '---' frontmatter block at the top (exactly three dashes)")
             continue
         try:
             fm = yaml.safe_load(fm_text)
         except yaml.YAMLError as e:
             if re.search(r"^type:\s*build\s*$", fm_text, re.M):
                 plan.errors.append(f"{note.name}: invalid YAML frontmatter: {str(e).splitlines()[0]}")
+            else:
+                plan.warnings.append(f"{note.name}: skipped, frontmatter is not valid YAML: {str(e).splitlines()[0]}")
             continue
-        if not isinstance(fm, dict) or fm.get("type") != "build":
+        if not isinstance(fm, dict):
+            plan.warnings.append(f"{note.name}: skipped, frontmatter is not a set of key: value lines")
+            continue
+        if fm.get("type") != "build":
+            plan.warnings.append(f"{note.name}: skipped, type is {fm.get('type')!r}, expected exactly 'build'")
             continue
         pub = fm.get("published")
         if pub is not True:
@@ -479,7 +511,11 @@ def collect(vault: Path, root: Path, tax: dict, schema: dict, deny: list) -> Pla
 
     total = 0
     for name, src in sorted(plan.pdfs.items()):
-        data = src.read_bytes()
+        try:
+            data = src.read_bytes()
+        except OSError as e:  # Y4: e.g. an online-only file on a cloud drive
+            plan.errors.append(f"{src.name}: cannot read PDF: {e}")
+            continue
         total += len(data)
         who = pdf_metadata_warning(data)
         if who:
@@ -528,8 +564,12 @@ def main(argv=None) -> int:
     data = render(plan.builds)
     manifest_bytes = (json.dumps(dict(sorted(plan.manifest.items())), indent=2) + "\n").encode("utf-8")
 
-    pdf_todo = [n for n, s in sorted(plan.pdfs.items())
-                if not (pdf_dir / n).is_file() or (pdf_dir / n).read_bytes() != s.read_bytes()]
+    try:
+        pdf_todo = [n for n, s in sorted(plan.pdfs.items())
+                    if not (pdf_dir / n).is_file() or (pdf_dir / n).read_bytes() != s.read_bytes()]
+    except OSError as e:  # Y4
+        print(f"error: {getattr(e, 'filename', None) or 'pdf'}: {e}", file=sys.stderr)
+        return 1
     art_stale = stale_files(art_dir, plan.art_keep | {MANIFEST})
     pdf_stale = stale_files(pdf_dir, set(plan.pdfs))
     json_changed = not out_json.is_file() or out_json.read_bytes() != data
@@ -554,7 +594,7 @@ def main(argv=None) -> int:
         for name, blob in plan.art.items():
             atomic_write(art_dir / name, blob)
         for name in pdf_todo:
-            atomic_write(pdf_dir / name, plan.pdfs[name].read_bytes())
+            atomic_write(pdf_dir / name, plan.pdfs[name].read_bytes())  # OSError handled below (Y4)
         if manifest_changed:
             atomic_write(art_dir / MANIFEST, manifest_bytes)
         if json_changed:
