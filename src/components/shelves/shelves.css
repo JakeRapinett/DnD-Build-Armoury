@@ -1,0 +1,11 @@
+.shelf { margin-bottom: 28px; }
+.shelf .plank {
+  display: flex; justify-content: space-between; align-items: baseline; padding: 7px 16px;
+  background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.07) 0 2px, transparent 2px 34px), linear-gradient(180deg, var(--plank-a), var(--plank-b));
+  border: 1px solid #2a1a0c; box-shadow: inset 0 1px 0 rgba(255, 220, 160, 0.25), 0 2px 6px var(--shadow);
+}
+.shelf .plank h2 { font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--plank-text); }
+.shelf-count { opacity: 0.85; }
+.shelf-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--card-w), 100%), var(--card-w))); gap: 18px; padding: 18px 6px 12px; }
+.board { height: 10px; background: linear-gradient(180deg, var(--plank-b), #2a1a0c); box-shadow: 0 6px 8px -4px var(--shadow); border-radius: 0 0 4px 4px; }
+@media (max-width: 480px) { .shelf-row { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
