@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { classSplitText } from '../card/format';
 import type { Build } from '../../types/build';
+import { useImageOk } from '../card/useImageOk';
 import Markdown from './Markdown';
 import { EXTERNAL_LINK, fullImageUrl, pdfHref, trapIndex } from './logic';
 import './detail.css';
@@ -18,6 +19,8 @@ export default function DetailPanel({ build, onClose }: Props) {
   const ref = useRef<HTMLElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const id = build?.id ?? null;
+  const img = build ? fullImageUrl(build) : null;
+  const art = useImageOk(img);
 
   // On open remember the focused card and move focus into the panel; on close give focus back.
   useEffect(() => {
@@ -55,8 +58,6 @@ export default function DetailPanel({ build, onClose }: Props) {
     }
   };
 
-  const img = fullImageUrl(build);
-
   return (
     <aside
       ref={ref}
@@ -70,7 +71,9 @@ export default function DetailPanel({ build, onClose }: Props) {
       <div className="detail-bar">
         <button type="button" className="btn" onClick={onClose} aria-label="Close build details">Close</button>
       </div>
-      {img && <img className="detail-art" src={img} alt={`Artwork for ${build.name}`} />}
+      {img && art.ok && (
+        <img className="detail-art" src={img} alt={`Artwork for ${build.name}`} onError={art.onError} onLoad={art.onLoad} />
+      )}
       <h2 id="detail-title">{build.name}</h2>
       <p className="detail-tagline">{build.tagline}</p>
       <p className="detail-split">{classSplitText(build.classes)} · {build.species}</p>

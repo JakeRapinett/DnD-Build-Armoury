@@ -1,4 +1,5 @@
 import { cardImageUrl, classSpeciesText, crestColour, crestGlyph, footerText, notesLabel, tierBadgeText } from './format';
+import { useImageOk } from './useImageOk';
 import type { Build } from '../../types/build';
 import './card.css';
 
@@ -12,6 +13,7 @@ interface Props {
 
 export default function BuildCard({ build: b, selected, repeated, onSelect }: Props) {
   const img = cardImageUrl(b);
+  const { ok, onError, onLoad } = useImageOk(img);
   return (
     <button
       type="button"
@@ -20,8 +22,8 @@ export default function BuildCard({ build: b, selected, repeated, onSelect }: Pr
       onClick={() => onSelect(b.id)}
     >
       <span className={`crest crest-${crestColour(b.primaryStat)}`}>
-        {img ? (
-          <img className="crest-img" src={img} alt="" loading="lazy" />
+        {img && ok ? (
+          <img className="crest-img" src={img} alt="" loading="lazy" onError={onError} onLoad={onLoad} />
         ) : (
           <span className="crest-glyph" aria-hidden="true">
             {crestGlyph(b.primaryStat)}
