@@ -16,7 +16,6 @@ casting: Full
 image: test-art.png
 online_level: 5
 tier: Tier 2
-dndbeyond_url: https://www.dndbeyond.com/characters/1
 sheet_public: true
 pdfs:
 table_notes:
@@ -29,6 +28,14 @@ tags: [build]
 
 Pitch with a [[Some Note]] and an [[Other Note|alias]] link.
 
+## Signature Moment
+
+SAMPLE moment.
+
+## Signature Kit
+
+- SAMPLE kit item
+
 ## core loop
 
 - Step one
@@ -40,6 +47,10 @@ Pitch with a [[Some Note]] and an [[Other Note|alias]] link.
 | Level | What | Why |
 | :--- | :--- | :--- |
 | 1 | A | B |
+
+## Party Synergy
+
+- SAMPLE synergy
 
 ## Table Caveats
 

@@ -28,6 +28,14 @@ tags: [build]
 
 Pitch with a [[Some Note]] and an [[Other Note|alias]] link.
 
+## Signature Moment
+
+SAMPLE moment.
+
+## Signature Kit
+
+- SAMPLE kit item
+
 ## core loop
 
 - Step one
@@ -39,6 +47,10 @@ Pitch with a [[Some Note]] and an [[Other Note|alias]] link.
 | Level | What | Why |
 | :--- | :--- | :--- |
 | 1 | A | B |
+
+## Party Synergy
+
+- SAMPLE synergy
 
 ## Table Caveats
 

@@ -35,8 +35,11 @@ KEEP_FILES = {".gitkeep"}
 MANIFEST = "manifest.json"
 TEMPLATES_DIR = "99 - Templates"
 
-SECTIONS = {"pitch": "pitch", "core loop": "coreLoop",
-            "key milestones": "milestones", "table caveats": "caveats"}
+SECTIONS = {"pitch": "pitch", "signature moment": "signatureMoment",
+            "signature kit": "signatureKit", "core loop": "coreLoop",
+            "key milestones": "milestones", "party synergy": "partySynergy",
+            "weaknesses & watch-outs": "weaknesses",
+            "table caveats": "weaknesses"}  # legacy heading, same field
 
 LAN_IP_RE = re.compile(
     r"(?<![\d.])(?:10\.\d{1,3}\.\d{1,3}\.\d{1,3}"
@@ -241,9 +244,23 @@ def build_from_note(path: Path, fm: dict, body: str, tax: dict, vault: Path,
     if isinstance(ol, bool) or not isinstance(ol, int) or not 1 <= ol <= 20:
         errs.append(f"online_level: {ol!r} must be an integer 1-20")
 
+    # Optional: absent, null or empty is valid; a non-empty value must still be a D&D Beyond link.
     url = fm.get("dndbeyond_url")
-    if not isinstance(url, str) or not url.startswith(DNDBEYOND_PREFIX) or len(url) <= len(DNDBEYOND_PREFIX):
-        errs.append(f"dndbeyond_url: must start with {DNDBEYOND_PREFIX}")
+    if isinstance(url, str) and not url.strip():
+        url = None
+    if url is not None and (not isinstance(url, str) or not url.startswith(DNDBEYOND_PREFIX)
+                            or len(url) <= len(DNDBEYOND_PREFIX)):
+        errs.append(f"dndbeyond_url: when present must start with {DNDBEYOND_PREFIX}")
+
+    background = fm.get("background")
+    if isinstance(background, str) and not background.strip():
+        background = None
+    if background is not None:
+        if not isinstance(background, str):
+            errs.append(f"background: must be text, got {type(background).__name__} {background!r} (quote it in YAML)")
+            background = None
+        else:
+            background = background.strip()
 
     sheet_public = fm.get("sheet_public", False)
     if not isinstance(sheet_public, bool):
@@ -351,16 +368,21 @@ def build_from_note(path: Path, fm: dict, body: str, tax: dict, vault: Path,
 
     build = {
         "id": bid, "name": name, "tagline": tagline, "edition": edition,
-        "species": species, "classes": classes, "role": role, "range": rng,
+        "species": species, **({"background": background} if background else {}), "classes": classes, "role": role, "range": rng,
         "structure": structure, "primaryStat": stat, "casting": casting,
     }
     if image:
         build["image"] = image
+    build["onlineLevel"] = ol
+    build["tier"] = tier
+    if url:
+        build["dndbeyondUrl"] = url
     build.update({
-        "onlineLevel": ol, "tier": tier, "dndbeyondUrl": url,
         "sheetPublic": sheet_public, "pdfs": pdfs, "tableNotes": [n.strip() for n in notes],
-        "pitch": sections["pitch"], "coreLoop": sections.get("coreLoop", ""),
-        "milestones": sections.get("milestones", ""), "caveats": sections.get("caveats", ""),
+        "pitch": sections["pitch"], "signatureMoment": sections.get("signatureMoment", ""),
+        "signatureKit": sections.get("signatureKit", ""), "coreLoop": sections.get("coreLoop", ""),
+        "milestones": sections.get("milestones", ""), "partySynergy": sections.get("partySynergy", ""),
+        "weaknesses": sections.get("weaknesses", ""),
     })
     return build
 

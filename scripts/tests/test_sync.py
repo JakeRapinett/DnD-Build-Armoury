@@ -366,3 +366,57 @@ def test_unquoted_number_names_its_type(env, capsys):  # Z7
     env.edit("Alpha Striker.md", "name: Alpha Striker", "name: 1984")
     assert env.run() == 1
     assert "got int 1984" in capsys.readouterr().err
+
+
+# ---- template v2 (R5)
+
+def test_new_sections_and_background(env):
+    assert env.run() == 0
+    a = env.data()["builds"][0]
+    assert a["background"] == "Scribe (Skilled)"
+    assert a["signatureMoment"] == "SAMPLE moment."
+    assert a["signatureKit"] == "- SAMPLE kit item"
+    assert a["partySynergy"] == "- SAMPLE synergy"
+    assert a["weaknesses"] == "- A caveat"
+    assert "caveats" not in a
+    keys = list(a)
+    assert keys.index("background") == keys.index("species") + 1
+
+
+def test_legacy_table_caveats_heading_maps_to_weaknesses(env):
+    assert env.run() == 0
+    b = env.data()["builds"][1]  # fixture note still uses '## Table Caveats'
+    assert b["weaknesses"] == "- A caveat"
+    assert "background" not in b
+    assert b["signatureMoment"] == "SAMPLE moment."  # present in the generated note, so mapped too
+
+
+def test_absent_sections_are_empty_strings(env):
+    p = env.note("Beta Support.md")
+    t = p.read_text(encoding="utf-8")
+    p.write_text(t[: t.index("## Signature Moment")] + "## Key Milestones\n\n| A |\n| :-- |\n| 1 |\n", encoding="utf-8", newline="\n")
+    assert env.run() == 0
+    b = env.data()["builds"][1]
+    for k in ("signatureMoment", "signatureKit", "coreLoop", "partySynergy", "weaknesses"):
+        assert b[k] == ""
+    assert b["pitch"] and b["milestones"]
+
+
+def test_dndbeyond_url_optional(env):
+    assert env.run() == 0
+    assert "dndbeyondUrl" not in env.data()["builds"][1]  # Beta has no url line
+    env.edit("Alpha Striker.md", "dndbeyond_url: https://www.dndbeyond.com/characters/1\n", "dndbeyond_url:\n")
+    assert env.run() == 0
+    assert "dndbeyondUrl" not in env.data()["builds"][0]
+
+
+def test_dndbeyond_url_present_still_validated(env, capsys):
+    env.edit("Beta Support.md", "sheet_public: true", "dndbeyond_url: https://example.test/x\nsheet_public: true")
+    assert env.run() == 1
+    assert "dndbeyond_url" in capsys.readouterr().err
+
+
+def test_background_must_be_text(env, capsys):
+    env.edit("Alpha Striker.md", "background: Scribe (Skilled)", "background: 1984")
+    assert env.run() == 1
+    assert "background" in capsys.readouterr().err

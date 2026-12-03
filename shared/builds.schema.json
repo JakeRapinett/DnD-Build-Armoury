@@ -20,8 +20,9 @@
       "additionalProperties": false,
       "required": [
         "id", "name", "tagline", "edition", "species", "classes", "role", "range",
-        "structure", "primaryStat", "casting", "onlineLevel", "tier", "dndbeyondUrl",
-        "sheetPublic", "pdfs", "tableNotes", "pitch", "coreLoop", "milestones", "caveats"
+        "structure", "primaryStat", "casting", "onlineLevel", "tier",
+        "sheetPublic", "pdfs", "tableNotes", "pitch", "signatureMoment", "signatureKit",
+        "coreLoop", "milestones", "partySynergy", "weaknesses"
       ],
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
@@ -29,6 +30,7 @@
         "tagline": { "type": "string", "minLength": 1 },
         "edition": { "enum": ["5.5e (2024)"] },
         "species": { "type": "string", "minLength": 1 },
+        "background": { "type": "string", "minLength": 1 },
         "classes": {
           "type": "array",
           "minItems": 1,
@@ -86,9 +88,12 @@
         },
         "tableNotes": { "type": "array", "items": { "type": "string", "minLength": 1 } },
         "pitch": { "type": "string", "minLength": 1 },
+        "signatureMoment": { "type": "string" },
+        "signatureKit": { "type": "string" },
         "coreLoop": { "type": "string" },
         "milestones": { "type": "string" },
-        "caveats": { "type": "string" }
+        "partySynergy": { "type": "string" },
+        "weaknesses": { "type": "string" }
       }
     }
   }

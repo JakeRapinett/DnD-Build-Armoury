@@ -8,6 +8,7 @@ classes:
   - {class: Fighter, level: 1}
   - {class: Wizard, subclass: Bladesinger, level: X}
 species: Testfolk
+background: Scribe (Skilled)
 role: [Striker]
 range: [Melee, Skirmisher]
 structure: Multiclass
@@ -31,6 +32,14 @@ tags: [build]
 
 Pitch with a [[Some Note]] and an [[Other Note|alias]] link.
 
+## Signature Moment
+
+SAMPLE moment.
+
+## Signature Kit
+
+- SAMPLE kit item
+
 ## core loop
 
 - Step one
@@ -43,7 +52,11 @@ Pitch with a [[Some Note]] and an [[Other Note|alias]] link.
 | :--- | :--- | :--- |
 | 1 | A | B |
 
-## Table Caveats
+## Party Synergy
+
+- SAMPLE synergy
+
+## Weaknesses & Watch-Outs
 
 - A caveat
 
