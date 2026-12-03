@@ -49,3 +49,11 @@ describe('N4 help modal', () => {
     expect(keyAction({ ...base, key: '?' })).toBe('toggleHelp');
   });
 });
+
+import { plainText } from '../src/components/card/format';
+
+describe('R6 card pitch excerpt', () => {
+  it('strips markdown marks so the card shows plain text', () => {
+    expect(plainText('weaves *Vex*, **Nick** and 27.0 [DDB](https://x.test)')).toBe('weaves Vex, Nick and 27.0 DDB');
+  });
+});

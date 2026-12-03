@@ -1,4 +1,4 @@
-import { cardImageUrl, classSpeciesText, crestColour, crestGlyph, footerText, notesLabel, tierBadgeText } from './format';
+import { cardImageUrl, classSpeciesText, crestColour, crestGlyph, footerText, notesLabel, plainText, tierBadgeText } from './format';
 import { useImageOk } from './useImageOk';
 import type { Build } from '../../types/build';
 import './card.css';
@@ -48,7 +48,7 @@ export default function BuildCard({ build: b, selected, repeated, onSelect }: Pr
             <span key={r} className="tag">{r}</span>
           ))}
         </span>
-        <span className="card-pitch">{b.pitch}</span>
+        <span className="card-pitch">{plainText(b.pitch)}</span>
         <span className="card-foot">
           <span>{footerText(b)}</span>
           {b.tableNotes.length > 0 && <span className="note-badge">{notesLabel(b.tableNotes.length)}</span>}

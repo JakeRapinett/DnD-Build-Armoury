@@ -47,6 +47,15 @@ export function footerText(b: Pick<Build, 'primaryStat' | 'structure' | 'casting
   return [b.primaryStat, b.structure, b.casting === 'None' ? null : b.casting].filter(Boolean).join(' \u00B7 ');
 }
 
+/** Card excerpt of a markdown pitch: drops emphasis and code marks, keeps link text. */
+export function plainText(md: string): string {
+  return md
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/[*_`]+/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export function notesLabel(n: number): string {
   return `${n} table ${n === 1 ? 'note' : 'notes'}`;
 }
