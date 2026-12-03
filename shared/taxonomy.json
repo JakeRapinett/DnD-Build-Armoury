@@ -1,0 +1,26 @@
+{
+  "role": ["Striker", "Frontline Tank", "Control", "Support"],
+  "range": ["Melee", "Ranged", "Skirmisher"],
+  "structure": ["Mono-Class", "Multiclass"],
+  "primaryStat": ["INT", "CHA", "WIS", "DEX", "STR"],
+  "tier": ["Tier 1", "Tier 2", "Tier 3", "Tier 4"],
+  "casting": ["None", "Pact", "Third", "Half", "Full"],
+  "edition": ["5.5e (2024)"],
+  "labels": {
+    "role": "Party role",
+    "range": "Engagement range",
+    "structure": "Build structure",
+    "primaryStat": "Primary stat",
+    "tier": "Tier",
+    "casting": "Casting",
+    "edition": "Edition"
+  },
+  "multiValued": ["role", "range"],
+  "crestColours": {
+    "STR": "amber",
+    "DEX": "teal",
+    "INT": "blue",
+    "CHA": "plum",
+    "WIS": "green"
+  }
+}

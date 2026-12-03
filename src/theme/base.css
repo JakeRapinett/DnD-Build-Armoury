@@ -1,0 +1,58 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 700; letter-spacing: 0.04em; margin: 0; }
+a { color: var(--accent); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.5; }
+
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Shared controls */
+.btn {
+  background: var(--panel-2); border: 1px solid var(--edge-control); border-radius: var(--radius);
+  padding: 4px 12px; transition: background var(--ease), border-color var(--ease);
+}
+.btn:hover:not(:disabled) { border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-family: var(--font-head); font-weight: 700; letter-spacing: 0.06em; }
+.btn.active { border-color: var(--accent); background: var(--accent-soft); }
+.chip {
+  display: inline-flex; align-items: center; gap: 4px; padding: 0 9px; border-radius: 999px;
+  border: 1px solid var(--edge-control); background: var(--panel-2); font-size: 14px; line-height: 22px;
+}
+.chip.on { border-color: var(--accent); background: var(--accent-soft); }
+.field {
+  background: var(--panel); border: 1px solid var(--edge-control); border-radius: var(--radius); padding: 5px 10px;
+}
+.dim { color: var(--text-dim); }
+
+/* Wooden shelf plank header and ribbon */
+.plank {
+  background: linear-gradient(180deg, var(--plank-a), var(--plank-b));
+  color: var(--plank-text);
+  font-family: var(--font-head);
+  letter-spacing: 0.06em;
+  padding: 6px 14px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  box-shadow: 0 2px 6px var(--shadow);
+}
+.ribbon {
+  background: var(--ribbon); color: #fff; font-size: 13px; padding: 2px 8px;
+  border-radius: 0 0 4px 4px;
+}
+
+* { scrollbar-color: var(--edge) transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}

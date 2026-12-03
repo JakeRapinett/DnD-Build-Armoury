@@ -1,0 +1,7 @@
+.help-scrim { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); z-index: 80; display: grid; place-items: center; padding: 16px; }
+.help-box { background: var(--panel); border: 1px solid var(--edge); border-radius: var(--radius); padding: 18px 22px; max-width: 420px; width: 100%; box-shadow: 0 8px 30px var(--shadow); }
+.help-box h2 { margin: 0 0 10px; font-size: 18px; }
+.help-box dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0 0 12px; }
+.help-box dt { margin: 0; }
+.help-box dd { margin: 0; }
+kbd { font-family: var(--font-body); background: var(--panel-2); border: 1px solid var(--edge); border-radius: 4px; padding: 0 6px; }

@@ -6,3 +6,6 @@ __pycache__/
 .pytest_cache/
 .venv/
 .vite/
+*.tsbuildinfo
+coverage/
+.privacy-deny.txt

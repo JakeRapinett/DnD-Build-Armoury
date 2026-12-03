@@ -1,0 +1,38 @@
+.app {
+  display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); grid-template-rows: auto 1fr; min-height: 100%;
+}
+.app.has-detail { grid-template-columns: var(--sidebar-w) minmax(0, 1fr) var(--panel-w); }
+.app-header {
+  grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 18px;
+  background: var(--panel); border-bottom: 1px solid var(--edge); position: sticky; top: 0; z-index: 20;
+}
+.app-header h1 { font-size: 20px; white-space: nowrap; }
+.group-switch { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+.result-count { margin-left: auto; color: var(--text-dim); white-space: nowrap; }
+.drawer-toggle { display: none; }
+.side { background: var(--panel); border-right: 1px solid var(--edge); overflow-y: auto; }
+.main { padding: 18px; min-width: 0; }
+.empty { text-align: center; color: var(--text-dim); padding: 48px 12px; }
+.scrim { display: none; }
+
+/* Detail panel slot. R2b owns the panel styling; this only places it. */
+.detail-slot { display: contents; }
+.detail-panel { background: var(--panel); border-left: 1px solid var(--edge); padding: 16px; overflow-y: auto; position: sticky; top: var(--header-h, 56px); height: calc(100vh - var(--header-h, 56px)); }
+
+@media (max-width: 900px) {
+  .app, .app.has-detail { grid-template-columns: minmax(0, 1fr); }
+  .drawer-toggle { display: inline-block; }
+  .app-header { flex-wrap: wrap; gap: 8px 10px; padding: 8px 12px; }
+  .app-header h1 { font-size: 17px; }
+  .search { order: 5; flex-basis: 100%; max-width: none; }
+  .side {
+    position: fixed; top: 0; bottom: 0; left: 0; width: min(var(--sidebar-w), 85vw); z-index: 40;
+    transform: translateX(-100%); border-right: 1px solid var(--edge);
+    /* visibility keeps the closed drawer out of the tab order (R2 S3); it flips after the slide when closing. */
+    visibility: hidden; transition: transform var(--ease), visibility 0s linear var(--ease);
+  }
+  .drawer-open .side { transform: none; visibility: visible; transition: transform var(--ease), visibility 0s; }
+  .drawer-open .scrim { display: block; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 30; }
+  .main { padding: 12px; }
+  .detail-panel { position: fixed; inset: 0; z-index: 50; height: auto; border-left: 0; }
+}

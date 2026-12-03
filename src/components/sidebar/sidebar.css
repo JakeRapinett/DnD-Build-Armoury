@@ -1,0 +1,6 @@
+.sidebar { padding: 16px; }
+.filter-group { border: 0; margin: 0 0 14px; padding: 0; min-width: 0; }
+.filter-group legend { padding: 0; margin-bottom: 6px; font-size: 12px; text-transform: uppercase; color: var(--text-dim); letter-spacing: 0.06em; }
+.filter-group .chip { margin: 0 4px 4px 0; cursor: pointer; }
+.filter-group .chip:hover { border-color: var(--accent); }
+.clear-all { width: 100%; }

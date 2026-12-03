@@ -1,0 +1,63 @@
+@import '@fontsource/cinzel/latin-400.css';
+@import '@fontsource/cinzel/latin-700.css';
+@import '@fontsource/crimson-text/latin-400.css';
+@import '@fontsource/crimson-text/latin-600.css';
+@import '@fontsource/crimson-text/latin-400-italic.css';
+
+:root {
+  --font-head: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  --font-body: 'Crimson Text', Georgia, 'Times New Roman', serif;
+  --radius: 6px;
+  --ease: 180ms ease;
+  --sidebar-w: 232px;
+  --panel-w: 380px;
+  --card-w: 230px;
+}
+
+/* Dark: candlelit study (default) */
+:root, [data-theme='dark'] {
+  --bg: #17110d;
+  --bg-grain: #1d1610;
+  --panel: #251b14;
+  --panel-2: #2e2219;
+  --edge: #4a3826;
+  --edge-control: #86704f; /* about 3.3:1 on --panel and --panel-2 (WCAG 1.4.11) */
+  --text: #f0e6d2;
+  --text-dim: #b9a98d;
+  --accent: #d4a937;
+  --accent-ink: #1a1208;
+  --accent-soft: rgba(212, 169, 55, 0.16);
+  --ribbon: #a3162c;
+  --danger: #e0705f;
+  --ok: #7fb069;
+  --plank-a: #5a3d22;
+  --plank-b: #3f2916;
+  --plank-text: #f3dfae;
+  --shadow: rgba(0, 0, 0, 0.55);
+  --focus: #f5d77a;
+  --spine: rgba(0, 0, 0, 0.45);
+}
+
+/* Light: parchment */
+[data-theme='light'] {
+  --bg: #f1e4c3;
+  --bg-grain: #ead9b0;
+  --panel: #f8eed3;
+  --panel-2: #efe0b8;
+  --edge: #b89b62;
+  --edge-control: #8a6d3b; /* about 3.7:1 on --panel-2, more on --panel */
+  --text: #2b1c0e;
+  --text-dim: #5e4a30;
+  --accent: #6b4c08;
+  --accent-ink: #fff7e2;
+  --accent-soft: rgba(107, 76, 8, 0.14);
+  --ribbon: #a3162c;
+  --danger: #a3262a;
+  --ok: #3f6b2a;
+  --plank-a: #8a5f2c;
+  --plank-b: #6e4721;
+  --plank-text: #fdf1cf;
+  --shadow: rgba(60, 38, 10, 0.35);
+  --focus: #6b4a00;
+  --spine: rgba(60, 38, 10, 0.4);
+}
