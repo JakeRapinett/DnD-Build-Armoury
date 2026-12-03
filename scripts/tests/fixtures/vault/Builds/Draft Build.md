@@ -1,0 +1,49 @@
+---
+type: build
+published: false
+name: 
+tagline: 
+edition: "5.5e (2024)"
+classes:
+  - {class: Fighter, level: 1}
+  - {class: Wizard, subclass: Bladesinger, level: X}
+species: Testfolk
+role: []
+range: [Melee, Skirmisher]
+structure: Multiclass
+primary_stat: INT
+casting: Full
+online_level: 5
+tier: Tier 2
+dndbeyond_url: https://www.dndbeyond.com/characters/1
+sheet_public: true
+pdfs:
+table_notes:
+  - SAMPLE table note
+tags: [build]
+---
+# 
+
+## Pitch
+
+Pitch with a [[Some Note]] and an [[Other Note|alias]] link.
+
+## core loop
+
+- Step one
+![[test-art.png|300]]
+### Sub heading stays
+
+## Key Milestones
+
+| Level | What | Why |
+| :--- | :--- | :--- |
+| 1 | A | B |
+
+## Table Caveats
+
+- A caveat
+
+## Random Extras
+
+Ignored.
