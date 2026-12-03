@@ -9,7 +9,7 @@ A static gallery of D&D 5.5e theory-craft builds for a friend group. Authored in
 - **Contract:** `shared/taxonomy.json`, `shared/builds.schema.json` (JSON Schema 2020-12), `src/types/build.ts`, `tests/fixtures/builds.sample.json` (5 SAMPLE builds).
 - **Sync** (`scripts/sync_builds.py`): reads published notes from the vault, validates against the taxonomy and schema, runs a privacy check (LAN IPs, emails, deny-list words), converts art to WebP, copies PDFs, and writes `src/data/builds.json`. Nothing is written if validation fails. See `scripts/README.md`.
 - **Gallery:** build cards, shelves grouped by a chosen field, sidebar filters, search, filter/search/selection state in the URL hash.
-- **Detail panel:** Markdown sections, links, PDF links, theme toggle (dark/light), help overlay, keyboard map, focus trap.
+- **Detail panel:** Markdown sections (Pitch, Signature Moment, Signature Kit, Core Loop, Key Milestones, Party Synergy, Weaknesses & watch-outs; only Pitch is required), a separate "Table notes (check with your DM)" list, optional background and D&D Beyond link, links, PDF links, theme toggle (dark/light), help overlay, keyboard map, focus trap.
 - **Deploy:** `.github/workflows/pages.yml` checks `src/data/builds.json` and its assets (`scripts/check_data.mjs`), runs `npm test` and `npm run build`, runs the sync pytest suite in a separate job, and deploys `dist/` on push to `main`. Pull requests run the checks only. `SETUP.md` has the step-by-step.
 
 Not built: party planner, list view and sort, compare (Phase 4).

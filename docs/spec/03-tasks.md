@@ -25,6 +25,7 @@ R1.1 and R1.2 run in parallel; their file sets are disjoint.
 - [ ] **T1.3 Five launch builds** (author-dependent). Drafted by the assistant from the brief, edited by the author in the vault, then synced. Must finish before R3 ships. Blocked on Q13.
 
 ## Phase 4 - Extras
+- [x] **R5 Template v2.** New sections (Signature Moment, Signature Kit, Party Synergy, Weaknesses & Watch-Outs replacing Table Caveats, legacy alias kept), optional `background`, optional `dndbeyond_url`, `table_notes` limited to DM/rules flags. Evidence in `docs/progress/R5-template-v2.md`.
 - [ ] T4.1 Party planner (G9). T4.2 List view and sort (G10). T4.3 Compare (G11).
 
 ## Conventions

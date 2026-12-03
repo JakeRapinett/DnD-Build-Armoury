@@ -40,6 +40,7 @@ edition: "5.5e (2024)"      # required, must equal the taxonomy value
 classes:                    # required, at least one
   - {class: Paladin, subclass: Oath of Vengeance, level: 6}   # subclass optional; level is an integer 1-20 or exactly "X"
 species:                    # required
+background:                 # optional text, e.g. Scribe (Skilled); shown after species
 role: []                    # required, 1+ of Striker | Frontline Tank | Control | Support
 range: []                   # required, 1+ of Melee | Ranged | Skirmisher
 structure:                  # required, Mono-Class | Multiclass
@@ -48,13 +49,13 @@ casting: None               # required, None | Pact | Third | Half | Full
 image:                      # optional, file name of a character image; falls back to the first image embed in the note
 online_level:               # required, integer 1-20
 tier:                       # required, Tier 1 | Tier 2 | Tier 3 | Tier 4
-dndbeyond_url:              # required when published; must start with https://www.dndbeyond.com/
+dndbeyond_url:              # optional, even when published; if non-empty must start with https://www.dndbeyond.com/
 sheet_public: false         # boolean, shown as a hint if false
 pdfs: []                    # [{label, file}], file relative to the vault root, must exist and stay inside the vault
-table_notes: []             # list of strings: homebrew or DM-approval items
+table_notes: []             # list of strings: DM/rules flags only (homebrew, custom items, setting feats); drives the red badge
 ```
 
-Template defaults: a blank `casting` in the template is a draft. Required fields are enforced only for `published: true`. Absent `pdfs` and `table_notes` mean the same as empty. Home's "Needs attention" list covers name, tagline, role, range, structure, primary_stat, casting, tier, online_level and dndbeyond_url.
+Template defaults: a blank `casting` in the template is a draft. Required fields are enforced only for `published: true`. Absent `pdfs` and `table_notes` mean the same as empty. Home's "Needs attention" list covers name, tagline, role, range, structure, primary_stat, casting, tier, online_level. It also lists a missing dndbeyond_url, marked "(info)" because that field is optional.
 
 `level` accepts an integer 1-20 or exactly `X` (case sensitive; lowercase `x` is an error). `X` means flexible at that level. The class split displays as written; `online_level` carries the number used for filtering.
 
@@ -65,10 +66,10 @@ Template defaults: a blank `casting` in the template is a draft. Required fields
 ## Sync rules
 
 - **Slug (`id`):** lowercase the name, NFKD-normalise and drop non-ASCII marks, replace every run of characters outside `a-z0-9` with `-`, trim `-`. An empty slug or a slug collision after slugging is an error. Name uniqueness is compared case-insensitively.
-- **Sections:** H2 headings are matched case-insensitively after trimming whitespace. Recognised: Pitch, Core Loop, Key Milestones, Table Caveats. Unknown H2 sections are ignored. H3 and deeper stay inside their parent section. Pitch is required and non-empty; the other three may be empty.
+- **Sections:** H2 headings are matched case-insensitively after trimming whitespace. Recognised, in display order: Pitch, Signature Moment, Signature Kit, Core Loop, Key Milestones, Party Synergy, Weaknesses & Watch-Outs. The legacy heading Table Caveats maps to the same field as Weaknesses & Watch-Outs (if both appear, the first wins). Unknown H2 sections are ignored. H3 and deeper stay inside their parent section. Pitch is required and non-empty; the other six may be empty.
 - **Obsidian syntax:** `[[target]]` and `[[target|alias]]` become plain text (the alias, else the target). Image embeds `![[...]]` are removed from section text. Dataview blocks and callout markers are left as raw Markdown.
 - **Images:** the frontmatter `image` file name wins, else the first `![[...]]` embed whose extension is an image type (png, jpg, jpeg, webp, gif). A `|size` alias (`![[x.png|300]]`) is stripped before lookup. Non-image embeds (`![[note]]`) are ignored. A file name is looked up recursively in the vault, skipping dot-folders; zero or several matches is an error.
-- **Links:** `dndbeyond_url` must start with `https://www.dndbeyond.com/`. Short links and other hosts are rejected.
+- **Links:** `dndbeyond_url` is optional (absent or empty is valid, and the key is omitted from the JSON). When non-empty it must start with `https://www.dndbeyond.com/`. Short links and other hosts are rejected.
 - **PDFs:** `pdfs[].file` is resolved against the vault root; a resolved path outside the vault (for example `..`) is an error, as is a missing file. Two PDFs with the same base name from different folders are an error. Output goes to `public/pdfs/<name>`.
 - **PDF metadata:** a PDF with non-empty `/Author` or `/Creator` produces a warning (not an error). Files are copied unchanged.
 - **PDF size:** total size of referenced PDFs above 10 MB warns (S10).
@@ -85,16 +86,17 @@ Defined by `shared/builds.schema.json`; types in `src/types/build.ts`.
 interface BuildsFile { schema: 1; builds: Build[] }   // no "generated" field
 interface Build {
   id: string;            // slug of name
-  name: string; tagline: string; edition: '5.5e (2024)'; species: string;
+  name: string; tagline: string; edition: '5.5e (2024)'; species: string; background?: string;
   classes: { class: string; subclass?: string; level: number | 'X' }[];
   role: Role[]; range: Range[]; structure: Structure; primaryStat: Stat;
   casting: Casting;
   image?: { card: string; full: string };   // art/<id>-card.webp (460 px wide), art/<id>-full.webp (1200 px wide)
   onlineLevel: number; tier: Tier;
-  dndbeyondUrl: string; sheetPublic: boolean;
+  dndbeyondUrl?: string; sheetPublic: boolean;
   pdfs: { label: string; file: string /* pdfs/<file> */ }[];
   tableNotes: string[];
-  pitch: string; coreLoop: string; milestones: string; caveats: string;
+  pitch: string; signatureMoment: string; signatureKit: string; coreLoop: string;
+  milestones: string; partySynergy: string; weaknesses: string;   // empty string when the section is absent
 }
 ```
 
@@ -139,7 +141,7 @@ Cards sit on wooden-plank shelf rows with a plank header (group name, count) and
 
 ## Detail panel
 
-Right-hand panel (380 px, full-screen sheet on phones): header with name and tagline, class split, chips, Pitch, Core Loop, Key Milestones (table), Table Caveats, table-notes list, and a button row: **Open D&D Beyond**, one button per PDF. A hint shows when `sheetPublic` is false.
+Right-hand panel (380 px, full-screen sheet on phones): header with name and tagline, class split with species and background (`species · background`), chips, then Pitch, Signature Moment (italic callout), Signature Kit, Core Loop, Key Milestones (table), Party Synergy, "Weaknesses & watch-outs", a separate bordered "Table notes (check with your DM)" list for `table_notes`, and a button row: **Open D&D Beyond** (hidden when there is no `dndbeyondUrl`), one button per PDF. A hint shows when `dndbeyondUrl` is present and `sheetPublic` is false. The card sub-line also shows `species · background` when a background is set.
 
 ## Deploy
 
