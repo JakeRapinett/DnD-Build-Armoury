@@ -2,7 +2,7 @@
 
 A static gallery of D&D 5.5e theory-craft builds for a friend group. Authored in Obsidian, compiled by a sync script, published to GitHub Pages.
 
-> **Status: spec only.** The vault skeleton exists. No code is built yet. This README is the source of truth for current state; detail is in `docs/spec/`.
+> **Status: contract landed on `feature/contract`.** The vault skeleton, spec, `shared/taxonomy.json`, `shared/builds.schema.json`, TS types and a sample fixture exist. The sync script and the app are not built yet. This README is the source of truth for current state; detail is in `docs/spec/`.
 
 | Doc | Purpose |
 |---|---|
