@@ -20,7 +20,7 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
 
 /* Shared controls */
 .btn {
-  background: var(--panel-2); border: 1px solid var(--edge); border-radius: var(--radius);
+  background: var(--panel-2); border: 1px solid var(--edge-control); border-radius: var(--radius);
   padding: 4px 12px; transition: background var(--ease), border-color var(--ease);
 }
 .btn:hover:not(:disabled) { border-color: var(--accent); }
@@ -28,11 +28,11 @@ button:disabled { cursor: not-allowed; opacity: 0.5; }
 .btn.active { border-color: var(--accent); background: var(--accent-soft); }
 .chip {
   display: inline-flex; align-items: center; gap: 4px; padding: 0 9px; border-radius: 999px;
-  border: 1px solid var(--edge); background: var(--panel-2); font-size: 14px; line-height: 22px;
+  border: 1px solid var(--edge-control); background: var(--panel-2); font-size: 14px; line-height: 22px;
 }
 .chip.on { border-color: var(--accent); background: var(--accent-soft); }
 .field {
-  background: var(--panel); border: 1px solid var(--edge); border-radius: var(--radius); padding: 5px 10px;
+  background: var(--panel); border: 1px solid var(--edge-control); border-radius: var(--radius); padding: 5px 10px;
 }
 .dim { color: var(--text-dim); }
 

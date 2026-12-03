@@ -9,10 +9,10 @@ const samples = import.meta.env.DEV
   ? import.meta.glob<BuildsFile>('../../tests/fixtures/builds.sample.json', { eager: true, import: 'default' })
   : {};
 
-export function loadBuilds(): BuildsFile {
-  const file = Object.values(generated)[0] ?? Object.values(samples)[0];
-  if (!file) {
-    throw new Error('src/data/builds.json is missing. Run `npm run sync` to generate it.');
-  }
-  return file;
+/** Never throws: a missing builds.json gives an empty file, so the app shows its empty state (R2 M1). CI fails separately when the file is absent. */
+export function loadBuilds(
+  files: Record<string, BuildsFile> = generated,
+  fallback: Record<string, BuildsFile> = samples,
+): BuildsFile {
+  return Object.values(files)[0] ?? Object.values(fallback)[0] ?? { schema: 1, builds: [] };
 }

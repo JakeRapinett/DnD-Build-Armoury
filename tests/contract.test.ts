@@ -40,7 +40,8 @@ describe('builds data validates against shared/builds.schema.json', () => {
   it('sample fixture', () => check('tests/fixtures/builds.sample.json'));
 
   const generated = 'src/data/builds.json';
-  it.skipIf(!existsSync(generated))('src/data/builds.json', () => check(generated));
+  // Under CI the file must exist, so the check never skips there (R2 M1).
+  it.skipIf(!existsSync(generated) && !process.env.CI)('src/data/builds.json', () => check(generated));
 
   it('rejects an invalid build', () => {
     expect(validate({ schema: 1, builds: [{ id: 'x' }] })).toBe(false);

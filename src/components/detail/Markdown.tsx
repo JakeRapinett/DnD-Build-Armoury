@@ -14,13 +14,12 @@ export default function Markdown({ children }: { children: string }) {
         urlTransform={safeUrl}
         components={{
           a({ href, children: kids }) {
-            if (!href) return <span>{kids}</span>;
-            return !href.startsWith('#') ? (
-              <a href={href} {...EXTERNAL_LINK}>{kids}</a>
-            ) : (
-              <a href={href}>{kids}</a>
-            );
+            // A "#anchor" would be read by the hash router as view state, so it is plain text (R2 S2).
+            if (!href || href.startsWith('#')) return <span>{kids}</span>;
+            return <a href={href} {...EXTERNAL_LINK}>{kids}</a>;
           },
+          // A scroll wrapper keeps real table semantics (R2 N6).
+          table: ({ children: kids }) => <div className="table-scroll"><table>{kids}</table></div>,
           img: ({ alt }) => <span>{alt}</span>,
         }}
       >

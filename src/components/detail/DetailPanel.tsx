@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { classSplitText } from '../card/format';
 import type { Build } from '../../types/build';
@@ -22,7 +22,9 @@ export default function DetailPanel({ build, onClose }: Props) {
   // On open remember the focused card and move focus into the panel; on close give focus back.
   useEffect(() => {
     if (id) {
-      if (!opener.current) opener.current = document.activeElement as HTMLElement | null;
+      // Track the latest card the user came from, not only the first (R2 N1).
+      const active = document.activeElement as HTMLElement | null;
+      if (!opener.current || (active && !ref.current?.contains(active))) opener.current = active;
       ref.current?.focus({ preventScroll: true });
       ref.current?.scrollTo?.({ top: 0 });
     } else if (opener.current) {
@@ -30,6 +32,16 @@ export default function DetailPanel({ build, onClose }: Props) {
       opener.current = null;
     }
   }, [id]);
+
+  // Live media query, so the role follows a resize across the breakpoint (R2 N2).
+  const [modal, setModal] = useState(() => !!window.matchMedia?.(SHEET_QUERY).matches);
+  useEffect(() => {
+    const mq = window.matchMedia?.(SHEET_QUERY);
+    if (!mq?.addEventListener) return;
+    const on = () => setModal(mq.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
 
   if (!build) return null;
 
@@ -44,7 +56,6 @@ export default function DetailPanel({ build, onClose }: Props) {
   };
 
   const img = fullImageUrl(build);
-  const modal = typeof window !== 'undefined' && !!window.matchMedia?.(SHEET_QUERY).matches;
 
   return (
     <aside

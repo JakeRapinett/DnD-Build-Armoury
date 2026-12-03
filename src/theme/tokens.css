@@ -21,6 +21,7 @@
   --panel: #251b14;
   --panel-2: #2e2219;
   --edge: #4a3826;
+  --edge-control: #86704f; /* about 3.3:1 on --panel and --panel-2 (WCAG 1.4.11) */
   --text: #f0e6d2;
   --text-dim: #b9a98d;
   --accent: #d4a937;
@@ -44,6 +45,7 @@
   --panel: #f8eed3;
   --panel-2: #efe0b8;
   --edge: #b89b62;
+  --edge-control: #8a6d3b; /* about 3.7:1 on --panel-2, more on --panel */
   --text: #2b1c0e;
   --text-dim: #5e4a30;
   --accent: #6b4c08;

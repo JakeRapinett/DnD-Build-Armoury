@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { filterBuilds } from './lib/filter';
 import { groupBuilds } from './lib/group';
 import { GROUP_DIMENSIONS, taxonomy } from './lib/taxonomy';
@@ -19,6 +19,32 @@ export default function App({ builds }: { builds: Build[] }) {
   const [drawer, setDrawer] = useState(false);
   const [help, setHelp] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const drawerWasOpen = useRef(false);
+
+  // Publish the real header height so the sticky detail panel sits under it (R2 S5).
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const set = () => document.documentElement.style.setProperty('--header-h', `${el.offsetHeight}px`);
+    set();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  // Drawer focus: move in on open, back to the toggle on close (R2 S3).
+  useEffect(() => {
+    if (drawer) {
+      document.querySelector<HTMLElement>('#filters button, #filters input, #filters select')?.focus();
+    } else if (drawerWasOpen.current) {
+      toggleRef.current?.focus();
+    }
+    drawerWasOpen.current = drawer;
+  }, [drawer]);
+
   const results = filterBuilds(builds, filters, q);
   const shelves = groupBuilds(results, group);
   const selected = builds.find((x) => x.id === b) ?? null;
@@ -33,8 +59,8 @@ export default function App({ builds }: { builds: Build[] }) {
 
   return (
     <div className={`app${drawer ? ' drawer-open' : ''}${selected ? ' has-detail' : ''}`}>
-      <header className="app-header">
-        <button type="button" className="btn drawer-toggle" aria-expanded={drawer} aria-controls="filters" onClick={() => setDrawer(!drawer)}>
+      <header className="app-header" ref={headerRef}>
+        <button type="button" ref={toggleRef} className="btn drawer-toggle" aria-expanded={drawer} aria-controls="filters" onClick={() => setDrawer(!drawer)}>
           Filters
         </button>
         <h1>Build Armoury</h1>

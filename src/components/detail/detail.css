@@ -14,7 +14,8 @@
 .md > :last-child { margin-bottom: 0; }
 .md p, .md ul, .md ol { margin: 0 0 8px; }
 .md a { color: var(--accent); }
-.md table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 6px 0; display: block; overflow-x: auto; }
+.md .table-scroll { overflow-x: auto; margin: 6px 0; }
+.md table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .md th, .md td { border: 1px solid var(--edge); padding: 4px 8px; text-align: left; vertical-align: top; }
 .md th { background: var(--panel-2); }
 .md code { background: var(--panel-2); padding: 0 4px; border-radius: 3px; }

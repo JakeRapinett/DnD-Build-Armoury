@@ -17,12 +17,17 @@ export function safeUrl(url: string): string {
 /** Attributes for a link that opens in a new tab. */
 export const EXTERNAL_LINK = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
+/** Encode each path segment, so # and ? in a file name stay part of the path (R2 S1). */
+export function encodePath(path: string): string {
+  return path.split('/').map(encodeURIComponent).join('/');
+}
+
 export function pdfHref(file: string): string {
-  return encodeURI(assetUrl(file));
+  return assetUrl(encodePath(file));
 }
 
 export function fullImageUrl(b: Pick<Build, 'image'>): string | null {
-  return b.image ? encodeURI(assetUrl(b.image.full)) : null;
+  return b.image ? assetUrl(encodePath(b.image.full)) : null;
 }
 
 export type KeyAction = 'closeHelp' | 'closeDrawer' | 'closeDetail' | 'focusSearch' | 'toggleHelp';
@@ -49,6 +54,7 @@ export function keyAction(i: KeyInput): KeyAction | null {
     return null;
   }
   if (i.typing) return null;
+  if (i.helpOpen) return i.key === '?' ? 'toggleHelp' : null; // nothing else fires behind the help modal (R2 N4)
   if (i.key === '/') return 'focusSearch';
   if (i.key === '?') return 'toggleHelp';
   return null;

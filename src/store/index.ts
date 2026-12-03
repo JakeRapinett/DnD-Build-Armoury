@@ -36,6 +36,7 @@ export function initStore(buildIds: Iterable<string>): () => void {
   const theme = readTheme();
   applyTheme(theme);
   set({ ...decodeHash(window.location.hash, ids), theme });
+  writeHash('replace'); // drop a stale b= from the address bar (R2 N5)
   const onHash = () => set({ ...decodeHash(window.location.hash, ids), theme: state.theme });
   window.addEventListener('hashchange', onHash);
   window.addEventListener('popstate', onHash);
