@@ -11,7 +11,7 @@ The edit was a full-file rewrite with the file-edit tool, because an exact-match
 ## Commands and results
 
 1. Removed stale generated output (done earlier; `.gitkeep` files restored).
-2. `.\.venv\Scripts\python.exe scripts/sync_builds.py --vault "G:\Google Drive\Obsidian\Build Armoury"`: exit 0. 1 published build (`bladesinger-blender`), `Sample Build.md` skipped (not published), `builds.json` written, 1 PDF copied, no art. Warning: no privacy deny-list configured, so name checks in sync were off.
+2. `.\.venv\Scripts\python.exe scripts/sync_builds.py --vault "<vault path>"`: exit 0. 1 published build (`bladesinger-blender`), `Sample Build.md` skipped (not published), `builds.json` written, 1 PDF copied, no art. Warning: no privacy deny-list configured, so name checks in sync were off.
 3. `builds.json`: contains the build with all v2 fields (background, casting, classes, coreLoop, dndbeyondUrl, edition, milestones, partySynergy, pdfs, pitch, primaryStat, range, role, sheetPublic, signatureKit, signatureMoment, species, structure, tableNotes, tagline, tier, weaknesses, onlineLevel). No `image` key (the note has no image). `pdfs`: `Level 7` -> `pdfs/theory-craft-bladesinger-x-fighter-level-7.pdf`. The file exists in `public/pdfs` (605,596 bytes).
 
 ## PDF metadata
