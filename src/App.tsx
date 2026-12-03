@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { filterBuilds } from './lib/filter';
 import { groupBuilds } from './lib/group';
 import { GROUP_DIMENSIONS, taxonomy } from './lib/taxonomy';
@@ -9,24 +9,27 @@ import DetailPanel from './components/detail/DetailPanel';
 import SearchBox from './components/search/SearchBox';
 import Shelf from './components/shelves/Shelf';
 import Sidebar from './components/sidebar/Sidebar';
+import HelpOverlay from './components/shell/HelpOverlay';
+import ThemeToggle from './components/shell/ThemeToggle';
+import { useGlobalKeys } from './components/shell/useGlobalKeys';
 import './components/shell/shell.css';
 
 export default function App({ builds }: { builds: Build[] }) {
-  const { filters, q, group, b } = useStore();
+  const { filters, q, group, b, theme } = useStore();
   const [drawer, setDrawer] = useState(false);
+  const [help, setHelp] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
   const results = filterBuilds(builds, filters, q);
   const shelves = groupBuilds(results, group);
   const selected = builds.find((x) => x.id === b) ?? null;
   const labels = taxonomy.labels as Record<string, string>;
 
-  // Close the drawer on Escape while it is open (the detail panel's Esc is owned by R2b).
-  useEffect(() => {
-    if (!drawer) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setDrawer(false);
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [drawer]);
+  useGlobalKeys({ helpOpen: help, drawerOpen: drawer, detailOpen: !!selected }, (a) => {
+    if (a === 'closeHelp' || a === 'toggleHelp') setHelp(a === 'toggleHelp' ? !help : false);
+    else if (a === 'closeDrawer') setDrawer(false);
+    else if (a === 'closeDetail') actions.select(null);
+    else if (a === 'focusSearch') searchRef.current?.focus();
+  });
 
   return (
     <div className={`app${drawer ? ' drawer-open' : ''}${selected ? ' has-detail' : ''}`}>
@@ -47,6 +50,8 @@ export default function App({ builds }: { builds: Build[] }) {
         <span className="result-count" role="status">
           {results.length} of {builds.length} builds
         </span>
+        <ThemeToggle theme={theme} onChange={actions.setTheme} />
+        <button type="button" className="btn" aria-label="Keyboard shortcuts" onClick={() => setHelp(true)}>?</button>
       </header>
       <aside id="filters" className="side">
         <Sidebar filters={filters} onChange={actions.setFilter} onClear={actions.clearFilters} />
@@ -67,6 +72,7 @@ export default function App({ builds }: { builds: Build[] }) {
       <div className="detail-slot">
         <DetailPanel build={selected} onClose={() => actions.select(null)} />
       </div>
+      {help && <HelpOverlay onClose={() => setHelp(false)} />}
     </div>
   );
 }

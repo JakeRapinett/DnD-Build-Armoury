@@ -1,0 +1,26 @@
+.detail-panel { outline: none; animation: detail-in 180ms ease; }
+.detail-bar { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+.detail-art { display: block; width: 100%; max-height: 320px; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--edge); margin-bottom: 12px; }
+.detail-panel h2 { font-size: 22px; margin: 0 0 2px; }
+.detail-panel h3 { font-size: 15px; margin: 18px 0 6px; color: var(--accent); letter-spacing: 0.05em; }
+.detail-tagline { font-style: italic; color: var(--text-dim); margin: 0 0 6px; }
+.detail-split { margin: 0 0 8px; }
+.detail-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.detail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.detail-actions a { text-decoration: none; display: inline-block; }
+.detail-hint { margin: 10px 0 0; padding: 8px 10px; border: 1px dashed var(--edge); border-radius: var(--radius); color: var(--text-dim); font-size: 14px; }
+.detail-notes { margin: 0; padding-left: 20px; }
+.md > :first-child { margin-top: 0; }
+.md > :last-child { margin-bottom: 0; }
+.md p, .md ul, .md ol { margin: 0 0 8px; }
+.md a { color: var(--accent); }
+.md table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 6px 0; display: block; overflow-x: auto; }
+.md th, .md td { border: 1px solid var(--edge); padding: 4px 8px; text-align: left; vertical-align: top; }
+.md th { background: var(--panel-2); }
+.md code { background: var(--panel-2); padding: 0 4px; border-radius: 3px; }
+
+
+@keyframes detail-in { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .detail-panel { animation: none; }
+}
