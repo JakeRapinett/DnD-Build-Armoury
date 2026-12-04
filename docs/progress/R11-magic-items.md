@@ -31,7 +31,7 @@ Add the same section to `Builds/Sample Build.md` (still `published: false`). For
 
 ## Real vault sync
 
-1. `sync_builds.py --vault "G:\Google Drive\Obsidian\Build Armoury"` FAILED, exit 1, nothing written:
+1. `sync_builds.py --vault "<vault path>"` FAILED, exit 1, nothing written:
    `error: Noble Genies Palalock.md: pdfs[1].file: 'pdfs/noble-genies-palalock-lvl7.pdf' is not an existing .pdf file`
    This note appeared at 22:54 (`published` build with a second PDF entry whose file is not in the vault `pdfs/` folder). It is not part of this item. Sync was not loosened. The author must add the PDF or fix the path, or unpublish the note.
 2. To verify this item, I synced a temp copy (`%TEMP%\r11vault`) holding only `Bladesinger Blender.md` and the vault PDF. Exit 0, 1 build. Only `recommendedMagicItems` changed in the build. The PDF is byte-identical to the committed copy (SHA-256 `6FA23BF3...C3A304`, same as the vault file), so no PDF change and the R7 metadata findings still apply.
