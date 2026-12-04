@@ -60,7 +60,7 @@ export function showSheetHint(b: Pick<Build, 'dndbeyondUrl' | 'sheetPublic'>): b
   return !!b.dndbeyondUrl && !b.sheetPublic;
 }
 
-export type KeyAction = 'closeHelp' | 'closeDrawer' | 'closeDetail' | 'focusSearch' | 'toggleHelp';
+export type KeyAction = 'closeHelp' | 'closeDrawer' | 'closeDetail' | 'focusSearch' | 'toggleHelp' | 'randomBuild';
 
 export interface KeyInput {
   key: string;
@@ -74,7 +74,7 @@ export interface KeyInput {
   detailOpen: boolean;
 }
 
-/** Decide what a keydown does. Esc closes the topmost layer; "/" and "?" never fire while typing. */
+/** Decide what a keydown does. Esc closes the topmost layer; "/", "?" and "r" never fire while typing. */
 export function keyAction(i: KeyInput): KeyAction | null {
   if (i.ctrlKey || i.metaKey || i.altKey) return null;
   if (i.key === 'Escape') {
@@ -87,6 +87,7 @@ export function keyAction(i: KeyInput): KeyAction | null {
   if (i.helpOpen) return i.key === '?' ? 'toggleHelp' : null; // nothing else fires behind the help modal (R2 N4)
   if (i.key === '/') return 'focusSearch';
   if (i.key === '?') return 'toggleHelp';
+  if (i.key === 'r') return 'randomBuild';
   return null;
 }
 
@@ -111,6 +112,7 @@ export function trapIndex(current: number, count: number, shift: boolean): numbe
 export const HELP_KEYS: ReadonlyArray<{ keys: string; does: string }> = [
   { keys: '/', does: 'Focus the search box' },
   { keys: 'Esc', does: 'Close the help, filters or build details' },
+  { keys: 'r', does: 'Open a random build from the current results' },
   { keys: '?', does: 'Show or hide this help' },
   { keys: 'Tab', does: 'Move between cards and controls' },
   { keys: 'Enter', does: 'Open the focused build' },

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { filterBuilds } from './lib/filter';
 import { groupBuilds } from './lib/group';
+import { pickRandomBuild } from './lib/random';
 import { GROUP_DIMENSIONS, taxonomy } from './lib/taxonomy';
 import type { GroupDimension } from './lib/taxonomy';
 import { actions, useStore } from './store';
@@ -10,6 +11,7 @@ import SearchBox from './components/search/SearchBox';
 import Shelf from './components/shelves/Shelf';
 import Sidebar from './components/sidebar/Sidebar';
 import HelpOverlay from './components/shell/HelpOverlay';
+import RandomButton from './components/shell/RandomButton';
 import ThemeToggle from './components/shell/ThemeToggle';
 import { useGlobalKeys } from './components/shell/useGlobalKeys';
 import './components/shell/shell.css';
@@ -50,11 +52,17 @@ export default function App({ builds }: { builds: Build[] }) {
   const selected = builds.find((x) => x.id === b) ?? null;
   const labels = taxonomy.labels as Record<string, string>;
 
+  const pickRandom = () => {
+    const pick = pickRandomBuild(results, b);
+    if (pick) actions.select(pick.id);
+  };
+
   useGlobalKeys({ helpOpen: help, drawerOpen: drawer, detailOpen: !!selected }, (a) => {
     if (a === 'closeHelp' || a === 'toggleHelp') setHelp(a === 'toggleHelp' ? !help : false);
     else if (a === 'closeDrawer') setDrawer(false);
     else if (a === 'closeDetail') actions.select(null);
     else if (a === 'focusSearch') searchRef.current?.focus();
+    else if (a === 'randomBuild') pickRandom();
   });
 
   return (
@@ -76,6 +84,7 @@ export default function App({ builds }: { builds: Build[] }) {
         <span className="result-count" role="status">
           {results.length} of {builds.length} builds
         </span>
+        <RandomButton disabled={results.length === 0} onPick={pickRandom} />
         <ThemeToggle theme={theme} onChange={actions.setTheme} />
         <button type="button" className="btn" aria-label="Keyboard shortcuts" onClick={() => setHelp(true)}>?</button>
       </header>

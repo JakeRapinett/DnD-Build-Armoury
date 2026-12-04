@@ -4,6 +4,7 @@ import type { Build, BuildsFile } from '../src/types/build';
 import { filterBuilds } from '../src/lib/filter';
 import { groupBuilds } from '../src/lib/group';
 import { decodeHash, emptyState, encodeHash } from '../src/lib/hash';
+import { pickRandomBuild } from '../src/lib/random';
 import { assetUrl } from '../src/lib/assets';
 import { VALUES, taxonomy } from '../src/lib/taxonomy';
 
@@ -106,5 +107,31 @@ describe('assetUrl', () => {
 describe('taxonomy', () => {
   it('has labels for every dimension', () => {
     for (const k of Object.keys(VALUES)) expect(taxonomy.labels).toHaveProperty(k);
+  });
+});
+
+describe('pickRandomBuild', () => {
+  const at = (n: number) => () => n;
+  it('picks from the pool it is given, so filters narrow the choice', () => {
+    const pool = filterBuilds(builds, { role: ['Support'] }, '');
+    for (const n of [0, 0.5, 0.999]) expect(pool.map((b) => b.id)).toContain(pickRandomBuild(pool, null, at(n))?.id);
+  });
+  it('never picks the current build when another exists', () => {
+    for (const n of [0, 0.3, 0.6, 0.999]) expect(pickRandomBuild(builds, builds[0].id, at(n))?.id).not.toBe(builds[0].id);
+  });
+  it('re-selects the only build', () => {
+    expect(pickRandomBuild([builds[0]], builds[0].id)?.id).toBe(builds[0].id);
+  });
+  it('returns null for an empty pool', () => {
+    expect(pickRandomBuild([], null)).toBeNull();
+  });
+  it('counts a build listed twice once', () => {
+    const pool = [builds[0], builds[1], builds[0]];
+    expect(pickRandomBuild(pool, null, at(0.6))?.id).toBe(builds[1].id);
+  });
+  it('is deterministic with a stub rng and stays in range', () => {
+    expect(pickRandomBuild(builds, null, at(0))?.id).toBe(builds[0].id);
+    expect(pickRandomBuild(builds, null, at(0.999999))?.id).toBe(builds[builds.length - 1].id);
+    expect(pickRandomBuild(builds, null, at(1))?.id).toBe(builds[builds.length - 1].id);
   });
 });

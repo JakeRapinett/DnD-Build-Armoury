@@ -26,6 +26,7 @@ R1.1 and R1.2 run in parallel; their file sets are disjoint.
 
 ## Phase 4 - Extras
 - [x] **R5 Template v2.** New sections (Signature Moment, Signature Kit, Party Synergy, Weaknesses & Watch-Outs replacing Table Caveats, legacy alias kept), optional `background`, optional `dndbeyond_url`, `table_notes` limited to DM/rules flags. Evidence in `docs/progress/R5-template-v2.md`.
+- [x] **R9 Randomiser** (G13). Header button and `r` shortcut, pure picker with tests. Evidence in `docs/progress/R9-randomiser.md`.
 - [ ] T4.1 Party planner (G9). T4.2 List view and sort (G10). T4.3 Compare (G11).
 
 ## Conventions
