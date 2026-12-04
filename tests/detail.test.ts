@@ -6,7 +6,8 @@ import DetailPanel from '../src/components/detail/DetailPanel';
 import { classSpeciesText, speciesText } from '../src/components/card/format';
 import sample from './fixtures/builds.sample.json';
 import type { Build } from '../src/types/build';
-import { EXTERNAL_LINK, detailSections, isTypingTarget, keyAction, safeUrl, showSheetHint, trapIndex } from '../src/components/detail/logic';
+import RandomButton from '../src/components/shell/RandomButton';
+import { EXTERNAL_LINK, HELP_KEYS, detailSections, isTypingTarget, keyAction, safeUrl, showSheetHint, trapIndex } from '../src/components/detail/logic';
 import type { KeyInput } from '../src/components/detail/logic';
 
 const base: KeyInput = { key: '', typing: false, helpOpen: false, drawerOpen: false, detailOpen: false };
@@ -131,5 +132,24 @@ describe('DetailPanel render (R5)', () => {
     expect(html(noUrl)).not.toContain('Open D&amp;D Beyond');
     expect(html(base)).toContain('Open D&amp;D Beyond');
     expect(html(base)).toContain('Placeholder background (Skilled)');
+  });
+});
+
+describe('random shortcut and button', () => {
+  it('r opens a random build, but not while typing, in help, or with modifiers', () => {
+    expect(press({ key: 'r' })).toBe('randomBuild');
+    expect(press({ key: 'r', typing: true })).toBeNull();
+    expect(press({ key: 'r', helpOpen: true })).toBeNull();
+    expect(press({ key: 'r', ctrlKey: true })).toBeNull();
+  });
+  it('is listed in the shortcuts help', () => {
+    expect(HELP_KEYS.some((k) => k.keys === 'r')).toBe(true);
+  });
+  it('renders an accessible, disabled-when-empty button', () => {
+    const html = (disabled: boolean) => renderToStaticMarkup(createElement(RandomButton, { disabled, onPick: () => {} }));
+    expect(html(false)).toContain('aria-label="Random build"');
+    expect(html(false)).toContain('title=');
+    expect(html(false)).not.toContain('disabled');
+    expect(html(true)).toContain('disabled');
   });
 });
