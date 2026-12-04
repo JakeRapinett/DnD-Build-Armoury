@@ -54,6 +54,51 @@
       "recommendedMagicItems": "- **Uncommon:** *Enspelled Weapon* (*Silvery Barbs* or *Shield* — 6 free reaction casts/day while using one normal 1st-level slot for *Mage Armor*), *Arcane Grimoire (+1)* (+1 spell DC/attacks and +1 spell slot level recovered on *Arcane Recovery*), or *Cloak of Protection* / *Weapon of Warning*.\n- **Rare:** *Bracers of Defense* (+2 AC with *Mage Armor* for 22–23 Bladesong AC), *Cloak of Displacement* (Disadvantage on incoming attacks to keep *Spirit Shroud* / *CME* intact), or *+2 Shortsword/Scimitar* (zero attunement).\n- **Very Rare:** *Scimitar of Speed* (+2 weapon granting a Bonus Action attack even on turns you cast a spell), *Staff of Power* (+2 AC, saves, and spell attacks wielded one-handed), or *Tome of Clear Thought* (non-attunement +2 INT → 22)."
     },
     {
+      "id": "draconic-elf-sorcerer",
+      "name": "Draconic Elf Sorcerer",
+      "tagline": "High-Initiative elemental artillery stacking Innate Sorcery, Elven Accuracy (3d20), and Fueled Evocation to detonate multi-ray and bouncing spell crits.",
+      "edition": "5.5e (2024)",
+      "species": "Elf (High Elf Lineage)",
+      "background": "Inquisitive (Alert)",
+      "classes": [
+        {
+          "class": "Sorcerer",
+          "subclass": "Draconic Sorcery",
+          "level": "X"
+        }
+      ],
+      "role": [
+        "Control",
+        "Striker"
+      ],
+      "range": [
+        "Ranged"
+      ],
+      "structure": "Mono-Class",
+      "primaryStat": "CHA",
+      "casting": "Full",
+      "onlineLevel": 3,
+      "tier": "Tier 2",
+      "sheetPublic": true,
+      "pdfs": [
+        {
+          "label": "Level 8",
+          "file": "pdfs/theory-craft-draconic-elf-sorc-blaster-l8.pdf"
+        }
+      ],
+      "tableNotes": [
+        "Evocation Adept feat (Arcana Unleashed — +1 CHA, bonus Evocation spells, and Fueled Evocation to spend up to 2 Hit Dice for extra damage)",
+        "Magnetobolt & Magnetite Shard spells (Heliana's Guide to Monster Hunting)"
+      ],
+      "pitch": "A pure-class ranged artillery caster built around the 2024 **Innate Sorcery + Elven Accuracy** engine. Activating *Innate Sorcery* as a Bonus Action grants Advantage on every Sorcerer spell attack roll—turning every beam of *Scorching Ray*, bouncing *Chromatic Orb*, and *Sorcerous Burst* into a **3d20** crit-fishing roll backed by *Elemental Affinity (Fire)*, *Empowered Spell*, and *Evocation Adept* Hit Die damage spikes.",
+      "signatureMoment": "Winning Initiative at `+5` (or swapping with an ally via *Alert*), igniting **Innate Sorcery** as a Bonus Action, and firing an upcast **Scorching Ray** or bouncing **Chromatic Orb** with **3d20** triple-Advantage per attack—converting a critical hit into a nuclear burst by stacking **Elemental Affinity (`+4` Fire)**, **Fueled Evocation (`+2d6` Hit Dice)**, and **Empowered Spell** rerolls to chain *Chromatic Orb* bounces across an entire room.",
+      "signatureKit": "- **Loadout & Defenses:** *Draconic Resilience* (`16 AC` unarmored via `10 + 2 DEX + 4 CHA`, `58 HP`), Fire resistance, Crystal spellcasting focus, *Shield*, *Absorb Elements*, *Silvery Barbs*, and *Counterspell*.\n- **Key Feats:** *Alert* (Inquisitive Origin — `+3` Initiative & Initiative Swap), *Elven Accuracy* (`+1` CHA, reroll 1 die on CHA spell attacks with Advantage), *Evocation Adept (Charisma)* (`+1` CHA → 19, bonus Evocation spells, *Fueled Evocation*).\n- **Signature Spells & Features:** *Innate Sorcery* (Advantage on Sorcerer spell attacks + `+1` Save DC → `16`), *Sorcery Incarnate* (2 Metamagics per spell), *Empowered Spell*, *Careful Spell*, *Elemental Affinity (Fire)*, *Chromatic Orb*, *Scorching Ray*, *Sorcerous Burst*, *Fireball*, *Vitriolic Sphere*, *Wall of Fire*, *Hypnotic Pattern*.",
+      "coreLoop": "- **Turn 1 (Ignite & Burst):** Use **Alert** (`+5` Initiative) to act early, pop Bonus Action **Innate Sorcery** (`2/LR`, or reactivate for `2 SP` via *Sorcery Incarnate*), and unleash an upcast **Scorching Ray** (4–5 rays at `+7` to hit with **3d20** each, adding `+4` Fire damage from *Elemental Affinity*) or an upcast **Chromatic Orb** (rolling **3d20** per target and using **Empowered Spell** to reroll non-matching damage dice so the orb keeps bouncing).\n- **Turn 2+ (AoE & Hit-Die Overdrive):** While *Innate Sorcery* is active, *Sorcery Incarnate* lets you combine **Careful Spell** (protecting up to 4 allies from taking any damage) with **Empowered Spell** on **Fireball**, **Vitriolic Sphere**, or **Magnetite Shard**—and once per turn when you land a crit or need to delete a priority target, burn up to `2d6` Hit Dice with **Fueled Evocation** for extra burst damage.\n- **No-Resource Clean-Up:** When conserving slots, fire **Sorcerous Burst** (`2d8` flexible elemental damage that explodes on 8s) or **Fire Bolt** (`2d10 + 4` Fire) with **3d20** triple-Advantage.",
+      "milestones": "| Level | What you get | Why it matters |\n| :--- | :--- | :--- |\n| 1 | Sorcerer 1 (*Innate Sorcery*, *Spellcasting*, *Alert* Origin) | Immediately unlocks Advantage on Sorcerer spell attacks and `+1` Spell Save DC twice per Long Rest. |\n| 3 | Sorcerer 3 (*Draconic Sorcery*, *Draconic Resilience*, *Metamagic*) | Sets unarmored AC to `10 + DEX + CHA`, adds Fire Draconic spells (*Chromatic Orb*, *Dragon's Breath*), and unlocks *Empowered* & *Careful Spell*. |\n| 4 | Sorcerer 4 (*Elven Accuracy*, +1 CHA → 18) | Build comes online: every spell attack roll during *Innate Sorcery* becomes **3d20** (`14.26%` crit rate per ray/orb). |\n| 5 | Sorcerer 5 (*Sorcerous Restoration*, 3rd-level spells) | Unlocks *Fireball*, *Fear*, *Fly*, *Hypnotic Pattern*, and *Counterspell*, plus Short Rest Sorcery Point recovery (`4 SP` once/LR). |\n| 6 | Sorcerer 6 (*Elemental Affinity — Fire*) | Grants Fire resistance and adds `+CHA` (`+4`) to one Fire damage roll per spell (*Scorching Ray*, *Fireball*, *Wall of Fire*, Fire *Chromatic Orb*). |\n| 7 | Sorcerer 7 (*Sorcery Incarnate*, 4th-level spells) | Lets you re-trigger *Innate Sorcery* for `2 SP`, stack **two Metamagics** per spell (*Careful + Empowered*), and cast *Wall of Fire* / *Polymorph*. |\n| 8 | Sorcerer 8 (*Evocation Adept*, +1 CHA → 19) | Adds *Chromatic Orb*, *Shatter*, *Fireball*, and *Vitriolic Sphere* as always-prepared spells and unlocks **Fueled Evocation** (`+2d6` Hit Die burst damage). |\n| 12+ | Sorcerer 12 (*War Caster* or *Fey Touched*, +1 CHA → 20) | Caps Charisma at `20` (`+8` spell attacks, `DC 16`/`17` saves, `17 AC`, `+5` Fire affinity) while adding Concentration protection or extra spells",
+      "partySynergy": "",
+      "weaknesses": ""
+    },
+    {
       "id": "hollow-warden-skirmisher",
       "name": "Hollow Warden Skirmisher",
       "tagline": "High-mobility DEX skirmisher chaining Vex, Nick, and Hill's Tumble knockdowns inside a terrifying 10-foot Unnerving Aura.",
@@ -88,8 +133,7 @@
         }
       ],
       "tableNotes": [
-        "Hollow Warden subclass (Ravenloft: The Horrors Within)",
-        "Moon Sickle lacks Finesse by RAW — confirm with DM if it can use DEX for Nick attacks, otherwise hold it in the off-hand strictly as a Spell Save DC stat-stick"
+        "Hollow Warden subclass (Ravenloft: The Horrors Within)"
       ],
       "pitch": "A relentless melee skirmisher that transforms into a ghastly woodland horror without spending Concentration, locking enemies down inside a 10-foot **Unnerving Aura** while chaining *Vex*, *Nick*, and *Hill's Tumble* prone knockdowns. With **45-foot** walking, climbing, and swimming speeds, `+7` Initiative, and Bloodied self-healing, it dives straight into enemy lines and punishes anyone who tries to swing at you or your allies.",
       "signatureMoment": "Using *Alert* **Initiative Swap** to dive 45 feet into the enemy frontline on Turn 1, popping Bonus Action **Wrath of the Wild** to force every adjacent foe to save against Frightened, knocking a priority target Prone with **Hill's Tumble** (no saving throw), and chaining Advantage-backed *Vex* + *Nick* slashes—then answering an enemy's counterattack with a **Defensive Duelist** parry (`20 AC`) and an immediate **Prowling Retribution** opportunity attack.",
@@ -98,7 +142,7 @@
       "milestones": "| Level | What you get | Why it matters |\n| :--- | :--- | :--- |\n| 1 | Ranger 1 (Weapon Masteries, *Favored Enemy*, *Deft Explorer*) | Unlocks *Vex* + *Nick* dual-wielding right away alongside free *Hunter's Mark* charges and Expertise in Perception. |\n| 3 | Ranger 3 (**Hollow Warden** — *Wrath of the Wild*, *Wrathful Smite*) | Build comes online: concentration-free transformation granting `+1` AC, Reaction attacks (*Prowling Retribution*), and 10-ft *Unnerving Aura* fear control. |\n| 4 | Ranger 4 (*Defensive Duelist*, +1 DEX → 18) | Solves melee survivability without the *Shield* spell by adding Proficiency Bonus to AC against melee attacks. |\n| 5 | Ranger 5 (*Extra Attack*, *Roving*, 2nd-level spells) | Unlocks the full 3-attack *Vex*/*Nick* routine and jumps speed to **45 ft** across land, walls, and water. |\n| 7 | Ranger 7 (**Hungering Might**) | Adds `+WIS` (`+2`) to Constitution saves (`+5` total) and heals **`1d10 + WIS` HP** once per turn on a hit whenever Bloodied while transformed. |\n| 11 | Ranger 11 (**Rot and Violence**) | Upgrades *Ancient Armor* to `+2` AC, strips healing and Reactions from Frightened aura foes (*Menacing Aura*), and stacks *Sap* or *Slow* onto every weapon attack (*Strangling Roots*). |\n| 15 | Ranger 15 (**Ancient Might**) | Adds `+WIS` damage to every swing against Frightened targets (*Ominous Strikes*) and cheats death at `0 HP` by resetting to `2 × Ranger level` HP (*Persistent Wrath*). |",
       "partySynergy": "- **Best Paired With:** Frontline allies who fight shoulder-to-shoulder with you—whenever an enemy within 5 feet hits them, you trigger **Prowling Retribution** for a free Reaction attack, while **Hill's Tumble** hands out free melee Advantage.\n- **Save-Shredding Casters:** Loves a Bard, Cleric, or Warlock running *Bane*, *Mind Sliver*, or *Silvery Barbs* so bosses fail your **Unnerving Aura** and *Wrathful Smite* saves.",
       "weaknesses": "- **Prepare Your 7 Open Ranger Spells:** Your Level 7 export only lists always-prepared subclass/class spells (*Wrathful Smite*, *Hunter's Mark*, *Alter Self*)—fill your 7 remaining preparations with *Absorb Elements*, *Entangle*, *Fog Cloud*, *Goodberry*, *Pass without Trace*, *Spike Growth*, and *Summon Beast*.\n- **Split Attack vs. Save Stats (18 DEX / 14 WIS):** Your baseline Spell Save DC sits at `13` (`17 AC` when transformed)—prioritize a *Moon Sickle* or *Ioun Stone of Insight* as campaigns progress into Tier 2–3 to keep *Unnerving Aura* saves sticky.\n- **Limited *Wrath of the Wild* Charges (`3/LR` at Level 7):** Transformations draw from your *Favored Enemy* pool (3/LR at Level 7, 4/LR at Level 9)—save them for real combat encounters rather than trivial skirmishes.",
-      "recommendedMagicItems": "- **Uncommon:** *Moon Sickle (+1)* (held in off-hand for `+1` Ranger Spell Save DC/attacks and `+1d4` healing), *Enspelled Armor* (*Shield* or *Absorb Elements* — 6 free reaction casts/day), or *Cloak of Protection*.\n- **Rare:** *Moon Sickle (+2)* (`+2` Ranger Spell Save DC/attacks), *+2 Shortsword (Vex)* (zero attunement), or *Cloak of Displacement* / *Boots of Speed* (90-ft speed to tag an entire encounter with *Unnerving Aura*).\n- **Very Rare:** *Moon Sickle (+3)* (`+3` Ranger Spell Save DC/attacks), *Ioun Stone of Insight* (`+2` WIS → 16, boosting both Spell Save DC and *Unnerving Aura* / *Hungering Might* / *Ominous Strikes*), or *Dragon's Wrath Shortsword (Wakened)* (`+2` hit/damage + `2d6` elemental damage per swing)."
+      "recommendedMagicItems": "- **Uncommon:** *Enspelled Shortsword* (*Wrathful Smite* — 6 free Bonus Action Frighten smites/day that feed *Menacing Aura* and *Ominous Strikes*), *Enspelled Studded Leather* (*Shield* or *Absorb Elements* — 6 reaction casts/day to cover ranged and elemental threats *Defensive Duelist* can't parry), or *Weapon of Warning* / *Stone of Good Luck*.\n- **Rare:** *Vicious Shortsword* (2024 DMG — `+2d6` damage on every hit with zero attunement), *Boots of Speed* (90-ft speed + Disadvantage on Opportunity Attacks to tag whole encounters with *Unnerving Aura*), or *Cloak of Displacement*.\n- **Very Rare:** *Ioun Stone of Insight* (`+2` WIS → 16, boosting both Spell Save DC and *Unnerving Aura* / *Hungering Might* / *Ominous Strikes*), *Tome of Understanding* (non-attunement `+2` WIS), or *Dragon's Wrath Shortsword (Wakened)* (`+2` hit/damage + `2d6` elemental damage per swing)."
     },
     {
       "id": "noble-genies-palalock",
