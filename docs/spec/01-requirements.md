@@ -34,6 +34,7 @@ IDs are stable. "Must" blocks the first release; "Should" can follow.
 - **G6 (must)** Shareable state: filters, search and selected build are in the URL hash (`role=Striker,Support`), so a link opens the same view. Filters use replaceState, selected build uses pushState, unknown `b=` is ignored.
 - **G7 (must)** Dark theme default, light parchment theme toggle, remembered in localStorage.
 - **G8 (must)** Keyboard accessible: focus-visible rings, Esc closes the panel, `/` focuses search.
+- **G13 (could, done)** Randomiser: a header button and the `r` key open a random build from the builds passing the active filters and search. The current build is skipped when another exists; with no matches the button is disabled.
 - **G9 (should)** Party planner: pick up to 6 builds, see which roles and ranges the party covers and what is missing. Local only, state in the URL hash.
 - **G10 (should)** List view and sort (name, tier, online level).
 - **G11 (should)** Compare two builds side by side.
