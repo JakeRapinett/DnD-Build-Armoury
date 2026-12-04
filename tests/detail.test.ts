@@ -104,6 +104,35 @@ describe('detailSections (R5)', () => {
   });
 });
 
+describe('recommended magic items (R11)', () => {
+  const full = {
+    pitch: 'p', signatureMoment: 'm', signatureKit: '- k', coreLoop: 'c',
+    milestones: 'ms', partySynergy: '- s', weaknesses: '- w', recommendedMagicItems: '- **Rare:** *x*',
+  };
+  it('comes after Weaknesses and is omitted when absent or blank', () => {
+    const t = detailSections(full).map((s) => s.title);
+    expect(t[t.length - 1]).toBe('Recommended Magic Items');
+    expect(t.indexOf('Recommended Magic Items')).toBe(t.indexOf('Weaknesses & watch-outs') + 1);
+    const { recommendedMagicItems: _drop, ...none } = full;
+    expect(detailSections(none).some((s) => s.key === 'recommendedMagicItems')).toBe(false);
+    expect(detailSections({ ...full, recommendedMagicItems: ' \n' }).some((s) => s.key === 'recommendedMagicItems')).toBe(false);
+  });
+  it('panel renders it between weaknesses and table notes, with markdown and no raw HTML', () => {
+    const b = { ...sample.builds[0], recommendedMagicItems: '- **Rare:** *Cloak* <script>alert(1)</script>' } as Build;
+    const out = renderToStaticMarkup(createElement(DetailPanel, { build: b, onClose: () => {} }));
+    expect(out.indexOf('Weaknesses &amp; watch-outs')).toBeLessThan(out.indexOf('Recommended Magic Items'));
+    expect(out.indexOf('Recommended Magic Items')).toBeLessThan(out.indexOf('Table notes (check with your DM)'));
+    expect(out).toContain('<strong>Rare:</strong>');
+    expect(out).toContain('<em>Cloak</em>');
+    expect(out).not.toContain('<script>');
+  });
+  it('panel omits the heading for builds without it', () => {
+    const { recommendedMagicItems: _d, ...rest } = sample.builds[0] as Build;
+    const out = renderToStaticMarkup(createElement(DetailPanel, { build: rest as Build, onClose: () => {} }));
+    expect(out).not.toContain('Recommended Magic Items');
+  });
+});
+
 describe('sheet hint and species line (R5)', () => {
   it('shows the hint only when a link exists and the sheet is private', () => {
     expect(showSheetHint({ dndbeyondUrl: 'https://www.dndbeyond.com/x', sheetPublic: false })).toBe(true);

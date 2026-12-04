@@ -50,7 +50,153 @@
       "coreLoop": "- **Turn 1 (Setup & Engage):** Bonus Action *Bladesong* (20 AC, 40 ft speed, +9 Con saves w/ Advantage) → Attack Action (*Vex* Shortsword → *Nick* Scimitar → *Green-Flame Blade* cleave) for `27.0` single-target (`35.5` w/ cleave).\n- **Turn 2 (Blender Online):** Bonus Action *Spirit Shroud* (`+1d8` Radiant/Necrotic/Cold per hit) → Full 3-attack routine for `40.5` single-target (`49.0` w/ cleave) while shutting down enemy healing.\n- **Turn 3+ (Hit & Fade):** Attack Action (`40.5–49.0` DPR) + Bonus Action *Blessing of the Raven Queen* (30-ft teleport + resistance to all damage) or *Misty Step*.\n- **Pre-Cast Boss Option (Level 8+):** Cast *Conjure Minor Elementals* (`+2d8`/hit, 10-min duration) before kicking down the door for `54.0–62.5` DPR right on Turn 1.",
       "milestones": "| Level | What you get | Why it matters |\n| :--- | :--- | :--- |\n| 1 | Fighter 1 (Con saves, *Two-Weapon Fighting*, *Vex* + *Nick* Masteries) | Protects Concentration from day one and enables off-hand attacks inside the Attack action. |\n| 3 | Wizard 2 (*Scholar* Expertise in Arcana) | Locks in +10 Arcana alongside ritual utility and defensive reactions (*Shield*, *Silvery Barbs*). |\n| 4 | Wizard 3 (*Bladesinging*) | Build comes online: INT replaces DEX for weapon attacks/damage and adds +3/+4 to AC and Con saves. |\n| 5 | Wizard 4 (*War Caster*, +1 INT → 18) | Pushes Concentration saves to +9 with Advantage and unlocks *Green-Flame Blade* Opportunity Attacks. |\n| 7 | Wizard 6 (*Extra Attack* cantrip substitution) | Unlocks the full 3-attack Attack action (*Vex* + *Nick* + *Green-Flame Blade*) paired with *Spirit Shroud*. |\n| 8 | Wizard 7 (4th-level spell slots) | Unlocks *Conjure Minor Elementals* (`+2d8` per hit) for massive pre-cast and boss-fight scaling. |\n| 9 | Wizard 8 (+2 INT → 20 or *Elven Accuracy*) | Caps INT for 21 AC (26 w/ *Shield*) and +10 Con saves, or unlocks triple-dice crit fishing on *Vex* chains. |",
       "partySynergy": "- Best paired with a sticky frontline tank (like a Paladin or Fighter) who groups enemies together for *Green-Flame Blade* cleaves and eats *War Caster* Opportunity Attacks if they try to leave your 10-foot *Spirit Shroud* / *CME* aura.\n- Loves party-wide accuracy buffs (*Bless*, *Faerie Fire*, or *Topple* prone setups) to guarantee your *Vex* chain starts on swing one.",
-      "weaknesses": "- **Bonus Action Traffic Jam (Rounds 1–2):** Activating *Bladesong* on Turn 1 and *Spirit Shroud* on Turn 2 delays *Blessing of the Raven Queen* teleports until Round 3.\n- **In-Combat *CME* Action Tax:** If you cannot pre-cast *Conjure Minor Elementals* before Initiative, spending an Action to cast it mid-fight gives up a full round of attacks—use *Spirit Shroud* for surprise skirmishes.\n- **Low Strength Saves (`-1`):** Vulnerable to grapples, shoves, and forced movement—keep *Misty Step* or a *Blessing of the Raven Queen* charge in reserve to break free cleanly."
+      "weaknesses": "- **Bonus Action Traffic Jam (Rounds 1–2):** Activating *Bladesong* on Turn 1 and *Spirit Shroud* on Turn 2 delays *Blessing of the Raven Queen* teleports until Round 3.\n- **In-Combat *CME* Action Tax:** If you cannot pre-cast *Conjure Minor Elementals* before Initiative, spending an Action to cast it mid-fight gives up a full round of attacks—use *Spirit Shroud* for surprise skirmishes.\n- **Low Strength Saves (`-1`):** Vulnerable to grapples, shoves, and forced movement—keep *Misty Step* or a *Blessing of the Raven Queen* charge in reserve to break free cleanly.",
+      "recommendedMagicItems": "- **Uncommon:** *Enspelled Weapon* (*Silvery Barbs* or *Shield* — 6 free reaction casts/day while using one normal 1st-level slot for *Mage Armor*), *Arcane Grimoire (+1)* (+1 spell DC/attacks and +1 spell slot level recovered on *Arcane Recovery*), or *Cloak of Protection* / *Weapon of Warning*.\n- **Rare:** *Bracers of Defense* (+2 AC with *Mage Armor* for 22–23 Bladesong AC), *Cloak of Displacement* (Disadvantage on incoming attacks to keep *Spirit Shroud* / *CME* intact), or *+2 Shortsword/Scimitar* (zero attunement).\n- **Very Rare:** *Scimitar of Speed* (+2 weapon granting a Bonus Action attack even on turns you cast a spell), *Staff of Power* (+2 AC, saves, and spell attacks wielded one-handed), or *Tome of Clear Thought* (non-attunement +2 INT → 22)."
+    },
+    {
+      "id": "hollow-warden-skirmisher",
+      "name": "Hollow Warden Skirmisher",
+      "tagline": "High-mobility DEX skirmisher chaining Vex, Nick, and Hill's Tumble knockdowns inside a terrifying 10-foot Unnerving Aura.",
+      "edition": "5.5e (2024)",
+      "species": "Goliath",
+      "background": "Criminal (Alert)",
+      "classes": [
+        {
+          "class": "Ranger",
+          "subclass": "Hollow Warden",
+          "level": "X"
+        }
+      ],
+      "role": [
+        "Control",
+        "Striker"
+      ],
+      "range": [
+        "Melee",
+        "Skirmisher"
+      ],
+      "structure": "Mono-Class",
+      "primaryStat": "DEX",
+      "casting": "Half",
+      "onlineLevel": 3,
+      "tier": "Tier 2",
+      "sheetPublic": true,
+      "pdfs": [
+        {
+          "label": "Level 7",
+          "file": "pdfs/theory-craft-hollow-warden-level-7.pdf"
+        }
+      ],
+      "tableNotes": [
+        "Hollow Warden subclass (Ravenloft: The Horrors Within)",
+        "Moon Sickle lacks Finesse by RAW — confirm with DM if it can use DEX for Nick attacks, otherwise hold it in the off-hand strictly as a Spell Save DC stat-stick"
+      ],
+      "pitch": "A relentless melee skirmisher that transforms into a ghastly woodland horror without spending Concentration, locking enemies down inside a 10-foot **Unnerving Aura** while chaining *Vex*, *Nick*, and *Hill's Tumble* prone knockdowns. With **45-foot** walking, climbing, and swimming speeds, `+7` Initiative, and Bloodied self-healing, it dives straight into enemy lines and punishes anyone who tries to swing at you or your allies.",
+      "signatureMoment": "Using *Alert* **Initiative Swap** to dive 45 feet into the enemy frontline on Turn 1, popping Bonus Action **Wrath of the Wild** to force every adjacent foe to save against Frightened, knocking a priority target Prone with **Hill's Tumble** (no saving throw), and chaining Advantage-backed *Vex* + *Nick* slashes—then answering an enemy's counterattack with a **Defensive Duelist** parry (`20 AC`) and an immediate **Prowling Retribution** opportunity attack.",
+      "signatureKit": "- **Loadout & Masteries:** Shortsword (*Vex*) + Scimitar (*Nick*), *Two-Weapon Fighting* style, Longbow (*Slow*) for ranged fallback.\n- **Key Feats:** *Alert* (Criminal Origin — `+3` Initiative & Initiative Swap), *Defensive Duelist* (`+1` DEX → 18, Reaction `+3` to `+6` AC against melee attacks).\n- **Signature Spells & Features:** *Wrath of the Wild* (*Ancient Armor*, *Prowling Retribution*, *Unnerving Aura*), *Hungering Might*, *Hill's Tumble* (Hill Giant Ancestry), *Large Form*, *Roving*, *Wrathful Smite*, *Alter Self*, *Hunter's Mark*.",
+      "coreLoop": "- **Turn 1 (Alpha Dive & Lockdown):** Roll Initiative at `+7` (swapping with an ally via *Alert* if needed), dash 45 ft into melee, spend a Bonus Action and *Favored Enemy* charge for **Wrath of the Wild** (`17 AC`, 10-ft Frightened aura), and take the Attack action: **Shortsword (*Vex*) → trigger *Hill's Tumble* (Prone, no save) → Shortsword (*Vex* w/ Advantage) → Scimitar (*Nick* w/ Advantage)**.\n- **Turn 2+ (Aura Attrition & Smites):** At the start of every turn, your **Unnerving Aura** re-pulses Frightened saves across everyone within 10 feet while your Bonus Action stays completely open for **Wrathful Smite** (stacking Frightened + extra Psychic damage on a crit) or **Large Form** (`55 ft` speed + wider aura footprint).\n- **Reaction Punishment:** Use **Defensive Duelist** (`+3` AC → `20 AC`) to turn incoming melee hits into misses, or trigger **Prowling Retribution** for an off-turn Reaction attack whenever an enemy within 5 feet damages you or an ally.",
+      "milestones": "| Level | What you get | Why it matters |\n| :--- | :--- | :--- |\n| 1 | Ranger 1 (Weapon Masteries, *Favored Enemy*, *Deft Explorer*) | Unlocks *Vex* + *Nick* dual-wielding right away alongside free *Hunter's Mark* charges and Expertise in Perception. |\n| 3 | Ranger 3 (**Hollow Warden** — *Wrath of the Wild*, *Wrathful Smite*) | Build comes online: concentration-free transformation granting `+1` AC, Reaction attacks (*Prowling Retribution*), and 10-ft *Unnerving Aura* fear control. |\n| 4 | Ranger 4 (*Defensive Duelist*, +1 DEX → 18) | Solves melee survivability without the *Shield* spell by adding Proficiency Bonus to AC against melee attacks. |\n| 5 | Ranger 5 (*Extra Attack*, *Roving*, 2nd-level spells) | Unlocks the full 3-attack *Vex*/*Nick* routine and jumps speed to **45 ft** across land, walls, and water. |\n| 7 | Ranger 7 (**Hungering Might**) | Adds `+WIS` (`+2`) to Constitution saves (`+5` total) and heals **`1d10 + WIS` HP** once per turn on a hit whenever Bloodied while transformed. |\n| 11 | Ranger 11 (**Rot and Violence**) | Upgrades *Ancient Armor* to `+2` AC, strips healing and Reactions from Frightened aura foes (*Menacing Aura*), and stacks *Sap* or *Slow* onto every weapon attack (*Strangling Roots*). |\n| 15 | Ranger 15 (**Ancient Might**) | Adds `+WIS` damage to every swing against Frightened targets (*Ominous Strikes*) and cheats death at `0 HP` by resetting to `2 × Ranger level` HP (*Persistent Wrath*). |",
+      "partySynergy": "- **Best Paired With:** Frontline allies who fight shoulder-to-shoulder with you—whenever an enemy within 5 feet hits them, you trigger **Prowling Retribution** for a free Reaction attack, while **Hill's Tumble** hands out free melee Advantage.\n- **Save-Shredding Casters:** Loves a Bard, Cleric, or Warlock running *Bane*, *Mind Sliver*, or *Silvery Barbs* so bosses fail your **Unnerving Aura** and *Wrathful Smite* saves.",
+      "weaknesses": "- **Prepare Your 7 Open Ranger Spells:** Your Level 7 export only lists always-prepared subclass/class spells (*Wrathful Smite*, *Hunter's Mark*, *Alter Self*)—fill your 7 remaining preparations with *Absorb Elements*, *Entangle*, *Fog Cloud*, *Goodberry*, *Pass without Trace*, *Spike Growth*, and *Summon Beast*.\n- **Split Attack vs. Save Stats (18 DEX / 14 WIS):** Your baseline Spell Save DC sits at `13` (`17 AC` when transformed)—prioritize a *Moon Sickle* or *Ioun Stone of Insight* as campaigns progress into Tier 2–3 to keep *Unnerving Aura* saves sticky.\n- **Limited *Wrath of the Wild* Charges (`3/LR` at Level 7):** Transformations draw from your *Favored Enemy* pool (3/LR at Level 7, 4/LR at Level 9)—save them for real combat encounters rather than trivial skirmishes.",
+      "recommendedMagicItems": "- **Uncommon:** *Moon Sickle (+1)* (held in off-hand for `+1` Ranger Spell Save DC/attacks and `+1d4` healing), *Enspelled Armor* (*Shield* or *Absorb Elements* — 6 free reaction casts/day), or *Cloak of Protection*.\n- **Rare:** *Moon Sickle (+2)* (`+2` Ranger Spell Save DC/attacks), *+2 Shortsword (Vex)* (zero attunement), or *Cloak of Displacement* / *Boots of Speed* (90-ft speed to tag an entire encounter with *Unnerving Aura*).\n- **Very Rare:** *Moon Sickle (+3)* (`+3` Ranger Spell Save DC/attacks), *Ioun Stone of Insight* (`+2` WIS → 16, boosting both Spell Save DC and *Unnerving Aura* / *Hungering Might* / *Ominous Strikes*), or *Dragon's Wrath Shortsword (Wakened)* (`+2` hit/damage + `2d6` elemental damage per swing)."
+    },
+    {
+      "id": "noble-genies-palalock",
+      "name": "Noble Genies Palalock",
+      "tagline": "Charisma-SAD frontline anchor chaining Sap, Topple, and Elemental Strike riders inside a +4 Aura of Protection.",
+      "edition": "5.5e (2024)",
+      "species": "Shadar-kai",
+      "background": "Inquisitive (Alert)",
+      "classes": [
+        {
+          "class": "Paladin",
+          "subclass": "Oath of the Noble Genies",
+          "level": 6
+        },
+        {
+          "class": "Warlock",
+          "level": "X"
+        }
+      ],
+      "role": [
+        "Frontline Tank",
+        "Support"
+      ],
+      "range": [
+        "Melee"
+      ],
+      "structure": "Multiclass",
+      "primaryStat": "CHA",
+      "casting": "Half",
+      "onlineLevel": 4,
+      "tier": "Tier 2",
+      "sheetPublic": true,
+      "pdfs": [
+        {
+          "label": "Level 7",
+          "file": "pdfs/theory-craft-genie-paladin-x-warlock-level-7.pdf"
+        }
+      ],
+      "tableNotes": [
+        "Oath of the Noble Genies subclass (Forgotten Realms: Heroes of Faerûn)",
+        "Inquisitive background (Eberron: Forge of the Artificer — grants Alert Origin Feat)"
+      ],
+      "pitch": "A Charisma-SAD frontline protector that dips Warlock at Level 2 for early *Pact of the Blade* scaling, blending a **+4 Aura of Protection** and *Bless* concentration with melee weapon control. Every swing stacks *Sap* or *Topple* weapon masteries with *Elemental Strike* Channel Divinity riders to restrain, knock prone, or launch enemies away from your backline.",
+      "signatureMoment": "Swapping Initiative with *Alert* to plant your **+4 Aura of Protection** in the center of the fight, landing a *Pact of the Blade* Longsword strike into a *Divine Smite* + **Marid's Surge** (blasting every nearby enemy 15 feet back and Prone on a failed DC 15 save) or **Dao's Crush** (restraining a boss in earthen shackles), and then teleporting away with *Blessing of the Raven Queen* or *Djinni's Escape* with full damage resistance.",
+      "signatureKit": "- **Loadout & Masteries:** Longsword (*Sap* — imposes Disadvantage on the target's next attack) + Trident (*Topple* — DC 15 Con save vs. Prone), Shield, and *Dueling* Fighting Style (`+2` damage).\n- **Key Feats:** *Alert* (Inquisitive Origin — `+3` Initiative & Initiative Swap), *War Caster* (`+1` CHA → 18, Advantage on Concentration saves, somatic casting with sword and shield).\n- **Signature Spells & Features:** *Pact of the Blade*, *Aura of Protection* (`+4` to all saves), *Elemental Strike* (*Dao's Crush*, *Djinni's Escape*, *Efreeti's Fury*, *Marid's Surge*), *Genie's Splendor*, *Blessing of the Raven Queen*, *Bless*, *Command*, *Mirror Image*, *Find Steed*.",
+      "coreLoop": "- **Turn 1 (Anchor & Buff):** Use *Alert* **Initiative Swap** to position your 10-foot **Aura of Protection**, cast **Bless** (`+1d4` to attacks and saves for 3 allies, protected by `+6` Con saves with *War Caster* Advantage), and wade into melee at 18 AC.\n- **Turn 2+ (Lockdown & Smite):** Make two Charisma-based *Pact of the Blade* attacks (`+7` to hit, `1d8+6` Necrotic/Psychic/Radiant/Slashing) applying *Sap* or *Topple*. On a hit or crit, trigger **Divine Smite + Elemental Strike** (*Dao's Crush* to Restrain a single priority target, or *Marid's Surge* to knock a crowd Prone).\n- **Emergency Escape / Tanking:** Pop **Blessing of the Raven Queen** (30-ft teleport + resistance to all damage) or **Djinni's Escape** (30-ft teleport + B/P/S resistance and condition immunities) whenever focus fire spikes, backed by a 30-HP **Lay On Hands** Bonus Action pool.",
+      "milestones": "| Level | What you get | Why it matters |\n| :--- | :--- | :--- |\n| 1 | Paladin 1 (Weapon Masteries, *Lay On Hands*, *Paladin's Smite*) | Unlocks *Sap* and *Topple* control alongside 1 free *Divine Smite* per Long Rest and 30 HP of Bonus Action healing. |\n| 2 | **Warlock 1** (**Pact of the Blade** + Short Rest Pact slot) | Retires 13 STR (`+1`) after Level 1—switches melee attacks/damage to Charisma immediately and adds *Eldritch Blast* at range. |\n| 3 | Paladin 2 (*Dueling* Fighting Style + Paladin Spellcasting) | Adds `+2` flat damage to one-handed Longsword/Trident swings alongside *Bless*, *Command*, and *Cure Wounds*. |\n| 4 | Paladin 3 (*Oath of the Noble Genies*, *Elemental Strike*, *Genie's Splendor*) | Build comes online: unlocks 18 unarmored AC w/ Shield and turns every *Divine Smite* into a multi-target push/prone, restrain, or teleport. |\n| 5 | Paladin 4 (*War Caster*, +1 CHA → 18) | Lets you cast *Bless*, *Command*, and *Mirror Image* with sword and shield drawn while protecting Concentration. |\n| 6 | Paladin 5 (*Extra Attack* + 2nd-level Paladin spells) | Doubles Charisma *Sap*/*Topple* attacks per turn and unlocks *Mirror Image*, *Phantasmal Force*, *Lesser Restoration*, and *Find Steed*. |\n| 7 | Paladin 6 (**Aura of Protection** +4) | Completes the Level 7 tank/support anchor—gives you and all allies within 10 ft +4 to every saving throw (`+11` CHA, `+6` DEX/CON/WIS). |\n| 8+ | Warlock 2+ (*Agonizing Blast*, *Eldritch Mind* / *Lessons of the First Ones*, 2nd-lvl Pact slots) | Scales ranged *Eldritch Blast* control and supplies Short Rest 2nd-level slots for *Divine Smite* and *Mirror Image*. |",
+      "partySynergy": "- **Best Paired With:** Concentration-reliant casters and melee strikers who want to stand inside your 10-foot **+4 Aura of Protection** and stack *Bless* (`+1d4`) on top of Advantage generated by your *Topple* Trident and *Dao's Crush* / *Marid's Surge* knockdowns.\n- **Initiative Combo:** Use *Alert* **Initiative Swap** to hand the first turn to a controller Wizard/Druid so they can drop terrain control before enemies scatter.",
+      "weaknesses": "- **1-Level Delay on Extra Attack & Aura:** Taking Warlock 1 at Level 2 pushes *Extra Attack* to Level 6 and *Aura of Protection* to Level 7—a major upgrade for early accuracy (13 STR → CHA at Level 2), though Level 5 relies on single-attack *Divine Smite* + *Elemental Strike* turns until Level 6.\n- **18 Baseline AC & Unarmored Option (*Genie's Splendor*):** Your sheet equips Chain Mail (`18 AC` with Shield, Stealth Disadvantage, and a 15-STR speed requirement), whereas *Genie's Splendor* already grants `16 base AC + Shield = 18 AC` unarmored with full 30-ft speed and zero Stealth penalty—prioritize a non-attunement *+1 Shield* or *Enspelled Armor (Shield)* to push AC to 20+.\n- **Heavy Bonus Action Competition:** *Divine Smite*, *Lay On Hands*, *Blessing of the Raven Queen*, and *Pact of the Blade* bonding all compete for your Bonus Action—save *Divine Smite* for turns when you want to trigger an *Elemental Strike* rider or confirm a crit.",
+      "recommendedMagicItems": "- **Uncommon:** *+1 Shield* (non-attunement boost from 18 → 19 AC while saving attunement), *Amulet of the Devout (+1)* (+1 spell & Channel Divinity save DC + 1 extra Channel Divinity/day), or *Enspelled Armor* (*Shield* or *Absorb Elements* — 6 reaction casts/day).\n- **Rare:** *+1 Plate Armor* (non-attunement 21 AC alongside a *+1 Shield* to lock down frontline durability first), *Devotee's Censer* (+1 flail dealing `+1d8` Radiant and radiating a 10-ft healing aura), or *Ring of Spell Storing* (extra *Bless* / *Shield* / *Counterspell* charges).\n- **Very Rare:** *Shield of the Cavalier* (+2 Shield with force-bash push and protective dome), *Tome of Leadership and Influence* (non-attunement +2 CHA → 22 for `+6` *Aura of Protection*), or *Amulet of the Devout (+3)* / *Spellguard Shield*."
+    },
+    {
+      "id": "vengeance-lockadin",
+      "name": "Vengeance Lockadin",
+      "tagline": "Charisma-SAD boss-killer chaining Vow of Enmity, Vex, and Elven Accuracy triple-dice crit fishing into high-impact Divine Smites.",
+      "edition": "5.5e (2024)",
+      "species": "Shadar-kai",
+      "background": "Merchant (Lucky)",
+      "classes": [
+        {
+          "class": "Paladin",
+          "subclass": "Oath of Vengeance",
+          "level": 6
+        },
+        {
+          "class": "Warlock",
+          "level": "X"
+        }
+      ],
+      "role": [
+        "Striker"
+      ],
+      "range": [
+        "Melee"
+      ],
+      "structure": "Multiclass",
+      "primaryStat": "CHA",
+      "casting": "Half",
+      "onlineLevel": 4,
+      "tier": "Tier 2",
+      "sheetPublic": true,
+      "pdfs": [
+        {
+          "label": "Level 7",
+          "file": "pdfs/theory-craft-vengance-paladin-x-warlock-level-7.pdf"
+        }
+      ],
+      "tableNotes": [
+        "Elven Accuracy feat (Xanathar's Guide to Everything — +1 CHA, 3d20 reroll on CHA attacks with Advantage)",
+        "2024 Vow of Enmity triggers as part of the Attack action (no Bonus Action required), keeping Turn 1 BA free for Divine Smite"
+      ],
+      "pitch": "A relentless Charisma-SAD melee executioner that dips Warlock at Level 2 for immediate *Pact of the Blade* scaling, pairing Oath of Vengeance's action-free *Vow of Enmity* and *Vex* Rapier mastery with *Elven Accuracy* to roll **3d20** on nearly every swing. Backed by a **+4 Aura of Protection** and *Lucky*, it hunts priority targets and holds its spell slots to detonate double-dice *Divine Smites* whenever a crit lands.",
+      "signatureMoment": "Triggering *Vow of Enmity* for free as you begin your Attack action, rolling **3d20** via *Elven Accuracy* on two *Pact of the Blade* Rapier swings (`+7` to hit, `1d8+6` Radiant/Necrotic/Psychic/Piercing), dropping a critical **Divine Smite** (`+4d8` Radiant) or **Shining Smite** (granting Advantage to your entire party and locking out invisibility), and then teleporting 30 feet away with *Blessing of the Raven Queen* for resistance to all damage.",
+      "signatureKit": "- **Loadout & Masteries:** Rapier (*Vex* — self-sustaining Advantage chain) + Shield, *Dueling* Fighting Style (`+2` damage), Greatsword (*Graze*) backup.\n- **Key Feats:** *Lucky* (Merchant Origin — 3 Luck Points/LR to force Advantage or impose Disadvantage), *Elven Accuracy* (`+1` CHA → 18, reroll 1 die when attacking with Advantage).\n- **Signature Spells & Features:** *Pact of the Blade*, *Vow of Enmity* (transfers on 0 HP), *Aura of Protection* (`+4` to all saves), *Blessing of the Raven Queen*, *Divine Smite*, *Shining Smite*, *Hold Person*, *Misty Step*, *Bless*, *Find Steed*.",
+      "coreLoop": "- **Turn 1 (Mark & Crit-Fish):** Take the Attack action, trigger **Vow of Enmity** (no action required) on the highest-priority target within 30 ft, and make two Charisma-based Rapier attacks rolling **3d20** each via *Elven Accuracy* (`1d8+6` per hit). Hold your Bonus Action *Divine Smite* until one of those 6 d20s rolls a `20` (or spend it immediately to burst down a key threat).\n- **Turn 2+ (Chain & Transfer):** Even when *Vow of Enmity* isn't active, landing your first **Vex** Rapier hit grants *Elven Accuracy* Advantage on your second swing—and whenever your marked target drops to `0 HP`, transfer *Vow of Enmity* to the next enemy within 30 ft for free.\n- **Lockdown / Escape Options:** Drop **Hold Person** (`DC 15` WIS save) on a humanoid boss to turn every melee hit into an automatic critical *Divine Smite*, or use Bonus Action **Blessing of the Raven Queen** (30-ft teleport + all-damage resistance) / **Misty Step** to reposition.",
+      "milestones": "| Level | What you get | Why it matters |\n| :--- | :--- | :--- |\n| 1 | Paladin 1 (Heavy Armor, Weapon Masteries, *Lay On Hands*, *Paladin's Smite*) | Establishes frontline proficiencies, *Vex* Rapier mastery, 1 free *Divine Smite*/LR, and Bonus Action healing. |\n| 2 | **Warlock 1** (**Pact of the Blade** + Short Rest Pact slot) | Retires 15 STR after a single level—switches melee attacks/damage to Charisma immediately and adds *Eldritch Blast* at range. |\n| 3 | Paladin 2 (*Dueling* Fighting Style + Paladin Spellcasting) | Adds `+2` flat damage to every one-handed Rapier strike alongside *Bless*, *Command*, and *Thunderous Smite*. |\n| 4 | Paladin 3 (*Oath of Vengeance*, *Vow of Enmity*) | Build comes fully online: action-free *Vow of Enmity* pairs with Charisma *Pact of the Blade* swings while keeping Bonus Actions open for smites. |\n| 5 | Paladin 4 (*Elven Accuracy*, +1 CHA → 18) | Immediately converts Charisma-based *Vow of Enmity* and *Vex* Advantage into **3d20** crit-fishing rolls. |\n| 6 | Paladin 5 (*Extra Attack* + 2nd-level Paladin spells) | Doubles your 3d20 attacks per turn (`~26.5%` crit chance/round) and unlocks *Hold Person*, *Shining Smite*, *Misty Step*, and *Find Steed*. |\n| 7 | Paladin 6 (**Aura of Protection** +4) | Completes the Level 7 snapshot, adding `+4` to all saving throws for you and allies within 10 ft (`+11` CHA, `+7` WIS, `+6` STR/CON). |\n| 8+ | Warlock 2+ (*Eldritch Mind*, *Agonizing Blast*, 2nd-lvl Pact slots) | *Eldritch",
+      "partySynergy": "",
+      "weaknesses": ""
     }
   ]
 }

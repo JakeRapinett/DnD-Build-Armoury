@@ -60,6 +60,10 @@ SAMPLE moment.
 
 - A caveat
 
+## Recommended Magic Items
+
+- **Rare:** *Sample Cloak* (SAMPLE).
+
 ## Random Extras
 
 Ignored.

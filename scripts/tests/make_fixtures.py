@@ -66,7 +66,7 @@ SAMPLE moment.
 
 - A caveat
 
-## Random Extras
+{magic}## Random Extras
 
 Ignored.
 """
@@ -79,15 +79,15 @@ def main():
 
     (V / "Builds" / "Alpha Striker.md").write_text(NOTE.format(
         pub="true", name="Alpha Striker", background="background: Scribe (Skilled)\n", url=URL,
-        weak_heading="Weaknesses & Watch-Outs", tagline="SAMPLE tagline alpha", role="Striker", image="",
+        weak_heading="Weaknesses & Watch-Outs", magic="## Recommended Magic Items\n\n- **Rare:** *Sample Cloak* (SAMPLE).\n\n", tagline="SAMPLE tagline alpha", role="Striker", image="",
         pdfs="  - {label: Level 5, file: pdfs/sample.pdf}\n", embed="![[test-art.png]]\n\n"),
         encoding="utf-8", newline="\n")
     (V / "Builds" / "Beta Support.md").write_text(NOTE.format(
-        pub="true", name="Béta Support", background="", url="", weak_heading="Table Caveats", tagline="SAMPLE tagline beta", role="Support, Control",
+        pub="true", name="Béta Support", background="", url="", weak_heading="Table Caveats", magic="", tagline="SAMPLE tagline beta", role="Support, Control",
         image="image: test-art.png\n", pdfs="", embed=""),
         encoding="utf-8", newline="\n")
     (V / "Builds" / "Draft Build.md").write_text(NOTE.format(
-        pub="false", name="", background="", url=URL, weak_heading="Table Caveats", tagline="", role="", image="", pdfs="", embed=""),
+        pub="false", name="", background="", url=URL, weak_heading="Table Caveats", magic="", tagline="", role="", image="", pdfs="", embed=""),
         encoding="utf-8", newline="\n")
     (V / "Builds" / "Plain Note.md").write_text("---\ntype: note\n---\n# Not a build\n", encoding="utf-8", newline="\n")
 
@@ -96,11 +96,11 @@ def main():
     info.add_text("prompt", "SECRET-GENERATOR-PROMPT")
     im.save(V / "images" / "test-art.png", pnginfo=info)
 
-    pdf = (b"%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n"
-           b"2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n"
-           b"3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj\n"
-           b"trailer<</Root 1 0 R/Size 4>>\n%%EOF\n")
-    (V / "pdfs" / "sample.pdf").write_bytes(pdf)
+    from pypdf import PdfWriter  # a real one-page PDF: the sync's PDF scrub must be able to read it
+    w = PdfWriter()
+    w.add_blank_page(200, 200)
+    with open(V / "pdfs" / "sample.pdf", "wb") as fh:
+        w.write(fh)
 
 
 if __name__ == "__main__":

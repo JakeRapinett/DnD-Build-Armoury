@@ -65,6 +65,8 @@ export interface Build {
   milestones: string;
   partySynergy: string;
   weaknesses: string;
+  /** Optional. Markdown bullets grouped by rarity. Key is omitted when the section is absent. */
+  recommendedMagicItems?: string;
 }
 
 export interface BuildsFile {

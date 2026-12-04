@@ -66,7 +66,7 @@ Template defaults: a blank `casting` in the template is a draft. Required fields
 ## Sync rules
 
 - **Slug (`id`):** lowercase the name, NFKD-normalise and drop non-ASCII marks, replace every run of characters outside `a-z0-9` with `-`, trim `-`. An empty slug or a slug collision after slugging is an error. Name uniqueness is compared case-insensitively.
-- **Sections:** H2 headings are matched case-insensitively after trimming whitespace. Recognised, in display order: Pitch, Signature Moment, Signature Kit, Core Loop, Key Milestones, Party Synergy, Weaknesses & Watch-Outs. The legacy heading Table Caveats maps to the same field as Weaknesses & Watch-Outs (if both appear, the first wins). Unknown H2 sections are ignored. H3 and deeper stay inside their parent section. Pitch is required and non-empty; the other six may be empty.
+- **Sections:** H2 headings are matched case-insensitively after trimming whitespace. Recognised, in display order: Pitch, Signature Moment, Signature Kit, Core Loop, Key Milestones, Party Synergy, Weaknesses & Watch-Outs, Recommended Magic Items. The legacy heading Table Caveats maps to the same field as Weaknesses & Watch-Outs (if both appear, the first wins). Unknown H2 sections are ignored. H3 and deeper stay inside their parent section. Pitch is required and non-empty; the other six may be empty. Recommended Magic Items is optional: when absent or empty the JSON key is omitted.
 - **Obsidian syntax:** `[[target]]` and `[[target|alias]]` become plain text (the alias, else the target). Image embeds `![[...]]` are removed from section text. Dataview blocks and callout markers are left as raw Markdown.
 - **Images:** the frontmatter `image` file name wins, else the first `![[...]]` embed whose extension is an image type (png, jpg, jpeg, webp, gif). A `|size` alias (`![[x.png|300]]`) is stripped before lookup. Non-image embeds (`![[note]]`) are ignored. A file name is looked up recursively in the vault, skipping dot-folders; zero or several matches is an error.
 - **Links:** `dndbeyond_url` is optional (absent or empty is valid, and the key is omitted from the JSON). When non-empty it must start with `https://www.dndbeyond.com/`. Short links and other hosts are rejected.
@@ -96,7 +96,8 @@ interface Build {
   pdfs: { label: string; file: string /* pdfs/<file> */ }[];
   tableNotes: string[];
   pitch: string; signatureMoment: string; signatureKit: string; coreLoop: string;
-  milestones: string; partySynergy: string; weaknesses: string;   // empty string when the section is absent
+  milestones: string; partySynergy: string; weaknesses: string;
+  recommendedMagicItems?: string; // optional markdown bullets grouped by rarity; key omitted when absent   // empty string when the section is absent
 }
 ```
 
@@ -142,7 +143,7 @@ Cards sit on wooden-plank shelf rows with a plank header (group name, count) and
 
 ## Detail panel
 
-Right-hand panel (380 px, full-screen sheet on phones): header with name and tagline, class split with species and background (`species · background`), chips, then Pitch, Signature Moment (italic callout), Signature Kit, Core Loop, Key Milestones (table), Party Synergy, "Weaknesses & watch-outs", a separate bordered "Table notes (check with your DM)" list for `table_notes`, and a button row: **Open D&D Beyond** (hidden when there is no `dndbeyondUrl`), one button per PDF. A hint shows when `dndbeyondUrl` is present and `sheetPublic` is false. The card sub-line also shows `species · background` when a background is set.
+Right-hand panel (380 px, full-screen sheet on phones): header with name and tagline, class split with species and background (`species · background`), chips, then Pitch, Signature Moment (italic callout), Signature Kit, Core Loop, Key Milestones (table), Party Synergy, "Weaknesses & watch-outs", "Recommended Magic Items" (only when present), a separate bordered "Table notes (check with your DM)" list for `table_notes`, and a button row: **Open D&D Beyond** (hidden when there is no `dndbeyondUrl`), one button per PDF. A hint shows when `dndbeyondUrl` is present and `sheetPublic` is false. The card sub-line also shows `species · background` when a background is set.
 
 ## Deploy
 

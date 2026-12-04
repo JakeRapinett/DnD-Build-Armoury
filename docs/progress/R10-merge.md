@@ -17,6 +17,6 @@ Merged change (12 files, +125 -3): `src/lib/random.ts`, `RandomButton.tsx`, `App
 
 ## Privacy scan
 
-`git grep -i -E "jake|rapinett|C:\\Users|G:\\"` over tracked files. No hits for the author's names or a real user path. Remaining hits are text that describes the scan or the deny pattern: R6, R7 (placeholder `C:\Users\<user>`), R8 and integration notes, `docs/review/R2-review.md`, `scripts/README.md`, and a test pattern in `scripts/tests/test_sync.py`. The partner's name was not scanned (not in the deny list available).
+A `git grep -i` over tracked files for the author's names and for `C:\Users` and `G:\` paths. No hits for the author's names or a real user path. Remaining hits are text that describes the scan or the deny pattern: R6, R7 (placeholder `C:\Users\<user>`), R8 and integration notes, `docs/review/R2-review.md`, `scripts/README.md`, and a test pattern in `scripts/tests/test_sync.py`. The partner's name was not scanned (not in the deny list available).
 
 Not checked: behaviour in a browser.

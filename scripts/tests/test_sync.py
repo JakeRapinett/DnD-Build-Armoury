@@ -229,11 +229,15 @@ def test_pdf_basename_collision(env, capsys):
 
 def test_pdf_metadata_and_size_warnings(env, capsys):
     p = env.vault / "pdfs" / "sample.pdf"
-    p.write_bytes(p.read_bytes() + b"1 0 obj<</Author (Someone)>>endobj")
+    from pypdf import PdfReader, PdfWriter
+    w = PdfWriter(clone_from=PdfReader(p))
+    w.add_metadata({"/Creator": "Someone"})
+    with open(p, "wb") as fh:
+        w.write(fh)
     assert env.run() == 0
-    assert "/Author" in capsys.readouterr().out
-    p.write_bytes(b"%PDF-" + b"0" * (11 * 1024 * 1024))
-    env.run()
+    assert "/Creator" in capsys.readouterr().out
+    p.write_bytes(p.read_bytes() + b"0" * (11 * 1024 * 1024))  # trailing padding, still readable
+    assert env.run() == 0
     assert "10 MB" in capsys.readouterr().out
 
 
@@ -402,6 +406,21 @@ def test_absent_sections_are_empty_strings(env):
     assert b["pitch"] and b["milestones"]
 
 
+def test_recommended_magic_items_section(env):
+    assert env.run() == 0
+    a, b = env.data()["builds"][:2]
+    assert a["recommendedMagicItems"] == "- **Rare:** *Sample Cloak* (SAMPLE)."
+    assert "recommendedMagicItems" not in b  # key omitted when the section is absent
+    # heading match tolerates case, spacing and trailing hashes, like the other sections
+    env.edit("Alpha Striker.md", "## Recommended Magic Items", "##   recommended MAGIC items ##")
+    assert env.run() == 0
+    assert env.data()["builds"][0]["recommendedMagicItems"] == "- **Rare:** *Sample Cloak* (SAMPLE)."
+    # an empty section is omitted too
+    env.edit("Alpha Striker.md", "- **Rare:** *Sample Cloak* (SAMPLE).\n", "")
+    assert env.run() == 0
+    assert "recommendedMagicItems" not in env.data()["builds"][0]
+
+
 def test_dndbeyond_url_optional(env):
     assert env.run() == 0
     assert "dndbeyondUrl" not in env.data()["builds"][1]  # Beta has no url line
@@ -420,3 +439,78 @@ def test_background_must_be_text(env, capsys):
     env.edit("Alpha Striker.md", "background: Scribe (Skilled)", "background: 1984")
     assert env.run() == 1
     assert "background" in capsys.readouterr().err
+
+# ---------------------------------------------------------------- PDF scrub
+
+def make_form_pdf(handle="testplayer123", pages=2):
+    """A small PDF with a filled PLAYER NAME field and a filled CHARACTER field per page."""
+    import io
+    from pypdf import PdfWriter
+    from pypdf.generic import (ArrayObject, DictionaryObject, FloatObject, NameObject,
+                               NumberObject, StreamObject, TextStringObject)
+    w = PdfWriter()
+    fields = ArrayObject()
+    for i in range(pages):
+        page = w.add_blank_page(200, 200)
+        annots = ArrayObject()
+        for k, (name, val, y) in enumerate((("PLAYER NAME", handle, 150), ("CHARACTER", "Vex", 100))):
+            ap = StreamObject()
+            ap[NameObject("/Type")] = NameObject("/XObject")
+            ap[NameObject("/Subtype")] = NameObject("/Form")
+            ap[NameObject("/BBox")] = ArrayObject([FloatObject(0), FloatObject(0), FloatObject(100), FloatObject(14)])
+            ap.set_data(f"BT /Helv 8 Tf 2 4 Td ({val}) Tj ET".encode())
+            d = DictionaryObject({
+                NameObject("/Type"): NameObject("/Annot"), NameObject("/Subtype"): NameObject("/Widget"),
+                NameObject("/FT"): NameObject("/Tx"),
+                NameObject("/T"): TextStringObject(name if i == 0 else f"{name}{i}"),
+                NameObject("/V"): TextStringObject(val),
+                NameObject("/Rect"): ArrayObject([NumberObject(10), NumberObject(y), NumberObject(110), NumberObject(y + 14)]),
+                NameObject("/AP"): DictionaryObject({NameObject("/N"): w._add_object(ap)}),
+            })
+            ref = w._add_object(d)
+            annots.append(ref)
+            fields.append(ref)
+        page[NameObject("/Annots")] = annots
+    w._root_object[NameObject("/AcroForm")] = DictionaryObject({NameObject("/Fields"): fields})
+    w.add_metadata({"/Author": handle, "/Title": "Sheet"})
+    buf = io.BytesIO()
+    w.write(buf)
+    return buf.getvalue()
+
+
+def test_scrub_pdf_clears_handle_keeps_pages_and_other_fields():
+    from pypdf import PdfReader
+    import io
+    src = make_form_pdf()
+    assert sb.pdf_leaks(src, ["testplayer123", "testplayer"])  # the fixture really leaks
+    out = sb.scrub_pdf(src)
+    assert sb.pdf_leaks(out, ["testplayer123", "testplayer", "player123"]) == []
+    r = PdfReader(io.BytesIO(out))
+    assert len(r.pages) == 2
+    f = r.get_fields()
+    assert f["PLAYER NAME"].get("/V") in ("", None) and f["PLAYER NAME1"].get("/V") in ("", None)
+    assert f["CHARACTER"]["/V"] == "Vex"
+    assert "/Author" not in (r.metadata or {})
+    assert sb.scrub_pdf(src) == out  # deterministic
+
+
+def test_scrub_pdf_clears_field_matching_deny_word():
+    out = sb.scrub_pdf(make_form_pdf(), ["vex"])
+    assert sb.pdf_leaks(out, ["vex"]) == []
+
+
+def test_sync_publishes_scrubbed_pdf_and_fails_on_unscrubbable(env, capsys):
+    (env.vault / "pdfs" / "sample.pdf").write_bytes(make_form_pdf())
+    assert env.run() == 0
+    out = (env.root / "public" / "pdfs" / "sample.pdf").read_bytes()
+    assert sb.pdf_leaks(out, ["testplayer123"]) == []
+    (env.vault / "pdfs" / "sample.pdf").write_bytes(b"not a pdf")
+    assert env.run() == 1
+    assert "cannot scrub PDF" in capsys.readouterr().err
+
+
+def test_sync_fails_when_deny_word_survives_in_pdf(env, monkeypatch, capsys):
+    (env.vault / "pdfs" / "sample.pdf").write_bytes(make_form_pdf())
+    monkeypatch.setenv("PRIVACY_DENY", "Sheet")  # lives in /Title, which scrub keeps
+    assert env.run() == 1
+    assert "left in output PDF" in capsys.readouterr().err

@@ -93,7 +93,8 @@
         "coreLoop": { "type": "string" },
         "milestones": { "type": "string" },
         "partySynergy": { "type": "string" },
-        "weaknesses": { "type": "string" }
+        "weaknesses": { "type": "string" },
+        "recommendedMagicItems": { "type": "string", "minLength": 1 }
       }
     }
   }

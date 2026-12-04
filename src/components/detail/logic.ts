@@ -33,13 +33,13 @@ export function fullImageUrl(b: Pick<Build, 'image'>): string | null {
 export type SectionStyle = 'text' | 'moment';
 
 export interface DetailSection {
-  key: 'pitch' | 'signatureMoment' | 'signatureKit' | 'coreLoop' | 'milestones' | 'partySynergy' | 'weaknesses';
+  key: 'pitch' | 'signatureMoment' | 'signatureKit' | 'coreLoop' | 'milestones' | 'partySynergy' | 'weaknesses' | 'recommendedMagicItems';
   title: string;
   text: string;
   style: SectionStyle;
 }
 
-type SectionSource = Pick<Build, 'pitch' | 'signatureMoment' | 'signatureKit' | 'coreLoop' | 'milestones' | 'partySynergy' | 'weaknesses'>;
+type SectionSource = Pick<Build, 'pitch' | 'signatureMoment' | 'signatureKit' | 'coreLoop' | 'milestones' | 'partySynergy' | 'weaknesses'> & { recommendedMagicItems?: string };
 
 /** Body sections in display order. Empty or whitespace-only sections are left out. */
 export function detailSections(b: SectionSource): DetailSection[] {
@@ -51,6 +51,7 @@ export function detailSections(b: SectionSource): DetailSection[] {
     { key: 'milestones', title: 'Key Milestones', text: b.milestones, style: 'text' },
     { key: 'partySynergy', title: 'Party Synergy', text: b.partySynergy, style: 'text' },
     { key: 'weaknesses', title: 'Weaknesses & watch-outs', text: b.weaknesses, style: 'text' },
+    { key: 'recommendedMagicItems', title: 'Recommended Magic Items', text: b.recommendedMagicItems ?? '', style: 'text' },
   ];
   return all.filter((s) => (s.text ?? '').trim() !== '');
 }

@@ -95,7 +95,7 @@ The repo and the site are public. Before each push:
 - Image metadata is stripped by sync; do not copy images into `public/` by hand.
 - PDFs can carry author metadata and embedded names. Check their properties.
 - Search the diff: `git diff --cached` and `git grep -i "<your name>"`.
-- Weaknesses & watch-outs and table notes written in the vault are published verbatim for published builds.
+- Weaknesses & watch-outs, Recommended Magic Items and table notes written in the vault are published verbatim for published builds.
 
 ## 10. Add images and PDFs
 

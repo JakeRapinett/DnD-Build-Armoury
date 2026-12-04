@@ -36,6 +36,22 @@ function check(path: string) {
   expect(ok, JSON.stringify(validate.errors, null, 2)).toBe(true);
 }
 
+describe('recommendedMagicItems is optional text (R11)', () => {
+  const base = JSON.parse(readFileSync('tests/fixtures/builds.sample.json', 'utf8'));
+  it('is valid when absent and when text, invalid when empty or not a string', () => {
+    const run = (v: unknown) => {
+      const d = structuredClone(base);
+      if (v === undefined) delete d.builds[0].recommendedMagicItems;
+      else d.builds[0].recommendedMagicItems = v;
+      return validate(d);
+    };
+    expect(run(undefined)).toBe(true);
+    expect(run('- x')).toBe(true);
+    expect(run('')).toBe(false);
+    expect(run(5)).toBe(false);
+  });
+});
+
 describe('builds data validates against shared/builds.schema.json', () => {
   it('sample fixture', () => check('tests/fixtures/builds.sample.json'));
 

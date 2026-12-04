@@ -39,7 +39,8 @@ SECTIONS = {"pitch": "pitch", "signature moment": "signatureMoment",
             "signature kit": "signatureKit", "core loop": "coreLoop",
             "key milestones": "milestones", "party synergy": "partySynergy",
             "weaknesses & watch-outs": "weaknesses",
-            "table caveats": "weaknesses"}  # legacy heading, same field
+            "table caveats": "weaknesses",  # legacy heading, same field
+            "recommended magic items": "recommendedMagicItems"}
 
 LAN_IP_RE = re.compile(
     r"(?<![\d.])(?:10\.\d{1,3}\.\d{1,3}\.\d{1,3}"
@@ -70,6 +71,7 @@ class Plan:
     art_keep: set = field(default_factory=set)    # filenames that must exist
     manifest: dict = field(default_factory=dict)
     pdfs: dict = field(default_factory=dict)      # filename -> source Path
+    pdf_out: dict = field(default_factory=dict)   # filename -> scrubbed bytes to publish
     manifest_old: dict = field(default_factory=dict)
     art_dir: Path = Path(".")
 
@@ -189,6 +191,92 @@ def pdf_metadata_warning(data: bytes):
                 return key.decode()
     # shortcut: only plain-text Info dicts are scanned; compressed object streams are not.
     return None
+
+
+# ---------------------------------------------------------------- pdf scrub
+
+# Form fields whose values hold a person's handle. Matched on the field's full name.
+PDF_PERSONAL_FIELD = re.compile(r"player\s*name", re.I)
+PDF_EMPTY_APPEARANCE = b"/Tx BMC EMC"
+
+
+def _field_name(obj) -> str:
+    parts = []
+    while obj is not None:
+        t = obj.get("/T")
+        if t:
+            parts.append(str(t))
+        obj = obj.get("/Parent")
+        obj = obj.get_object() if obj is not None else None
+    return ".".join(reversed(parts))
+
+
+def scrub_pdf(data: bytes, deny: list = ()) -> bytes:
+    """Return a copy of a PDF with personal form values, /Author and XMP removed.
+
+    A text field is cleared (value and appearance stream) when its name matches
+    PDF_PERSONAL_FIELD or its value contains a deny-listed word. Only the copy is
+    changed; the vault original is never written. Output is deterministic.
+    """
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.generic import NameObject, TextStringObject
+
+    reader = PdfReader(io.BytesIO(data))
+    writer = PdfWriter(clone_from=reader)
+    low = [w.casefold() for w in deny]
+    for page in writer.pages:
+        for ref in page.get("/Annots") or []:
+            a = ref.get_object()
+            if a.get("/Subtype") != "/Widget":
+                continue
+            holder = a if "/V" in a else (a.get("/Parent").get_object() if a.get("/Parent") else a)
+            val = holder.get("/V")
+            val_s = str(val) if val is not None and not hasattr(val, "get_data") else ""
+            if not val_s:
+                continue
+            if PDF_PERSONAL_FIELD.search(_field_name(a)) or any(w in val_s.casefold() for w in low):
+                holder[NameObject("/V")] = TextStringObject("")
+                ap = a.get("/AP")
+                n = ap.get("/N") if ap else None
+                n = n.get_object() if n is not None else None
+                if n is not None and hasattr(n, "set_data"):
+                    n.set_data(PDF_EMPTY_APPEARANCE)
+    info = writer._info.get_object() if writer._info is not None else None
+    if info is not None and "/Author" in info:
+        del info["/Author"]
+    if "/Metadata" in writer._root_object:
+        del writer._root_object["/Metadata"]
+    # Fixed file ID so the same input gives the same bytes.
+    from pypdf.generic import ByteStringObject, ArrayObject
+    fid = ByteStringObject(hashlib.md5(data).digest())
+    writer._ID = ArrayObject([fid, fid])
+    out = io.BytesIO()
+    writer.write(out)
+    return out.getvalue()
+
+
+def pdf_leaks(data: bytes, deny: list) -> list:
+    """Deny-listed words found in a PDF's raw bytes, decompressed streams or object strings."""
+    from pypdf import PdfReader
+    from pypdf.generic import IndirectObject
+
+    if not deny:
+        return []
+    reader = PdfReader(io.BytesIO(data))
+    blobs = [data.decode("latin-1")]
+    ids = set(reader.xref.get(0, {})) | set(getattr(reader, "xref_objStm", {}))
+    for n in sorted(ids):
+        try:
+            o = IndirectObject(n, 0, reader).get_object()
+            if o is None:
+                continue
+            if hasattr(o, "get_data"):
+                blobs.append(o.get_data().decode("latin-1"))
+            blobs.append(repr(o))
+        except Exception:  # unreadable object: the raw scan above still covers it
+            continue
+    text = "\n".join(blobs).replace("\x00", "").casefold()
+    return [w for w in deny if w.casefold() in text]
 
 
 # ---------------------------------------------------------------- build assembly
@@ -384,6 +472,8 @@ def build_from_note(path: Path, fm: dict, body: str, tax: dict, vault: Path,
         "milestones": sections.get("milestones", ""), "partySynergy": sections.get("partySynergy", ""),
         "weaknesses": sections.get("weaknesses", ""),
     })
+    if sections.get("recommendedMagicItems"):
+        build["recommendedMagicItems"] = sections["recommendedMagicItems"]
     return build
 
 
@@ -539,7 +629,17 @@ def collect(vault: Path, root: Path, tax: dict, schema: dict, deny: list) -> Pla
             plan.errors.append(f"{src.name}: cannot read PDF: {e}")
             continue
         total += len(data)
-        who = pdf_metadata_warning(data)
+        try:
+            out = scrub_pdf(data, deny)
+            leaks = pdf_leaks(out, deny)
+        except Exception as e:  # fail closed: an unreadable PDF is never published
+            plan.errors.append(f"{src.name}: cannot scrub PDF: {type(e).__name__}: {e}")
+            continue
+        if leaks:
+            plan.errors.append(f"{src.name}: privacy: deny-listed word(s) left in output PDF: {', '.join(leaks)}")
+            continue
+        plan.pdf_out[name] = out
+        who = pdf_metadata_warning(out)
         if who:
             plan.warnings.append(f"pdf: '{name}' has a non-empty /{who} entry; check it is safe to publish")
     if total > PDF_WARN_BYTES:
@@ -588,7 +688,7 @@ def main(argv=None) -> int:
 
     try:
         pdf_todo = [n for n, s in sorted(plan.pdfs.items())
-                    if not (pdf_dir / n).is_file() or (pdf_dir / n).read_bytes() != s.read_bytes()]
+                    if not (pdf_dir / n).is_file() or (pdf_dir / n).read_bytes() != plan.pdf_out[n]]
     except OSError as e:  # Y4
         print(f"error: {getattr(e, 'filename', None) or 'pdf'}: {e}", file=sys.stderr)
         return 1
@@ -616,7 +716,7 @@ def main(argv=None) -> int:
         for name, blob in plan.art.items():
             atomic_write(art_dir / name, blob)
         for name in pdf_todo:
-            atomic_write(pdf_dir / name, plan.pdfs[name].read_bytes())  # OSError handled below (Y4)
+            atomic_write(pdf_dir / name, plan.pdf_out[name])  # OSError handled below (Y4)
         if manifest_changed:
             atomic_write(art_dir / MANIFEST, manifest_bytes)
         if json_changed:
