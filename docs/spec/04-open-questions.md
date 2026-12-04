@@ -7,7 +7,7 @@
 | Q1 | Public repo. |
 | Q2 | Repo and URL name `build-armoury`. |
 | Q3 | Resolved. Unicode glyph crests are the fallback; a per-build image is supported from the start through the `image` field (S8, G12). |
-| Q4 | Shelf grouping is switchable (role, range, tier, primary stat, casting), default role. A **casting** dimension covers casters. |
+| Q4 | Shelf grouping is switchable (None A-Z, role, range, tier, primary stat, casting), default None (A-Z). A **casting** dimension covers casters. |
 | Q5 | A two-role build appears on both role shelves, with a repeat marker. |
 | Q6 | STR crest amber, DEX crest teal. |
 | Q7 | Concept builds, no character or player names anywhere. |

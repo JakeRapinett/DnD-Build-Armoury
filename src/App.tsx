@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { filterBuilds } from './lib/filter';
 import { groupBuilds } from './lib/group';
 import { pickRandomBuild } from './lib/random';
-import { GROUP_DIMENSIONS, taxonomy } from './lib/taxonomy';
-import type { GroupDimension } from './lib/taxonomy';
+import { GROUP_MODES, taxonomy } from './lib/taxonomy';
+import type { GroupMode } from './lib/taxonomy';
 import { actions, useStore } from './store';
 import type { Build } from './types/build';
 import DetailPanel from './components/detail/DetailPanel';
@@ -75,9 +75,9 @@ export default function App({ builds }: { builds: Build[] }) {
         <SearchBox value={q} onChange={actions.setQuery} inputRef={searchRef} />
         <label className="group-switch">
           <span className="dim">Group by</span>
-          <select className="field" value={group} onChange={(e) => actions.setGroup(e.target.value as GroupDimension)}>
-            {GROUP_DIMENSIONS.map((g) => (
-              <option key={g} value={g}>{labels[g]}</option>
+          <select className="field" value={group} onChange={(e) => actions.setGroup(e.target.value as GroupMode)}>
+            {GROUP_MODES.map((g) => (
+              <option key={g} value={g}>{g === 'none' ? 'None (A-Z)' : labels[g]}</option>
             ))}
           </select>
         </label>

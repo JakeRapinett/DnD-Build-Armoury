@@ -64,6 +64,35 @@ describe('groupBuilds', () => {
   });
 });
 
+describe('groupBuilds none (A-Z)', () => {
+  const mk = (name: string, role: Build['role'] = ['Striker']) => ({ ...builds[0], id: name, name, role }) as Build;
+  it('returns one flat shelf with each build once, even with two roles', () => {
+    const shelves = groupBuilds(builds, 'none');
+    expect(shelves).toHaveLength(1);
+    expect(shelves[0].entries).toHaveLength(builds.length);
+    expect(new Set(shelves[0].entries.map((e) => e.build.id)).size).toBe(builds.length);
+    expect(builds.some((b) => b.role.length > 1)).toBe(true);
+    expect(shelves[0].entries.every((e) => !e.repeated)).toBe(true);
+  });
+  it('sorts by name case-insensitively and locale-aware', () => {
+    const input = [mk('zeta'), mk('Émile'), mk('alpha'), mk('Beta', ['Support', 'Control'])];
+    const names = groupBuilds(input, 'none')[0].entries.map((e) => e.build.name);
+    expect(names).toEqual(['alpha', 'Beta', 'Émile', 'zeta']);
+  });
+  it('does not mutate the input and is empty for no builds', () => {
+    const input = [mk('b'), mk('a')];
+    groupBuilds(input, 'none');
+    expect(input.map((b) => b.name)).toEqual(['b', 'a']);
+    expect(groupBuilds([], 'none')).toEqual([]);
+  });
+  it('is the default group and is omitted from the hash', () => {
+    expect(emptyState().group).toBe('none');
+    expect(decodeHash('#/').group).toBe('none');
+    expect(encodeHash({ ...emptyState(), group: 'role' })).toBe('#/?group=role');
+    expect(decodeHash('#/?group=role').group).toBe('role');
+  });
+});
+
 describe('hash', () => {
   it('round-trips state', () => {
     const s = {
@@ -85,7 +114,7 @@ describe('hash', () => {
     expect(decodeHash('#/?b=nope', known).b).toBeNull();
     expect(decodeHash('#/?b=a', known).b).toBe('a');
     expect(decodeHash('#/?role=Bard,Support&group=nope').filters.role).toEqual(['Support']);
-    expect(decodeHash('#/?group=nope').group).toBe('role');
+    expect(decodeHash('#/?group=nope').group).toBe('none');
   });
   it('survives empty and malformed hashes', () => {
     expect(decodeHash('')).toEqual(emptyState());

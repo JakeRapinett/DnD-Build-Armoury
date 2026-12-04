@@ -1,16 +1,16 @@
 import type { Filters } from './filter';
-import { DIMENSIONS, GROUP_DIMENSIONS, VALUES } from './taxonomy';
-import type { GroupDimension } from './taxonomy';
+import { DIMENSIONS, GROUP_MODES, VALUES } from './taxonomy';
+import type { GroupMode } from './taxonomy';
 
 export interface ViewState {
   filters: Filters;
   q: string;
-  group: GroupDimension;
+  group: GroupMode;
   /** Selected build id, or null. */
   b: string | null;
 }
 
-export const DEFAULT_GROUP: GroupDimension = 'role';
+export const DEFAULT_GROUP: GroupMode = 'none';
 
 export const emptyState = (): ViewState => ({ filters: {}, q: '', group: DEFAULT_GROUP, b: null });
 
@@ -55,7 +55,7 @@ export function decodeHash(hash: string, knownIds?: ReadonlySet<string>): ViewSt
     } else if (key === 'q') {
       state.q = dec(raw);
     } else if (key === 'group') {
-      if ((GROUP_DIMENSIONS as readonly string[]).includes(raw)) state.group = raw as GroupDimension;
+      if ((GROUP_MODES as readonly string[]).includes(raw)) state.group = raw as GroupMode;
     } else if (key === 'b') {
       const id = dec(raw);
       if (id && (!knownIds || knownIds.has(id))) state.b = id;

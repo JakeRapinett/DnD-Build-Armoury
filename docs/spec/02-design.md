@@ -125,7 +125,7 @@ You generate character images and keep them in the vault (`images/`, or anywhere
 - Fonts via `@fontsource/cinzel` and `@fontsource/crimson-text`, bundled; both must be in `package.json`.
 - Theme: copy `tokens.css` and `base.css` from the author's book-library app as the starting point. Same variables (`--bg`, `--panel`, `--accent`, `--plank-*`, `--ribbon`), same dark and light sets.
 - Markdown: `react-markdown` without raw HTML. No DOM sanitiser needed.
-- Shelf grouping: group order is taxonomy order, not alphabetical. Builds with an empty value for the group dimension cannot occur (all are required). Only role and range can repeat a build across shelves; the repeat marker shows on those.
+- Shelf grouping: the default mode `none` renders one flat shelf with no plank heading, every build once, sorted by `name` with `localeCompare` (case-insensitive, locale-aware). The hash omits it; other modes encode as `group=<dim>`. For the other modes, group order is taxonomy order, not alphabetical. Builds with an empty value for the group dimension cannot occur (all are required). Only role and range can repeat a build across shelves; the repeat marker shows on those.
 - Tests: `vitest` for filter logic, hash parsing, taxonomy/type equality and `builds.json` against the schema (D4, using `ajv`). Typecheck and build in CI.
 - Visual checks: driving localhost with a browser tool stalls in this environment. The author verifies the UI visually; reviewers rely on code reading, vitest and `npm run build`.
 

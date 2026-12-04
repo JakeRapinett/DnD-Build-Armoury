@@ -25,8 +25,8 @@ IDs are stable. "Must" blocks the first release; "Should" can follow.
 
 ## Gallery
 
-- **G1 (must)** Card grid of all published builds on wooden-shelf rows, one shelf per group (default group: party role).
-- **G2 (must)** Multi-select tag filters across six dimensions (role, range, structure, primary stat, tier, casting). Shelf grouping is switchable between role, range, tier, primary stat and casting; a build with several values appears on each matching shelf with a repeat marker. Within a dimension, selecting values is OR. Across dimensions it is AND.
+- **G1 (must)** Card grid of all published builds on wooden-shelf rows, one shelf per group. The default group-by is None (A-Z): one flat shelf with no heading, sorted by name.
+- **G2 (must)** Multi-select tag filters across six dimensions (role, range, structure, primary stat, tier, casting). Shelf grouping is switchable between None (A-Z, default), role, range, tier, primary stat and casting; a build with several values appears on each matching shelf with a repeat marker. Within a dimension, selecting values is OR. Across dimensions it is AND.
 - **G3 (must)** Text search over name, tagline, species, class names and pitch.
 - **G4 (must)** Detail panel: pitch, signature moment, signature kit, core loop, milestone table, party synergy, weaknesses & watch-outs, recommended magic items (only when present), a separate "Table notes (check with your DM)" list, class split, species and background, the D&D Beyond link when present, and each PDF.
 - **G12 (must)** Card crest shows the character image when present, else the stat-tinted glyph. Detail panel shows the full image.

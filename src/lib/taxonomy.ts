@@ -12,6 +12,10 @@ export type Dimension = (typeof DIMENSIONS)[number];
 export const GROUP_DIMENSIONS = ['role', 'range', 'tier', 'primaryStat', 'casting'] as const;
 export type GroupDimension = (typeof GROUP_DIMENSIONS)[number];
 
+/** Group-by modes: 'none' is one flat A-Z shelf; the rest group by a dimension. */
+export const GROUP_MODES = ['none', ...GROUP_DIMENSIONS] as const;
+export type GroupMode = (typeof GROUP_MODES)[number];
+
 export const VALUES: Record<Dimension, readonly string[]> = {
   role: ROLES,
   range: RANGES,
