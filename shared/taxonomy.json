@@ -1,6 +1,6 @@
 {
-  "role": ["Striker", "Frontline Tank", "Control", "Support"],
-  "range": ["Melee", "Ranged", "Skirmisher"],
+  "role": ["Striker", "Frontline Tank", "Control", "Support", "Summoner"],
+  "range": ["Melee", "Mid-Range", "Ranged", "Skirmisher"],
   "structure": ["Mono-Class", "Multiclass"],
   "primaryStat": ["INT", "CHA", "WIS", "DEX", "STR"],
   "tier": ["Tier 1", "Tier 2", "Tier 3", "Tier 4"],

@@ -52,6 +52,20 @@ describe('recommendedMagicItems is optional text (R11)', () => {
   });
 });
 
+describe('Summoner role and Mid-Range range (R16)', () => {
+  const base = JSON.parse(readFileSync('tests/fixtures/builds.sample.json', 'utf8'));
+  it('validates, keeps display order, and still rejects unknown values', () => {
+    expect(taxonomy.role.slice(-2)).toEqual(['Support', 'Summoner']);
+    expect(taxonomy.range).toEqual(['Melee', 'Mid-Range', 'Ranged', 'Skirmisher']);
+    const d = structuredClone(base);
+    d.builds[0].role = ['Summoner'];
+    d.builds[0].range = ['Mid-Range'];
+    expect(validate(d), JSON.stringify(validate.errors)).toBe(true);
+    d.builds[0].role = ['Blaster'];
+    expect(validate(d)).toBe(false);
+  });
+});
+
 describe('builds data validates against shared/builds.schema.json', () => {
   it('sample fixture', () => check('tests/fixtures/builds.sample.json'));
 

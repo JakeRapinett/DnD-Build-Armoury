@@ -2,8 +2,8 @@
 // A vitest (written by the app-scaffold item) asserts these arrays equal taxonomy.json,
 // so drift between this file and the taxonomy fails a test. Array order = display order.
 
-export const ROLES = ['Striker', 'Frontline Tank', 'Control', 'Support'] as const;
-export const RANGES = ['Melee', 'Ranged', 'Skirmisher'] as const;
+export const ROLES = ['Striker', 'Frontline Tank', 'Control', 'Support', 'Summoner'] as const;
+export const RANGES = ['Melee', 'Mid-Range', 'Ranged', 'Skirmisher'] as const;
 export const STRUCTURES = ['Mono-Class', 'Multiclass'] as const;
 export const PRIMARY_STATS = ['INT', 'CHA', 'WIS', 'DEX', 'STR'] as const;
 export const TIERS = ['Tier 1', 'Tier 2', 'Tier 3', 'Tier 4'] as const;

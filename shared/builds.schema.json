@@ -52,11 +52,11 @@
         },
         "role": {
           "type": "array", "minItems": 1, "uniqueItems": true,
-          "items": { "enum": ["Striker", "Frontline Tank", "Control", "Support"] }
+          "items": { "enum": ["Striker", "Frontline Tank", "Control", "Support", "Summoner"] }
         },
         "range": {
           "type": "array", "minItems": 1, "uniqueItems": true,
-          "items": { "enum": ["Melee", "Ranged", "Skirmisher"] }
+          "items": { "enum": ["Melee", "Mid-Range", "Ranged", "Skirmisher"] }
         },
         "structure": { "enum": ["Mono-Class", "Multiclass"] },
         "primaryStat": { "enum": ["INT", "CHA", "WIS", "DEX", "STR"] },

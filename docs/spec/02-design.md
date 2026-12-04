@@ -41,8 +41,8 @@ classes:                    # required, at least one
   - {class: Paladin, subclass: Oath of Vengeance, level: 6}   # subclass optional; level is an integer 1-20 or exactly "X"
 species:                    # required
 background:                 # optional text, e.g. Scribe (Skilled); shown after species
-role: []                    # required, 1+ of Striker | Frontline Tank | Control | Support
-range: []                   # required, 1+ of Melee | Ranged | Skirmisher
+role: []                    # required, 1+ of Striker | Frontline Tank | Control | Support | Summoner
+range: []                   # required, 1+ of Melee | Mid-Range | Ranged | Skirmisher
 structure:                  # required, Mono-Class | Multiclass
 primary_stat:               # required, INT | CHA | WIS | DEX | STR
 casting: None               # required, None | Pact | Third | Half | Full
