@@ -2,7 +2,7 @@
 
 A static gallery of D&D 5.5e theory-craft builds for a friend group. Authored in Obsidian, compiled by a sync script, published to GitHub Pages.
 
-> **Status (branch `feature/integration`, local only, nothing pushed).** The contract, sync script, gallery UI and detail panel, and the Pages workflow are built and merged on this branch. Tests, typecheck and production build pass. The UI has **not been checked in a browser**. There is **no `src/data/builds.json` yet**; the author creates it by running sync against the vault. CI fails until it is committed. Launch builds (T1.3) are pending. This README is the source of truth for current state; detail is in `docs/spec/`, and the evidence for this state is in `docs/progress/integration.md`.
+> **Status: live.** The site is published with GitHub Pages at https://jakerapinett.github.io/DnD-Build-Armoury/ and is publicly accessible. It is deployed from `main` by `.github/workflows/pages.yml`. `src/data/builds.json` is committed and contains 6 builds. The contract, sync script, gallery UI, detail panel, randomiser and Pages workflow are all on `main`. Detail on the spec and past work is in `docs/spec/` and `docs/progress/`.
 
 ## What exists
 
@@ -45,6 +45,8 @@ npm.cmd run sync
 
 Sync outputs (`src/data/builds.json`, `public/art/`, `public/pdfs/`) are committed on purpose: the CI runner has no vault or Python. Commit them only after sync from real, published builds.
 
+Site URL: https://jakerapinett.github.io/DnD-Build-Armoury/
+
 ## Layout
 
 | Path | Contents |
@@ -61,12 +63,10 @@ Sync outputs (`src/data/builds.json`, `public/art/`, `public/pdfs/`) are committ
 
 ## Known limits
 
-- Not checked in a browser by anyone yet. Tests cover logic and the contract, not rendering.
-- No `builds.json` until the author runs sync; launch builds (T1.3) are pending.
-- Sub-path serving was checked by fetching `vite preview --base /build-armoury/` over HTTP (assets, art and PDF return 200). Rendering under the sub-path was not viewed.
+- Tests cover logic and the contract. Rendering is checked by hand in the browser, not by automated tests.
+- `public/art/` holds only `.gitkeep`, so cards without art use the glyph fallback.
 - Sync privacy check reads the JSON text only, not inside PDFs or images. PDF Author/Creator warnings miss compressed object streams.
 - Images are never upscaled.
-- The repo has no remote and has not been pushed.
 
 ## Docs
 
