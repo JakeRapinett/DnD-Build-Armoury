@@ -30,6 +30,11 @@ export function fullImageUrl(b: Pick<Build, 'image'>): string | null {
   return b.image ? assetUrl(encodePath(b.image.full)) : null;
 }
 
+/** Alt text for the portrait: the author's image_alt, else "Portrait of <character name or build name>". */
+export function portraitAlt(b: Pick<Build, 'name' | 'characterName' | 'imageAlt'>): string {
+  return b.imageAlt?.trim() || `Portrait of ${b.characterName || b.name}`;
+}
+
 export type SectionStyle = 'text' | 'moment';
 
 export interface DetailSection {

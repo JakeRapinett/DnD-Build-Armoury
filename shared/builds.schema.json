@@ -27,6 +27,7 @@
       "properties": {
         "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
         "name": { "type": "string", "minLength": 1 },
+        "characterName": { "type": "string", "minLength": 1 },
         "tagline": { "type": "string", "minLength": 1 },
         "edition": { "enum": ["5.5e (2024)"] },
         "species": { "type": "string", "minLength": 1 },
@@ -70,6 +71,7 @@
             "full": { "$ref": "#/$defs/assetPath" }
           }
         },
+        "imageAlt": { "type": "string", "minLength": 1 },
         "onlineLevel": { "type": "integer", "minimum": 1, "maximum": 20 },
         "tier": { "enum": ["Tier 1", "Tier 2", "Tier 3", "Tier 4"] },
         "dndbeyondUrl": { "type": "string", "pattern": "^https://www\\.dndbeyond\\.com/.+" },
@@ -94,7 +96,8 @@
         "milestones": { "type": "string" },
         "partySynergy": { "type": "string" },
         "weaknesses": { "type": "string" },
-        "recommendedMagicItems": { "type": "string", "minLength": 1 }
+        "recommendedMagicItems": { "type": "string", "minLength": 1 },
+        "backstory": { "type": "string", "minLength": 1 }
       }
     }
   }

@@ -52,6 +52,27 @@ describe('recommendedMagicItems is optional text (R11)', () => {
   });
 });
 
+describe('characterName, imageAlt and backstory are optional text (R17)', () => {
+  const base = JSON.parse(readFileSync('tests/fixtures/builds.sample.json', 'utf8'));
+  it.each(['characterName', 'imageAlt', 'backstory'])('%s: valid when absent or text, invalid when empty or not a string', (key) => {
+    const run = (v: unknown) => {
+      const d = structuredClone(base);
+      if (v === undefined) delete d.builds[0][key];
+      else d.builds[0][key] = v;
+      return validate(d);
+    };
+    expect(run(undefined)).toBe(true);
+    expect(run('text')).toBe(true);
+    expect(run('')).toBe(false);
+    expect(run(5)).toBe(false);
+  });
+  it('rejects the snake_case frontmatter names in builds.json', () => {
+    const d = structuredClone(base);
+    d.builds[0].character_name = 'x';
+    expect(validate(d)).toBe(false);
+  });
+});
+
 describe('Summoner role and Mid-Range range (R16)', () => {
   const base = JSON.parse(readFileSync('tests/fixtures/builds.sample.json', 'utf8'));
   it('validates, keeps display order, and still rejects unknown values', () => {

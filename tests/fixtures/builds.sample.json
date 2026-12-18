@@ -150,6 +150,38 @@
       "milestones": "",
       "partySynergy": "",
       "weaknesses": ""
+    },
+    {
+      "id": "profile-sample-summoner",
+      "name": "Profile Sample Summoner",
+      "characterName": "SAMPLE Character Name",
+      "tagline": "SAMPLE: placeholder tagline.",
+      "edition": "5.5e (2024)",
+      "species": "Placeholder species",
+      "classes": [{ "class": "Druid", "subclass": "Circle of Stars", "level": 5 }],
+      "role": ["Striker"],
+      "range": ["Melee"],
+      "structure": "Mono-Class",
+      "primaryStat": "WIS",
+      "casting": "Full",
+      "image": {
+        "card": "art/profile-sample-summoner-card.webp",
+        "full": "art/profile-sample-summoner-full.webp"
+      },
+      "imageAlt": "SAMPLE alt text for the portrait",
+      "onlineLevel": 5,
+      "tier": "Tier 2",
+      "sheetPublic": true,
+      "pdfs": [],
+      "tableNotes": [],
+      "pitch": "SAMPLE placeholder pitch. Not real build data.",
+      "signatureMoment": "",
+      "signatureKit": "",
+      "coreLoop": "",
+      "milestones": "",
+      "partySynergy": "",
+      "weaknesses": "",
+      "backstory": "SAMPLE backstory with **bold** text and <script>alert(1)</script>."
     }
   ]
 }

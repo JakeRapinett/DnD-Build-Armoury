@@ -40,7 +40,8 @@ SECTIONS = {"pitch": "pitch", "signature moment": "signatureMoment",
             "key milestones": "milestones", "party synergy": "partySynergy",
             "weaknesses & watch-outs": "weaknesses",
             "table caveats": "weaknesses",  # legacy heading, same field
-            "recommended magic items": "recommendedMagicItems"}
+            "recommended magic items": "recommendedMagicItems",
+            "backstory": "backstory"}
 
 LAN_IP_RE = re.compile(
     r"(?<![\d.])(?:10\.\d{1,3}\.\d{1,3}\.\d{1,3}"
@@ -350,6 +351,17 @@ def build_from_note(path: Path, fm: dict, body: str, tax: dict, vault: Path,
         else:
             background = background.strip()
 
+    # Optional text fields: absent, null or empty is valid and the key is omitted; a non-string is an error.
+    optional_text = {}
+    for fm_key in ("character_name", "image_alt"):
+        v = fm.get(fm_key)
+        if isinstance(v, str) and not v.strip():
+            v = None
+        if v is not None and not isinstance(v, str):
+            errs.append(f"{fm_key}: must be text, got {type(v).__name__} {v!r} (quote it in YAML)")
+        elif v is not None:
+            optional_text[fm_key] = v.strip()
+
     sheet_public = fm.get("sheet_public", False)
     if not isinstance(sheet_public, bool):
         errs.append("sheet_public: must be true or false")
@@ -455,12 +467,16 @@ def build_from_note(path: Path, fm: dict, body: str, tax: dict, vault: Path,
         return None
 
     build = {
-        "id": bid, "name": name, "tagline": tagline, "edition": edition,
+        "id": bid, "name": name,
+        **({"characterName": optional_text["character_name"]} if "character_name" in optional_text else {}),
+        "tagline": tagline, "edition": edition,
         "species": species, **({"background": background} if background else {}), "classes": classes, "role": role, "range": rng,
         "structure": structure, "primaryStat": stat, "casting": casting,
     }
     if image:
         build["image"] = image
+    if "image_alt" in optional_text:
+        build["imageAlt"] = optional_text["image_alt"]
     build["onlineLevel"] = ol
     build["tier"] = tier
     if url:
@@ -474,6 +490,8 @@ def build_from_note(path: Path, fm: dict, body: str, tax: dict, vault: Path,
     })
     if sections.get("recommendedMagicItems"):
         build["recommendedMagicItems"] = sections["recommendedMagicItems"]
+    if sections.get("backstory"):
+        build["backstory"] = sections["backstory"]  # last key: the panel shows it last
     return build
 
 

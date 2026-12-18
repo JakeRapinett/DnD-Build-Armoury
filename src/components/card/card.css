@@ -32,6 +32,7 @@
 
 .card-body { display: flex; flex-direction: column; padding: 10px 12px 12px; flex: 1; }
 .card-name { font-family: var(--font-head); font-weight: 700; font-size: 16px; line-height: 1.2; letter-spacing: 0.04em; }
+.card-charname { font-style: italic; color: var(--accent); font-size: 13px; line-height: 1.2; margin-top: 2px; }
 .card-sub { color: var(--text-dim); font-size: 14px; margin: 2px 0 8px; }
 .card-tags { display: flex; flex-wrap: wrap; gap: 4px; }
 .tag { font-size: 12px; padding: 0 7px; border-radius: 3px; border: 1px solid var(--edge); background: var(--panel-2); }

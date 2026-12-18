@@ -41,6 +41,8 @@ classes:                    # required, at least one
   - {class: Paladin, subclass: Oath of Vengeance, level: 6}   # subclass optional; level is an integer 1-20 or exactly "X"
 species:                    # required
 background:                 # optional text, e.g. Scribe (Skilled); shown after species
+character_name:             # optional text; gold italic subtitle under the build name (panel and card). The build name stays the title and sort key
+image_alt:                  # optional text; alt text for the portrait. Default: "Portrait of <character_name, else name>"
 role: []                    # required, 1+ of Striker | Frontline Tank | Control | Support | Summoner
 range: []                   # required, 1+ of Melee | Mid-Range | Ranged | Skirmisher
 structure:                  # required, Mono-Class | Multiclass
@@ -66,7 +68,8 @@ Template defaults: a blank `casting` in the template is a draft. Required fields
 ## Sync rules
 
 - **Slug (`id`):** lowercase the name, NFKD-normalise and drop non-ASCII marks, replace every run of characters outside `a-z0-9` with `-`, trim `-`. An empty slug or a slug collision after slugging is an error. Name uniqueness is compared case-insensitively.
-- **Sections:** H2 headings are matched case-insensitively after trimming whitespace. Recognised, in display order: Pitch, Signature Moment, Signature Kit, Core Loop, Key Milestones, Party Synergy, Weaknesses & Watch-Outs, Recommended Magic Items. The legacy heading Table Caveats maps to the same field as Weaknesses & Watch-Outs (if both appear, the first wins). Unknown H2 sections are ignored. H3 and deeper stay inside their parent section. Pitch is required and non-empty; the other six may be empty. Recommended Magic Items is optional: when absent or empty the JSON key is omitted.
+- **Sections:** H2 headings are matched case-insensitively after trimming whitespace. Recognised, in display order: Pitch, Signature Moment, Signature Kit, Core Loop, Key Milestones, Party Synergy, Weaknesses & Watch-Outs, Recommended Magic Items. The legacy heading Table Caveats maps to the same field as Weaknesses & Watch-Outs (if both appear, the first wins). Unknown H2 sections are ignored. H3 and deeper stay inside their parent section. Pitch is required and non-empty; the other six may be empty. Recommended Magic Items is optional: when absent or empty the JSON key is omitted. An optional `## Backstory` section (last in the template) maps to the `backstory` Markdown field and follows the same rule. The privacy check runs on the whole build object, so `characterName`, `imageAlt` and `backstory` are covered.
+- **Frontmatter to JSON names:** `character_name` becomes `characterName` and `image_alt` becomes `imageAlt`. Both are optional text; an empty value omits the key and a non-text value is an error.
 - **Obsidian syntax:** `[[target]]` and `[[target|alias]]` become plain text (the alias, else the target). Image embeds `![[...]]` are removed from section text. Dataview blocks and callout markers are left as raw Markdown.
 - **Images:** the frontmatter `image` file name wins, else the first `![[...]]` embed whose extension is an image type (png, jpg, jpeg, webp, gif). A `|size` alias (`![[x.png|300]]`) is stripped before lookup. Non-image embeds (`![[note]]`) are ignored. A file name is looked up recursively in the vault, skipping dot-folders; zero or several matches is an error.
 - **Links:** `dndbeyond_url` is optional (absent or empty is valid, and the key is omitted from the JSON). When non-empty it must start with `https://www.dndbeyond.com/`. Short links and other hosts are rejected.
@@ -86,11 +89,12 @@ Defined by `shared/builds.schema.json`; types in `src/types/build.ts`.
 interface BuildsFile { schema: 1; builds: Build[] }   // no "generated" field
 interface Build {
   id: string;            // slug of name
-  name: string; tagline: string; edition: '5.5e (2024)'; species: string; background?: string;
+  name: string; characterName?: string; tagline: string; edition: '5.5e (2024)'; species: string; background?: string;
   classes: { class: string; subclass?: string; level: number | 'X' }[];
   role: Role[]; range: Range[]; structure: Structure; primaryStat: Stat;
   casting: Casting;
   image?: { card: string; full: string };   // art/<id>-card.webp (460 px wide), art/<id>-full.webp (1200 px wide)
+  imageAlt?: string;     // alt text for the portrait; default "Portrait of <characterName or name>"
   onlineLevel: number; tier: Tier;
   dndbeyondUrl?: string; sheetPublic: boolean;
   pdfs: { label: string; file: string /* pdfs/<file> */ }[];
@@ -98,6 +102,7 @@ interface Build {
   pitch: string; signatureMoment: string; signatureKit: string; coreLoop: string;
   milestones: string; partySynergy: string; weaknesses: string;
   recommendedMagicItems?: string; // optional markdown bullets grouped by rarity; key omitted when absent   // empty string when the section is absent
+  backstory?: string;    // optional markdown from "## Backstory"; key omitted when absent; shown last, collapsed
 }
 ```
 
@@ -142,6 +147,8 @@ Portrait card, about 230 px wide.
 Cards sit on wooden-plank shelf rows with a plank header (group name, count) and a shelf board under each row, as in the library. Hover lifts the card 6 px. Selected cards get an accent ring.
 
 ## Detail panel
+
+Character profile (R17, mock Option A): when a build has an image, a portrait column (190 px, the 1200 px WebP, `object-fit: cover`, `object-position: top`, gold border like the card crest) sits left of the name, subtitle, tagline, chips, buttons and Pitch block at 1200 px and wider, where the panel widens to 560 px. Below that, including the full-screen sheet at 900 px and under, the portrait stacks above the header. Without an image there is no art column and the layout is unchanged; if the image fails to load the art block hides. `characterName` shows as a gold italic subtitle under the build name, and as a small subtitle on the card, only when set. The title and A-Z sort stay on the build name. `backstory` is the last block in the panel, in a native `details`/`summary` that is collapsed by default, headed "Backstory", and only present when set. It uses the same Markdown renderer as the other sections (no raw HTML).
 
 Right-hand panel (380 px, full-screen sheet on phones): header with name and tagline, class split with species and background (`species · background`), chips, then Pitch, Signature Moment (italic callout), Signature Kit, Core Loop, Key Milestones (table), Party Synergy, "Weaknesses & watch-outs", "Recommended Magic Items" (only when present), a separate bordered "Table notes (check with your DM)" list for `table_notes`, and a button row: **Open D&D Beyond** (hidden when there is no `dndbeyondUrl`), one button per PDF. A hint shows when `dndbeyondUrl` is present and `sheetPublic` is false. The card sub-line also shows `species · background` when a background is set.
 

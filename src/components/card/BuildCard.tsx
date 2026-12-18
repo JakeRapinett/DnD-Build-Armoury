@@ -39,6 +39,7 @@ export default function BuildCard({ build: b, selected, repeated, onSelect }: Pr
       </span>
       <span className="card-body">
         <span className="card-name">{b.name}</span>
+        {b.characterName && <span className="card-charname">{b.characterName}</span>}
         <span className="card-sub">{classSpeciesText(b)}</span>
         <span className="card-tags">
           {b.role.map((r) => (

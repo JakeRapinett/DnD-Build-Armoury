@@ -4,7 +4,8 @@ import { classSplitText, speciesText } from '../card/format';
 import type { Build } from '../../types/build';
 import { useImageOk } from '../card/useImageOk';
 import Markdown from './Markdown';
-import { EXTERNAL_LINK, detailSections, fullImageUrl, pdfHref, showSheetHint, trapIndex } from './logic';
+import { EXTERNAL_LINK, detailSections, fullImageUrl, pdfHref, portraitAlt, showSheetHint, trapIndex } from './logic';
+import type { DetailSection } from './logic';
 import './detail.css';
 
 interface Props {
@@ -58,6 +59,17 @@ export default function DetailPanel({ build, onClose }: Props) {
     }
   };
 
+  const showArt = !!img && art.ok;
+  const sections = detailSections(build);
+  const pitch = sections.find((s) => s.key === 'pitch');
+  const rest = sections.filter((s) => s.key !== 'pitch');
+  const renderSection = (s: DetailSection) => (
+    <section key={s.key} className={s.style === 'moment' ? 'detail-moment' : undefined}>
+      <h3>{s.title}</h3>
+      <Markdown>{s.text}</Markdown>
+    </section>
+  );
+
   return (
     <aside
       ref={ref}
@@ -71,10 +83,13 @@ export default function DetailPanel({ build, onClose }: Props) {
       <div className="detail-bar">
         <button type="button" className="btn" onClick={onClose} aria-label="Close build details">Close</button>
       </div>
-      {img && art.ok && (
-        <img className="detail-art" src={img} alt={`Artwork for ${build.name}`} onError={art.onError} onLoad={art.onLoad} />
+      <div className={showArt ? 'detail-head has-art' : 'detail-head'}>
+      {showArt && (
+        <img className="detail-art" src={img!} alt={portraitAlt(build)} onError={art.onError} onLoad={art.onLoad} />
       )}
+      <div className="detail-head-main">
       <h2 id="detail-title">{build.name}</h2>
+      {build.characterName && <p className="detail-charname">{build.characterName}</p>}
       <p className="detail-tagline">{build.tagline}</p>
       <p className="detail-split">{classSplitText(build.classes)} · {speciesText(build)}</p>
       <div className="detail-chips">
@@ -101,12 +116,11 @@ export default function DetailPanel({ build, onClose }: Props) {
         </p>
       )}
 
-      {detailSections(build).map((s) => (
-        <section key={s.key} className={s.style === 'moment' ? 'detail-moment' : undefined}>
-          <h3>{s.title}</h3>
-          <Markdown>{s.text}</Markdown>
-        </section>
-      ))}
+      {pitch && renderSection(pitch)}
+      </div>
+      </div>
+
+      {rest.map(renderSection)}
       {build.tableNotes.length > 0 && (
         <section className="detail-table-notes">
           <h3>Table notes (check with your DM)</h3>
@@ -114,6 +128,12 @@ export default function DetailPanel({ build, onClose }: Props) {
             {build.tableNotes.map((n, i) => <li key={i}>{n}</li>)}
           </ul>
         </section>
+      )}
+      {build.backstory && build.backstory.trim() !== '' && (
+        <details className="detail-backstory">
+          <summary><h3>Backstory</h3></summary>
+          <Markdown>{build.backstory}</Markdown>
+        </details>
       )}
     </aside>
   );

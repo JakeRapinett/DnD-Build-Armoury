@@ -7,7 +7,9 @@ import { classSpeciesText, speciesText } from '../src/components/card/format';
 import sample from './fixtures/builds.sample.json';
 import type { Build } from '../src/types/build';
 import RandomButton from '../src/components/shell/RandomButton';
-import { EXTERNAL_LINK, HELP_KEYS, detailSections, isTypingTarget, keyAction, safeUrl, showSheetHint, trapIndex } from '../src/components/detail/logic';
+import BuildCard from '../src/components/card/BuildCard';
+import { groupBuilds } from '../src/lib/group';
+import { EXTERNAL_LINK, HELP_KEYS, detailSections, isTypingTarget, keyAction, portraitAlt, safeUrl, showSheetHint, trapIndex } from '../src/components/detail/logic';
 import type { KeyInput } from '../src/components/detail/logic';
 
 const base: KeyInput = { key: '', typing: false, helpOpen: false, drawerOpen: false, detailOpen: false };
@@ -161,6 +163,60 @@ describe('DetailPanel render (R5)', () => {
     expect(html(noUrl)).not.toContain('Open D&amp;D Beyond');
     expect(html(base)).toContain('Open D&amp;D Beyond');
     expect(html(base)).toContain('Placeholder background (Skilled)');
+  });
+});
+
+describe('character profile (R17)', () => {
+  const plain = sample.builds[1] as Build; // no image, no characterName, no backstory
+  const rich = sample.builds.find((b) => b.id === 'profile-sample-summoner') as Build;
+  const html = (b: Build) => renderToStaticMarkup(createElement(DetailPanel, { build: b, onClose: () => {} }));
+  const card = (b: Build) => renderToStaticMarkup(createElement(BuildCard, { build: b, selected: false, repeated: false, onSelect: () => {} }));
+
+  it('portraitAlt prefers imageAlt, then the character name, then the build name', () => {
+    expect(portraitAlt({ name: 'B', characterName: 'C', imageAlt: 'Custom' })).toBe('Custom');
+    expect(portraitAlt({ name: 'B', characterName: 'C' })).toBe('Portrait of C');
+    expect(portraitAlt({ name: 'B' })).toBe('Portrait of B');
+    expect(portraitAlt({ name: 'B', imageAlt: '  ' })).toBe('Portrait of B');
+  });
+  it('panel shows art, subtitle and a collapsed backstory last when set', () => {
+    const out = html(rich);
+    expect(out).toContain('detail-head has-art');
+    expect(out).toContain('alt="SAMPLE alt text for the portrait"');
+    expect(out).toContain('<p class="detail-charname">SAMPLE Character Name</p>');
+    expect(out).toContain('<h2 id="detail-title">Profile Sample Summoner</h2>');
+    expect(out.indexOf('detail-art')).toBeLessThan(out.indexOf('detail-head-main'));
+    expect(out).toMatch(/<details class="detail-backstory"><summary><h3>Backstory<\/h3><\/summary>/);
+    expect(out).not.toMatch(/<details[^>]* open/);
+    expect(out.indexOf('Pitch')).toBeLessThan(out.indexOf('Backstory'));
+    expect(out.lastIndexOf('<details')).toBeGreaterThan(out.lastIndexOf('<section'));
+    expect(out).toContain('<strong>bold</strong>');
+    expect(out).not.toContain('<script>'); // markdown renderer, no raw HTML
+  });
+  it('falls back to the default alt text when imageAlt is absent', () => {
+    const { imageAlt: _a, ...noAlt } = rich;
+    expect(html(noAlt as Build)).toContain('alt="Portrait of SAMPLE Character Name"');
+  });
+  it('panel is unchanged for a build with none of the three', () => {
+    const out = html(plain);
+    expect(out).not.toContain('has-art');
+    expect(out).not.toContain('detail-art');
+    expect(out).not.toContain('detail-charname');
+    expect(out).not.toContain('<details');
+    expect(out).not.toContain('Backstory');
+  });
+  it('omits the backstory block when blank', () => {
+    expect(html({ ...rich, backstory: ' \n' } as Build)).not.toContain('<details');
+  });
+  it('card shows the character name only when set, and the build name stays the title', () => {
+    expect(card(rich)).toContain('<span class="card-charname">SAMPLE Character Name</span>');
+    expect(card(rich)).toContain('<span class="card-name">Profile Sample Summoner</span>');
+    expect(card(plain)).not.toContain('card-charname');
+  });
+  it('A-Z sort is by build name, not character name', () => {
+    const a = { ...plain, id: 'a', name: 'Alpha', characterName: 'Zed' } as Build;
+    const b = { ...plain, id: 'b', name: 'Beta', characterName: 'Aaron' } as Build;
+    const shelf = groupBuilds([b, a], 'none')[0];
+    expect(shelf.entries.map((e) => e.build.id)).toEqual(['a', 'b']);
   });
 });
 

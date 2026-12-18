@@ -440,6 +440,69 @@ def test_background_must_be_text(env, capsys):
     assert env.run() == 1
     assert "background" in capsys.readouterr().err
 
+# ---- character profile (R17)
+
+def add_profile(env, alt=True):
+    fields = "character_name: Test Hero\n" + ("image_alt: A test portrait\n" if alt else "")
+    env.edit("Alpha Striker.md", "background: Scribe (Skilled)\n", "background: Scribe (Skilled)\n" + fields)
+    env.edit("Alpha Striker.md", "## Random Extras", "## Backstory\n\nBorn in a **test** vault. See [[Some Note]].\n![[test-art.png]]\n\n## Random Extras")
+
+
+def test_profile_fields_and_backstory_output(env):
+    add_profile(env)
+    assert env.run() == 0
+    a, b = env.data()["builds"][:2]
+    assert a["characterName"] == "Test Hero"
+    assert a["imageAlt"] == "A test portrait"
+    assert a["backstory"] == "Born in a **test** vault. See Some Note."  # wikilink flattened, image embed removed
+    assert "character_name" not in a and "image_alt" not in a  # camelCase only
+    keys = list(a)
+    assert keys.index("characterName") == keys.index("name") + 1
+    assert keys[-1] == "backstory"
+    for k in ("characterName", "imageAlt", "backstory"):  # all optional: keys omitted when absent
+        assert k not in b
+    assert a["name"] == "Alpha Striker"  # build name, and so the sort key, is unchanged
+
+
+def test_profile_fields_optional_and_empty_omitted(env):
+    add_profile(env, alt=False)
+    env.edit("Alpha Striker.md", "character_name: Test Hero", "character_name:")
+    assert env.run() == 0
+    a = env.data()["builds"][0]
+    assert "characterName" not in a and "imageAlt" not in a
+
+
+@pytest.mark.parametrize("field", ["character_name", "image_alt"])
+def test_profile_fields_must_be_text(env, capsys, field):
+    env.edit("Alpha Striker.md", "background: Scribe (Skilled)\n", f"background: Scribe (Skilled)\n{field}: 1984\n")
+    assert env.run() == 1
+    assert field in capsys.readouterr().err
+
+
+def test_empty_backstory_section_is_omitted(env):
+    env.edit("Alpha Striker.md", "## Random Extras", "## Backstory\n\n\n## Random Extras")
+    assert env.run() == 0
+    assert "backstory" not in env.data()["builds"][0]
+
+
+@pytest.mark.parametrize("where", ["backstory", "character_name"])
+def test_privacy_covers_backstory_and_character_name(env, capsys, where):
+    if where == "backstory":
+        env.edit("Alpha Striker.md", "## Random Extras", "## Backstory\n\nMail hero@example.com or 192.168.1.5.\n\n## Random Extras")
+    else:
+        env.edit("Alpha Striker.md", "background: Scribe (Skilled)\n", "background: Scribe (Skilled)\ncharacter_name: hero@example.com\n")
+    assert env.run() == 1
+    err = capsys.readouterr().err
+    assert "privacy" in err and "example.com" in err
+
+
+def test_privacy_deny_word_in_backstory(env, capsys, monkeypatch):
+    monkeypatch.setenv("PRIVACY_DENY", "Zorblax")
+    env.edit("Alpha Striker.md", "## Random Extras", "## Backstory\n\nZorblax was here.\n\n## Random Extras")
+    assert env.run() == 1
+    assert "Zorblax" in capsys.readouterr().err
+
+
 # ---------------------------------------------------------------- PDF scrub
 
 def make_form_pdf(handle="testplayer123", pages=2):

@@ -41,6 +41,7 @@ export interface BuildPdf {
 export interface Build {
   id: string;
   name: string;
+  characterName?: string; // optional; gold italic subtitle, the build name stays the title and sort key
   tagline: string;
   edition: Edition;
   species: string;
@@ -52,6 +53,7 @@ export interface Build {
   primaryStat: Stat;
   casting: Casting;
   image?: BuildImage;
+  imageAlt?: string; // optional; alt text for the portrait, default "Portrait of <characterName or name>"
   onlineLevel: number; // integer 1-20
   tier: Tier;
   dndbeyondUrl?: string; // optional; when present starts with https://www.dndbeyond.com/
@@ -67,6 +69,8 @@ export interface Build {
   weaknesses: string;
   /** Optional. Markdown bullets grouped by rarity. Key is omitted when the section is absent. */
   recommendedMagicItems?: string;
+  /** Optional. Markdown from the "## Backstory" section; key omitted when absent. Shown last, collapsed. */
+  backstory?: string;
 }
 
 export interface BuildsFile {
